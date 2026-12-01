@@ -41,6 +41,10 @@
   const PHYS = {
     default: { hb: [60.5, 43.15, 19.4], off: [13.9, 0, 20.82545], gap: 1.855, cz: 20.82545, wf: [51.5208, 25.7003, 12.53], wb: [-33.9722, 29.3003, 15.03], sr: [38.83545, 37.13545] },
     flat: { hb: [65.5, 42.7, 16.975], off: [9.02, 0, 15.825], gap: 1.615, cz: 15.825, wf: [50.6065, 30.91005, 12.03], wb: [-35.0165, 32.81005, 13.53], sr: [34.035, 33.935] },
+    breakout: { hb: [66.996, 41.5105, 16.4], off: [12.5, 0, 11.75], gap: 1.615, cz: 11.75, wf: [51.5, 26.67, 13.5], wb: [-35.75, 35, 15], sr: [29.7, 29.666] },
+    hybrid: { hb: [64.7595, 42.34395, 18.32955], off: [13.8757, 0, 20.755], gap: 1.855, cz: 20.755, wf: [51.25, 25.9, 12.5], wb: [-34, 29.5, 15], sr: [38.755, 37.055] },
+    merc: { hb: [61.61, 39.60515, 22.07955], off: [11.3757, 0, 21.505], gap: 1.855, cz: 21.505, wf: [51.25, 25.9, 15], wb: [-33.75, 29.5, 15], sr: [39.505, 39.105] },
+    plank: { hb: [65.66, 43.5852, 15.9472], off: [9.00857, 0, 12.0942], gap: 1.615, cz: 12.0942, wf: [49.97, 27.8, 12.5], wb: [-35.43, 20.28, 17], sr: [31.9242, 27.9242] },
   };
   const BODIES = {
     octane: { name: 'Octane', hitbox: 'Octane', ph: 'default', wf: [51.25, 25.9, 12.5], wb: [-33.75, 29.5, 15] },
@@ -199,7 +203,7 @@
     };
   }
   function placeCar(c, x, y, yaw, z) {
-    vset(c.p, x, y, z == null ? CFG.carRest : z); vset(c.v, 0, 0, 0); vset(c.w, 0, 0, 0); vset(c.vc, 0, 0, 0);
+    vset(c.p, x, y, z == null ? BODIES[c.body].rz || CFG.carRest : z); vset(c.v, 0, 0, 0); vset(c.w, 0, 0, 0); vset(c.vc, 0, 0, 0);
     vset(c.f, Math.cos(yaw), Math.sin(yaw), 0); vset(c.l, -Math.sin(yaw), Math.cos(yaw), 0); vset(c.u, 0, 0, 1); vset(c.n, 0, 0, 1);
     c.onGround = true; c.nw = c.nwW = 4; c.jumped = c.jumping = c.djumped = c.flipped = c.flipping = c.autoF = false;
     c.jumpT = c.flipT = c.airT = c.ajT = c.afT = 0; c.dodgeT = -1; c.wc = false; c.prevJump = true;
@@ -2465,10 +2469,10 @@ $ .portrait .fxk{bottom:calc(var(--u)*5)}
 `;
 
   Object.assign(BODIES, {
-    breakout: { name: 'Breakout', hitbox: 'Dominus', ph: 'flat', wf: [51.5, 26.67, 13.5], wb: [-35.75, 35, 15] },
-    merc: { name: 'Merc', hitbox: 'Octane', ph: 'default', wf: [51.25, 25.9, 15], wb: [-33.75, 29.5, 15] },
-    venom: { name: 'Venom', hitbox: 'Octane', ph: 'default', wf: [51.25, 25.9, 12.5], wb: [-34, 29.5, 15] },
-    paladin: { name: 'Paladin', hitbox: 'Dominus', ph: 'flat', mdl: 'dominus', wf: [49.97, 27.8, 12.5], wb: [-35.43, 20.28, 17] }
+    breakout: { name: 'Breakout', hitbox: 'Breakout', ph: 'breakout', rz: 18.37, wf: [51.5, 26.67, 13.5], wb: [-35.75, 35, 15] },
+    merc: { name: 'Merc', hitbox: 'Merc', ph: 'merc', rz: 18.81, wf: [51.25, 25.9, 15], wb: [-33.75, 29.5, 15] },
+    venom: { name: 'Venom', hitbox: 'Hybrid', ph: 'hybrid', wf: [51.25, 25.9, 12.5], wb: [-34, 29.5, 15] },
+    paladin: { name: 'Paladin', hitbox: 'Plank', ph: 'plank', rz: 18.67, mdl: 'dominus', wf: [49.97, 27.8, 12.5], wb: [-35.43, 20.28, 17] }
   });
   for (const k in BODIES) if (!BODY_IDS.includes(k)) BODY_IDS.push(k);
   const NO_GL = { kicker: '3D', title: '3D unavailable', text: 'Your browser could not start WebGL. Try another browser or turn on hardware acceleration.', button: null };
@@ -8046,7 +8050,7 @@ diffuseColor.rgb = dc;
         const fxPaceDt = dt => {
           const P = fxPace;
           if (!(dt > 0)) return dt;
-          if (Math.abs(dt - P.s) > P.s * 0.35) { if (++P.o > 6) { P.s = dt; P.o = 0; P.b = 0; } P.b = 0; return dt; }
+          if (Math.abs(dt - P.s) > Math.max(P.s * 0.35, Math.min(0.0032, P.s * 0.7))) { if (++P.o > 6) { P.s = dt; P.o = 0; P.b = 0; } return dt; }
           P.o = 0; P.s += (dt - P.s) * 0.1;
           const o = P.s + clamp(P.b * 0.2, -0.002, 0.002);
           P.b = clamp(P.b + dt - o, -0.03, 0.03);

@@ -1106,7 +1106,7 @@
         const fxPaceDt = dt => {
           const P = fxPace;
           if (!(dt > 0)) return dt;
-          if (Math.abs(dt - P.s) > P.s * 0.35) { if (++P.o > 6) { P.s = dt; P.o = 0; P.b = 0; } P.b = 0; return dt; }
+          if (Math.abs(dt - P.s) > Math.max(P.s * 0.35, Math.min(0.0032, P.s * 0.7))) { if (++P.o > 6) { P.s = dt; P.o = 0; P.b = 0; } return dt; }
           P.o = 0; P.s += (dt - P.s) * 0.1;
           const o = P.s + clamp(P.b * 0.2, -0.002, 0.002);
           P.b = clamp(P.b + dt - o, -0.03, 0.03);

@@ -80,6 +80,7 @@ ClaudeScripts/gameplay-site/source/games/rocket-league/notes/accuracy_audit.md
 ClaudeScripts/gameplay-site/source/games/rocket-league/notes/carsoccer.md
 ClaudeScripts/gameplay-site/source/games/rocket-league/notes/credits.md
 ClaudeScripts/gameplay-site/source/games/rocket-league/notes/diff.md
+ClaudeScripts/gameplay-site/source/games/rocket-league/notes/mechanics_audit.md
 ClaudeScripts/gameplay-site/source/games/rocket-league/notes/models.md
 ClaudeScripts/gameplay-site/source/games/rocket-league/notes/round2.md
 ClaudeScripts/gameplay-site/source/games/rocket-league/notes/round3.md
@@ -88,6 +89,13 @@ ClaudeScripts/gameplay-site/source/games/rocket-league/src/interface.js
 ClaudeScripts/gameplay-site/source/games/rocket-league/src/physics.js
 ClaudeScripts/gameplay-site/source/games/rocket-league/src/setup.js
 ClaudeScripts/gameplay-site/source/games/rocket-league/src/visuals.js
+ClaudeScripts/gameplay-site/source/games/rocket-league/tools/audit/README.md
+ClaudeScripts/gameplay-site/source/games/rocket-league/tools/audit/audit.mjs
+ClaudeScripts/gameplay-site/source/games/rocket-league/tools/audit/bodies.mjs
+ClaudeScripts/gameplay-site/source/games/rocket-league/tools/audit/bots.mjs
+ClaudeScripts/gameplay-site/source/games/rocket-league/tools/audit/camrate.mjs
+ClaudeScripts/gameplay-site/source/games/rocket-league/tools/audit/pace.mjs
+ClaudeScripts/gameplay-site/source/games/rocket-league/tools/audit/sim.mjs
 ClaudeScripts/gameplay-site/source/games/rocket-league/tools/cargen.py
 ClaudeScripts/gameplay-site/source/games/rocket-league/tools/carsoccer/README.md
 ClaudeScripts/gameplay-site/source/games/rocket-league/tools/carsoccer/adapters.mjs

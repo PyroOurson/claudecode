@@ -65,10 +65,10 @@ $ .portrait .fxk{bottom:calc(var(--u)*5)}
 `;
 
   Object.assign(BODIES, {
-    breakout: { name: 'Breakout', hitbox: 'Dominus', ph: 'flat', wf: [51.5, 26.67, 13.5], wb: [-35.75, 35, 15] },
-    merc: { name: 'Merc', hitbox: 'Octane', ph: 'default', wf: [51.25, 25.9, 15], wb: [-33.75, 29.5, 15] },
-    venom: { name: 'Venom', hitbox: 'Octane', ph: 'default', wf: [51.25, 25.9, 12.5], wb: [-34, 29.5, 15] },
-    paladin: { name: 'Paladin', hitbox: 'Dominus', ph: 'flat', mdl: 'dominus', wf: [49.97, 27.8, 12.5], wb: [-35.43, 20.28, 17] }
+    breakout: { name: 'Breakout', hitbox: 'Breakout', ph: 'breakout', rz: 18.37, wf: [51.5, 26.67, 13.5], wb: [-35.75, 35, 15] },
+    merc: { name: 'Merc', hitbox: 'Merc', ph: 'merc', rz: 18.81, wf: [51.25, 25.9, 15], wb: [-33.75, 29.5, 15] },
+    venom: { name: 'Venom', hitbox: 'Hybrid', ph: 'hybrid', wf: [51.25, 25.9, 12.5], wb: [-34, 29.5, 15] },
+    paladin: { name: 'Paladin', hitbox: 'Plank', ph: 'plank', rz: 18.67, mdl: 'dominus', wf: [49.97, 27.8, 12.5], wb: [-35.43, 20.28, 17] }
   });
   for (const k in BODIES) if (!BODY_IDS.includes(k)) BODY_IDS.push(k);
   const NO_GL = { kicker: '3D', title: '3D unavailable', text: 'Your browser could not start WebGL. Try another browser or turn on hardware acceleration.', button: null };
