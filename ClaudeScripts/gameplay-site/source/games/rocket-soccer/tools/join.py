@@ -1,8 +1,8 @@
 import sys, os, json, subprocess
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(R, '..', '..', 'w', 'parts')
-PART = 'g_rocket-league'
-FILES = ['physics', 'setup', None, 'arena', 'interface', 'visuals']
+PART = 'g_rocket-soccer'
+FILES = ['sim', 'rules', 'ai', 'net', 'ai2', 'shaders', 'style', 'boot', None, 'arena', 'pads', 'ball', 'cars', 'fx', 'ui', 'online', 'camera', 'audio', 'events', 'carfx', 'replay', 'hudloop', 'loop']
 only = [x for x in os.environ.get('RL_MODELS', '').split(',') if x]
 body = []
 for name in FILES:
@@ -23,7 +23,7 @@ for name in FILES:
 js = ''.join(body).replace('\r\n', '\n')
 od = os.path.join(R, 'build')
 os.makedirs(od, exist_ok=True)
-jp = os.path.join(od, 'rocket-league.js')
+jp = os.path.join(od, 'rocket-soccer.js')
 open(jp, 'w', encoding='utf-8', newline='').write(js)
 r = subprocess.run(['node', '--check', jp], capture_output=True, text=True)
 if r.returncode:
@@ -45,7 +45,7 @@ for idx, (k, n) in enumerate(names):
     skip_gap = False
     b = js if (k == 'script' and n == PART) else open(fn, encoding='utf-8', newline='').read() if cand or k != 'gap' else '</script>\n'
     out.append('<script>\n' + b if k == 'script' else b)
-hp = os.path.join(od, 'rocket-league.html')
+hp = os.path.join(od, 'rocket-soccer.html')
 open(hp, 'w', encoding='utf-8', newline='').write(''.join(out))
 if 'nopart' not in sys.argv:
     open(os.path.join(P, '115_' + PART + '.js'), 'w', encoding='utf-8', newline='').write(js)
