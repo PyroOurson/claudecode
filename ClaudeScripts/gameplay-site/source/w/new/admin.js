@@ -1373,7 +1373,7 @@ function insSlots(S) {
   S.forEach(s => (by[s.src] = by[s.src] || []).push(s));
   return Object.entries(by).map(([src, L]) => `<div class="ins-sl"><span>${esc(auT(src === 'grid' ? 'Grid' : src === 'rail' ? 'Row' : src))}</span><div>${L.sort((a, b) => a.pos - b.pos).map((s, i) => { const r = s.imp ? s.clk / s.imp : 0; return `<i class="${r / max > .55 ? 'hi' : ''}" style="--a:${(r / max).toFixed(3)};--i:${i}" title="${esc(auT('Slot {n}').replace('{n}', s.pos + 1) + ': ' + (100 * r).toFixed(1) + '% · ' + auT('{a} clicks of {b} views').replace('{a}', stN(s.clk)).replace('{b}', stN(s.imp)))}"><b>${Math.round(100 * r)}</b></i>`; }).join('')}</div></div>`).join('');
 }
-const INS_SEC = [['ret', 'Retention'], ['games', 'Games'], ['rl', 'Rocket League'], ['beh', 'Clicks and behaviour'], ['geo', 'Where players are'], ['dev', 'Devices'], ['ses', 'Sessions'], ['scr', 'Screens and display'], ['hw', 'Hardware'], ['ads', 'Ads']];
+const INS_SEC = [['ret', 'Retention'], ['games', 'Games'], ['rl', 'Rocket Soccer'], ['beh', 'Clicks and behaviour'], ['geo', 'Where players are'], ['dev', 'Devices'], ['ses', 'Sessions'], ['scr', 'Screens and display'], ['hw', 'Hardware'], ['ads', 'Ads']];
 function insDraw(an) {
   const box = $('#insv');
   if (!box) return;

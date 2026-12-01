@@ -6,7 +6,7 @@ ROWS = [
  ('slither','Slither.io','Arcade,Action','s',8,'snake worm io multiplayer grow eat orbs battle bots','rh'),
  ('flap-bird','Flappy Bird','Arcade,Skill','s',2,'flappy flap pipes tap fly flying bird one button hard','r'),
  ('brick-bros','Super Mario Bros.','Runner,Arcade,Action','s',20,'mario platformer platform side scroller jump stomp plumber coins levels nintendo bros luigi','r'),
- ('rocket-soccer','Rocket League','Sports,Racing,Action','so6',10,'soccer football car cars rocket boost ball goal drive driving vehicle vehicles octane dominus fennec aerial demo 1v1 2v2 3v3 rl','rh'),
+ ('rocket-soccer','Rocket Soccer','Sports,Racing,Action','so6',10,'soccer football car cars rocket boost ball goal drive driving vehicle vehicles aerial flip demolition garage 1v1 2v2 3v3 online','h'),
  ('slope-3d','Slope','Runner,Arcade,Skill','s',3,'ball roll rolling slope run endless neon downhill dodge','rn'),
  ('tunnel-run','Tunnel Rush','Runner,Arcade','s',8,'tunnel rush endless runner tiles space wall levels power cells','rn'),
  ('paper-land','Paper.io','Arcade,Strategy','s',5,'paper io territory land claim trail capture area','r'),

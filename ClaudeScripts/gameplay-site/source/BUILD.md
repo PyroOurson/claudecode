@@ -9,7 +9,7 @@ Everything needed to rebuild `index.html` and `gameplay/` at the repo root lives
 
 ## Build
 
-1. Generated games (their part files are committed; rebuild one after editing its source): Rocket League `python3 -I games/rocket-league/tools/join.py` (joins `src/*.js` and `models/*.json` into `w/parts/115_g_rocket-league.js` and writes a standalone test page to `games/rocket-league/build/`), Minecraft `python3 games/minecraft/mk.py`, Subway Surfers `python3 games/subway-surfers/build.py`, Hopfire and Yolk Ops `python3 games/arena-shooters/build.py` (writes `w/parts/311_g_hopfire.js` and `w/parts/313_g_yolk-ops.js` from the shared `src/*.js`).
+1. Generated games (their part files are committed; rebuild one after editing its source): Rocket Soccer `python3 -I games/rocket-soccer/tools/join.py` (joins `src/*.js` and `models/*.json` into `w/parts/115_g_rocket-soccer.js` and writes a standalone test page to `games/rocket-soccer/build/`), Minecraft `python3 games/minecraft/mk.py`, Subway Surfers `python3 games/subway-surfers/build.py`, Hopfire and Yolk Ops `python3 games/arena-shooters/build.py` (writes `w/parts/311_g_hopfire.js` and `w/parts/313_g_yolk-ops.js` from the shared `src/*.js`).
 2. Portal (from `w/parts_orig` + `w/new/*`): `python3 w/assemble.py`. It writes `w/parts/000_pre_000.html` and `w/parts/001_portal.js`. These two files are generated and are not kept in git, so run this step after every checkout.
 3. Encrypted site: `cd w && GATE_PASS="$(cat ~/.gameplay/gate_secret.txt)" python3 build2.py parts site` (see "Site password" below)
 4. Copy `w/site/index.html` to the repo root and replace the repo's `gameplay/` folder with `w/site/gameplay/`, then `git ls-files > files.txt`.
@@ -76,8 +76,8 @@ Reseed after every change of `GATE_PASS`: the old slot unwraps a key that no lon
 - `w/covers/`: cover images (`SOURCES.md` lists where official ones came from).
 - `w/supabase/`: database schema, setup script and guide.
 - `games/subway-surfers/src` + `build.py`, `games/minecraft/src` + `mk.py`: sources for Subway Surfers and Minecraft (they generate their part files).
-- `games/rocket-league/src/`: Rocket League code segments, `games/rocket-league/models/`: 3D models, `games/rocket-league/notes/`: design notes.
-- `../prompt.txt` (the single brief for any AI working on the site), `w/agents_net/API.md`, `games/rocket-league/RLBRIEF.md`: rules, multiplayer API and car soccer architecture.
+- `games/rocket-soccer/src/`: Rocket Soccer source files, `games/rocket-soccer/models/`: generated 3D models, `games/rocket-soccer/notes/`: design notes.
+- `../prompt.txt` (the single brief for any AI working on the site), `w/agents_net/API.md`, `games/rocket-soccer/BRIEF.md`: rules, multiplayer API and the Rocket Soccer brief.
 - `t/`: browser test tools (`lib.js`: `open` opens one game with the backend mocked and reads errors, frame cost and diagnostics, `node t/lib.js play <html> <id> <dir> '<steps>'` screenshots it; `visitor`, `player` and `tests/` drive the real site on staging; `stage.py` builds the staging site); the rules for game and portal work are in `../prompt.txt`.
 - `w/new/diag.js`, `w/new/diagui.js`: the diagnostics recorder for test accounts. `w/new/i18n_*.json`: extra translation rows merged by `assemble.py`.
 - `design/`: the owner's home page and party lobby designs.
