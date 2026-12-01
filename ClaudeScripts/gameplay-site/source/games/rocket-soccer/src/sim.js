@@ -48,6 +48,14 @@
     dominus: { name: 'Dominus', hitbox: 'Dominus', ph: 'flat', wf: [50.3, 31.1, 12], wb: [-34.75, 33, 13.5] },
   };
   const BODY_IDS = Object.keys(BODIES);
+  Object.assign(BODIES, {
+    breakout: { name: 'Breakout', hitbox: 'Dominus', ph: 'flat', wf: [51.5, 26.67, 13.5], wb: [-35.75, 35, 15] },
+    merc: { name: 'Merc', hitbox: 'Octane', ph: 'default', wf: [51.25, 25.9, 15], wb: [-33.75, 29.5, 15] },
+    venom: { name: 'Venom', hitbox: 'Octane', ph: 'default', wf: [51.25, 25.9, 12.5], wb: [-34, 29.5, 15] },
+    paladin: { name: 'Paladin', hitbox: 'Dominus', ph: 'flat', mdl: 'dominus', wf: [49.97, 27.8, 12.5], wb: [-35.43, 20.28, 17] }
+  });
+  for (const k in BODIES) if (!BODY_IDS.includes(k)) BODY_IDS.push(k);
+  const DEF_BODY = 'octane';
   const TAU = Math.PI * 2, BR = CFG.ballR, BRW = CFG.ballRest;
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
   const curve = (c, x) => {

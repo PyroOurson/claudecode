@@ -52,10 +52,10 @@
           return out;
         };
         const GX = (g, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => { if (rx) g.rotateX(rx); if (ry) g.rotateY(ry); if (rz) g.rotateZ(rz); return g.translate(x, y, z); };
-        const saved = Object.assign({ play: 'cpu', size: 1, diff: 'pro', len: 300, cam: true, car: 'octane', name: 'Player', xp: 0, wins: 0, games: 0, vol: 85, mute: false, shake: false, chatf: 'all', qc: null, cs: null, ld: null, pxp: 0, seen: null, tier: 1, ttl: '', tbo: true, tsh: false, tsp: 'center', ifx: null, sbc: null }, api.load() || {});
+        const saved = Object.assign({ play: 'cpu', size: 1, diff: 'pro', len: 300, cam: true, car: DEF_BODY, name: 'Player', xp: 0, wins: 0, games: 0, vol: 85, mute: false, shake: false, chatf: 'all', qc: null, cs: null, ld: null, pxp: 0, seen: null, tier: 1, ttl: '', tbo: true, tsh: false, tsp: 'center', ifx: null, sbc: null }, api.load() || {});
         delete saved.car2;
         if (!DIFF[saved.diff]) saved.diff = 'pro';
-        if (!BODIES[saved.car]) saved.car = 'octane';
+        if (!BODIES[saved.car]) saved.car = DEF_BODY;
         if (![1, 2, 3].includes(saved.size)) saved.size = 1;
         if (![180, 300, 600].includes(saved.len)) saved.len = 300;
         if (!['cpu', 'train', 'online'].includes(saved.play)) saved.play = 'cpu';

@@ -2,7 +2,7 @@ import sys, os, json, subprocess
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(R, '..', '..', 'w', 'parts')
 PART = 'g_rocket-soccer'
-FILES = ['sim', 'rules', 'ai', 'net', 'ai2', 'shaders', 'style', 'boot', None, 'arena', 'pads', 'ball', 'cars', 'fx', 'ui', 'online', 'camera', 'audio', 'events', 'carfx', 'replay', 'hudloop', 'loop']
+FILES = ['sim', 'rules', 'ai', 'net', 'ai2', 'shaders', 'style', 'boot', None, 'arena', 'pads', 'ball', 'cars', 'fx', 'ui', 'online', 'camera', 'audio', 'camctl', 'events', 'carvis', 'worldvis', 'carfx', 'replay', 'hudloop', 'sound', 'post', 'loop', 'cover']
 only = [x for x in os.environ.get('RL_MODELS', '').split(',') if x]
 body = []
 for name in FILES:

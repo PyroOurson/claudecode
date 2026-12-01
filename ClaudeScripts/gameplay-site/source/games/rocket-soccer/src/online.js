@@ -109,7 +109,7 @@
             const hs = o.pl.filter(p => L.tm[p.id] === t);
             for (let i = 0; i < (L.bots ? L.size : Math.min(3, hs.length)); i++) {
               const p = hs[i];
-              if (p) { const inf = o.info[p.id] || {}, body = BODIES[inf.car] ? inf.car : 'octane'; roster.push({ team: t, slot: i, name: uiNetName(p.name) || uiNetName(inf.name) || 'Player', body, bot: false, cos: crCosOf(crLdClean(inf.ld, body), t) }); ids.push(p.id); }
+              if (p) { const inf = o.info[p.id] || {}, body = BODIES[inf.car] ? inf.car : DEF_BODY; roster.push({ team: t, slot: i, name: uiNetName(p.name) || uiNetName(inf.name) || 'Player', body, bot: false, cos: crCosOf(crLdClean(inf.ld, body), t) }); ids.push(p.id); }
               else { const body = BODY_IDS[Math.floor(Math.random() * BODY_IDS.length)]; roster.push({ team: t, slot: i, name: pool.splice(Math.floor(Math.random() * pool.length), 1)[0] || 'Bot', body, bot: true, cos: crBotCos(t, body) }); ids.push(null); }
             }
           }
@@ -128,7 +128,7 @@
         const guestStart = m => {
           const o = online;
           if (!o || !Array.isArray(m.roster) || !Array.isArray(m.ids) || m.roster.length !== m.ids.length || m.roster.length < 2 || m.roster.length > 6) return;
-          const roster = m.roster.map(r => { const team = r && r.team ? 1 : 0, body = r && BODIES[r.body] ? r.body : 'octane'; return { team, slot: clamp((r && r.slot) | 0, 0, 2), name: uiNetName(r && r.name) || 'Player', body, bot: !!(r && r.bot), cos: crCosClean(r && r.cos, team, body) }; });
+          const roster = m.roster.map(r => { const team = r && r.team ? 1 : 0, body = r && BODIES[r.body] ? r.body : DEF_BODY; return { team, slot: clamp((r && r.slot) | 0, 0, 2), name: uiNetName(r && r.name) || 'Player', body, bot: !!(r && r.bot), cos: crCosClean(r && r.cos, team, body) }; });
           const mi = m.ids.indexOf(o.id);
           if (mi < 0) return;
           W = makeWorld({ size: clamp(m.size | 0, 1, 3), diff: DIFF[m.diff] ? m.diff : 'pro', len: [180, 300, 600].includes(m.len) ? m.len : 300, roster, seed: Number.isFinite(m.seed) ? m.seed : undefined });
@@ -193,7 +193,7 @@
           if (o.role === 'host') {
             if (m.t === 'i') { if (m.m === o.mid && o.H) o.H.input(fid, m); return; }
             if (m.t === 'hi') {
-              o.info[fid] = { car: BODIES[m.car] ? m.car : 'octane', name: uiNetName(m.name) || 'Player', ld: crLdClean(m.ld, BODIES[m.car] ? m.car : 'octane') };
+              o.info[fid] = { car: BODIES[m.car] ? m.car : DEF_BODY, name: uiNetName(m.name) || 'Player', ld: crLdClean(m.ld, BODIES[m.car] ? m.car : DEF_BODY) };
               if (!o.room) { const p = o.pl.find(x => x.id === fid); if (p) p.name = o.info[fid].name; }
               if (ui === 'lobby') uiLbTry();
               if (o.ids && o.ids.includes(fid) && o.H && (ui === 'play' || ui === 'end')) api.net.sendTo(fid, uiStartMsg());

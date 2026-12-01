@@ -66,7 +66,7 @@ ClaudeScripts/gameplay-site/source/games/minecraft/src/interface.js
 ClaudeScripts/gameplay-site/source/games/minecraft/src/main.js
 ClaudeScripts/gameplay-site/source/games/minecraft/src/textures.js
 ClaudeScripts/gameplay-site/source/games/minecraft/src/world.js
-ClaudeScripts/gameplay-site/source/games/rocket-soccer/RLBRIEF.md
+ClaudeScripts/gameplay-site/source/games/rocket-soccer/BRIEF.md
 ClaudeScripts/gameplay-site/source/games/rocket-soccer/models/ball.json
 ClaudeScripts/gameplay-site/source/games/rocket-soccer/models/breakout.json
 ClaudeScripts/gameplay-site/source/games/rocket-soccer/models/dominus.json
@@ -89,9 +89,12 @@ ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/arena.js
 ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/audio.js
 ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/ball.js
 ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/boot.js
+ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/camctl.js
 ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/camera.js
 ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/carfx.js
 ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/cars.js
+ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/carvis.js
+ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/cover.js
 ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/events.js
 ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/fx.js
 ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/hudloop.js
@@ -99,12 +102,15 @@ ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/loop.js
 ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/net.js
 ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/online.js
 ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/pads.js
+ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/post.js
 ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/replay.js
 ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/rules.js
 ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/shaders.js
 ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/sim.js
+ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/sound.js
 ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/style.js
 ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/ui.js
+ClaudeScripts/gameplay-site/source/games/rocket-soccer/src/worldvis.js
 ClaudeScripts/gameplay-site/source/games/rocket-soccer/tools/cap.js
 ClaudeScripts/gameplay-site/source/games/rocket-soccer/tools/cargen.py
 ClaudeScripts/gameplay-site/source/games/rocket-soccer/tools/carsoccer/README.md

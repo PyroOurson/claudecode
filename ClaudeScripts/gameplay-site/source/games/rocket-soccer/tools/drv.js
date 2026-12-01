@@ -5,6 +5,7 @@ async function open(o = {}) {
   const { b, ctx } = await launchCtx({ viewport: { width: o.w || 1600, height: o.h || 900 }, dpr: o.dpr || 1, mobile: o.mobile });
   const store = Object.assign({ best: {}, plays: {}, recent: [], muted: true, theater: o.theater !== false }, o.store || {});
   await ctx.addInitScript(s => { try { if (!localStorage.getItem('gameplay:v1')) localStorage.setItem('gameplay:v1', s); } catch (e) {} }, JSON.stringify(store));
+  await ctx.addInitScript(q => { try { if (q !== 'auto') localStorage.setItem('gmrs:q', q); } catch (e) {} }, o.q == null ? '0' : String(o.q));
   if (o.init) await ctx.addInitScript(o.init);
   const p = await ctx.newPage();
   const errs = [];

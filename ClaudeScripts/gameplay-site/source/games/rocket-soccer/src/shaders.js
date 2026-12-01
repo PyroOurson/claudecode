@@ -64,15 +64,9 @@ $ .portrait .fxc{bottom:calc(var(--u)*11)}
 $ .portrait .fxk{bottom:calc(var(--u)*5)}
 `;
 
-  Object.assign(BODIES, {
-    breakout: { name: 'Breakout', hitbox: 'Dominus', ph: 'flat', wf: [51.5, 26.67, 13.5], wb: [-35.75, 35, 15] },
-    merc: { name: 'Merc', hitbox: 'Octane', ph: 'default', wf: [51.25, 25.9, 15], wb: [-33.75, 29.5, 15] },
-    venom: { name: 'Venom', hitbox: 'Octane', ph: 'default', wf: [51.25, 25.9, 12.5], wb: [-34, 29.5, 15] },
-    paladin: { name: 'Paladin', hitbox: 'Dominus', ph: 'flat', mdl: 'dominus', wf: [49.97, 27.8, 12.5], wb: [-35.43, 20.28, 17] }
-  });
-  for (const k in BODIES) if (!BODY_IDS.includes(k)) BODY_IDS.push(k);
   const NO_GL = { kicker: '3D', title: '3D unavailable', text: 'Your browser could not start WebGL. Try another browser or turn on hardware acceleration.', button: null };
-  const TEAMC = [0x2f7bff, 0xff7a1a], TEAMCSS = ['#3f8cff', '#ff8a2a'], TEAMN = ['Blue', 'Orange'];
+  const TEAMC = [0x14b8ff, 0xff3766], TEAMCSS = ['#2cc4ff', '#ff4d77'], TEAMN = ['Cyan', 'Crimson'], TEAMDK = ['#062a3d', '#3d0616'], TEAMLT = ['#9fe6ff', '#ffa3b8'];
+  const BRAND = { name: 'Rocket Soccer', arena: 'Meridian Bowl', track: 'Season Track', tag: 'Boost. Fly. Score.' };
   const el = (tag, cls, parent, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (parent) parent.append(e); return e; };
   const mmss = s => { s = Math.max(0, s); const m = Math.floor(s / 60), r = Math.floor(s % 60); return m + ':' + (r < 10 ? '0' : '') + r; };
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));

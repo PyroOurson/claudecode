@@ -23,7 +23,7 @@
           return crEnvT;
         };
         const crRar = [['Common', '#c3cad6'], ['Uncommon', '#8fe0a0'], ['Rare', '#5f9dff'], ['Very Rare', '#a57bff'], ['Import', '#ff5a5a'], ['Exotic', '#ffd24a'], ['Black Market', '#ff4fd8']];
-        const crTeam = [{ p: '#0a58fa', a: '#1b1c20' }, { p: '#fb9c0a', a: '#1b1c20' }], crOldP = { '#0866f0': '#0a58fa', '#ff6406': '#fb9c0a' }, crTeamL = ['#7fb0fd', '#fdb233'];
+        const crTeam = [{ p: '#0fb0f2', a: '#1b1c20' }, { p: '#f2325c', a: '#1b1c20' }], crOldP = { '#0866f0': '#0fb0f2', '#ff6406': '#f2325c', '#0a58fa': '#0fb0f2', '#fb9c0a': '#f2325c' }, crTeamL = ['#9fe6ff', '#ffa3b8'];
         const crCat = {
           decal: [
             { id: 'none', n: 'None', t: 0, r: 0 },

@@ -89,7 +89,7 @@
   let HXS = null;
   function hxShadow() {
     if (HXS) return HXS;
-    const c = makeCar(0, '', false, 'octane'), p = makeCar(0, '', false, 'octane');
+    const c = makeCar(0, '', false, DEF_BODY), p = makeCar(0, '', false, DEF_BODY);
     const W = { size: 1, diff: 'pro', cars: [c], ball: makeBall(), pads: [], events: [], score: [0, 0], state: 'play', stateT: 9, time: 0, tick: 0, pr: true, flip: false, mode: 'match', kickoff: false, train: null };
     return (HXS = { W, c, p, S: hxShape(), S0: hxShape(), r: Object.assign({}, HXR) });
   }
