@@ -2,6 +2,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -13,6 +14,40 @@ ALLOW = [
     'https://gameplaygames.firebaseapp.com/**',
     'https://pyroourson.github.io/claudecode/**',
 ]
+
+
+LOCKS = """do $gp_locks$
+declare
+  r record;
+  n integer := 0;
+  v_old text := current_setting('lock_timeout');
+begin
+  loop
+    n := n + 1;
+    begin
+      perform set_config('lock_timeout', '400ms', true);
+      for r in
+        select c.oid::regclass::text as t
+        from pg_catalog.pg_class c join pg_catalog.pg_namespace n2 on n2.oid = c.relnamespace
+        where c.relkind in ('r', 'p')
+          and (n2.nspname in ('public', 'private') or (n2.nspname = 'auth' and c.relname = 'users') or (n2.nspname = 'storage' and c.relname = 'objects'))
+          and (has_table_privilege(c.oid, 'UPDATE') or has_table_privilege(c.oid, 'DELETE') or has_table_privilege(c.oid, 'TRUNCATE'))
+        order by c.oid
+      loop
+        execute 'lock table ' || r.t || ' in access exclusive mode';
+      end loop;
+      exit;
+    exception when lock_not_available or deadlock_detected then
+      if n >= 60 then
+        raise;
+      end if;
+      perform pg_sleep(0.2);
+    end;
+  end loop;
+  perform set_config('lock_timeout', v_old, true);
+end
+$gp_locks$;
+"""
 
 
 def fail(msg):
@@ -56,7 +91,16 @@ def run_schema(token, ref):
     with open(path, encoding='utf-8') as f:
         text = f.read()
     print('Running gameplay.sql (%d KB)...' % (len(text) // 1024))
-    sql(token, ref, text, 'gameplay.sql')
+    tries = 6
+    for attempt in range(1, tries + 1):
+        code, out = call(token, 'POST', ref + '/database/query', {'query': LOCKS + text})
+        if code < 300:
+            break
+        busy = any(k in str(out) for k in ('40P01', '55P03', 'deadlock detected', 'lock timeout'))
+        if not busy or attempt == tries:
+            fail('gameplay.sql failed (HTTP %d): %s' % (code, out))
+        print('  The database was busy with players (try %d of %d). Nothing was changed. Trying again in 5 seconds...' % (attempt, tries))
+        time.sleep(5)
     sql(token, ref, "notify pgrst, 'reload schema';", 'schema reload')
     rows = sql(token, ref, "select c.relname as name, c.relrowsecurity as rls from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind = 'r' order by 1;", 'table check') or []
     for r in rows:
