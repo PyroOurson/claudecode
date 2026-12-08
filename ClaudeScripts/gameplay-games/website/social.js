@@ -498,7 +498,7 @@ const soMyName = () => SB.prof && (SB.prof.display_name || SB.prof.username) || 
 const soInitU = (uid, n) => soInit(SB.user && uid === SB.user.id ? soMyName() : n);
 const taFit = ta => { cmTa(ta); ta.style.height = ''; if (!ta.value || !ta.offsetParent) return; ta.style.height = 'auto'; ta.style.height = Math.min(120, ta.scrollHeight) + 'px'; };
 const soCalls = () => !!(window.Ameplay && Ameplay.calls && typeof Ameplay.calls.start === 'function' && (typeof Ameplay.calls.supported !== 'function' || Ameplay.calls.supported()));
-const soStrip = h => { try { return (new DOMParser().parseFromString(String(h || ''), 'text/html').body.textContent || '').trim(); } catch (e) { return ''; } };
+const soStrip = h => { try { const b = new DOMParser().parseFromString(String(h || ''), 'text/html').body; b.querySelectorAll('button').forEach(x => x.remove()); return (b.textContent || '').replace(/\s+/g, ' ').trim(); } catch (e) { return ''; } };
 const soAnd = (L, x = 0) => { const t = L.length + x, s = L.slice(0, 5); if (t < 2) return L[0] || ''; if (t <= 6 && !x) return auT('{a} and {b}').replace('{a}', L.slice(0, -1).join(', ')).replace('{b}', L[L.length - 1]); return s.length ? auT('{a} and {b}').replace('{a}', s.join(', ')).replace('{b}', auT('{n} others').replace('{n}', t - s.length)) : auT('{n} others').replace('{n}', t); };
 const soTyText = L => L.length === 1 ? auT('{u} is typing…').replace('{u}', L[0]) : L.length === 2 ? auT('{a} and {b} are typing…').replace('{a}', L[0]).replace('{b}', L[1]) : auT('Several people are typing…');
 function cvTitle(c) {
@@ -1184,7 +1184,7 @@ function dmTomb(m) {
   if (!m.deleted_by || m.deleted_by === m.from || m.deleted_as === 'author') return auT('{u} deleted this message').replace('{u}', soUName(m.from, null, m.name));
   return a && a.role === 'admin' ? auT('Deleted by {u}, a group admin').replace('{u}', a.name || a.username || '') : auT('Removed by a moderator');
 }
-function dmSnip(r) { return cmSnip(r) || (r.deleted || r.deleted_at ? auT('Deleted message') : r.kind === 'image' ? auT('Picture') : r.kind === 'file' ? auT('File · {n}').replace('{n}', r.name || (r.meta && r.meta.name) || r.body || '') : r.kind === 'invite' ? auT('Party invite') : r.kind === 'join' ? auT('Asked to join') : r.kind === 'game' && typeof tgPreview === 'function' ? tgPreview('game', r.meta) : String(r.body || '').split('\n')[0].slice(0, 160)); }
+function dmSnip(r) { return cmSnip(r) || (r.deleted || r.deleted_at ? auT('Deleted message') : r.kind === 'image' ? auT('Picture') : r.kind === 'file' ? auT('File · {n}').replace('{n}', (r.meta && r.meta.name) || r.name || r.body || '') : r.kind === 'invite' ? auT('Party invite') : r.kind === 'join' ? auT('Asked to join') : r.kind === 'game' && typeof tgPreview === 'function' ? tgPreview('game', r.meta) : String(r.body || '').split('\n')[0].slice(0, 160)); }
 function dmQuote(r) {
   const nm = SB.user && r.from === SB.user.id ? auT('You') : soUName(r.from, null, r.by);
   return `<button class="ch-q" type="button" data-ch="jump" data-q="${+r.id || 0}" style="--h:${soHue(r.from)}" aria-label="${esc(auT('Go to the message from {u}').replace('{u}', nm))}"><b translate="no">${esc(nm)}</b><span>${esc(dmSnip(r))}</span></button>`;

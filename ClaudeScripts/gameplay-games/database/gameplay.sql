@@ -4372,6 +4372,12 @@ begin
   end if;
   select r.id into v_id from public.user_reports r where r.reporter = v_me and r.target = p_uid and r.status = 'open' and r.created_at > now() - interval '1 day' order by r.id desc limit 1;
   if v_id is not null then
+    if v_details is not null then
+      update public.user_reports r set details = left(case when coalesce(r.details, '') = '' then v_details else r.details || E'
+
+' || v_details end, 1000)
+        where r.id = v_id and (r.details is null or position(v_details in r.details) = 0);
+    end if;
     if p_block then
       perform public.block_user(p_uid);
     end if;
@@ -10596,7 +10602,7 @@ begin
     end if;
     select coalesce(jsonb_agg(jsonb_build_object('u', m.user_id, 'r', case when private.chat_rr(v_me) and private.chat_rr(m.user_id) then greatest(m.last_read, m.since_id) else m.since_id end, 'g', greatest(m.got, m.last_read, m.since_id))), '[]'::jsonb) into v_seen
       from public.chat_members m where m.group_id = p_id and m.user_id <> v_me;
-    select coalesce(jsonb_agg(jsonb_build_object('id', d.id, 'from', d.from_id, 'kind', d.kind, 'body', left(d.body, 160), 'name', case when d.kind = 'file' then left(d.meta ->> 'name', 80) end, 'pin_at', d.pin_at, 'by', d.pin_by) order by d.pin_at desc), '[]'::jsonb) into v_pins
+    select coalesce(jsonb_agg(jsonb_build_object('id', d.id, 'from', d.from_id, 'kind', d.kind, 'body', left(d.body, 160), 'name', case when d.kind = 'file' then left(d.meta ->> 'name', 80) end, 'meta', case when d.kind in ('game', 'voice') then d.meta - 'path' - 'wave' end, 'pin_at', d.pin_at, 'by', d.pin_by) order by d.pin_at desc), '[]'::jsonb) into v_pins
       from public.dms d where d.group_id = p_id and d.id > greatest(v_since, v_clear) and d.pin_at is not null and d.deleted_at is null and (d.exp_at is null or d.exp_at > now())
         and not exists (select 1 from public.chat_hidden h where h.user_id = v_me and h.msg_id = d.id);
   elsif p_kind = 'dm' then
@@ -10617,7 +10623,7 @@ begin
     v_seen := jsonb_build_array(jsonb_build_object('u', p_id,
       'r', case when private.chatmsg_rr(p_id, v_me) then coalesce((select d.id from public.dms d where d.from_id = v_me and d.to_id = p_id and d.read_at is not null order by d.id desc limit 1), 0) else 0 end,
       'g', coalesce((select d.id from public.dms d where d.from_id = v_me and d.to_id = p_id and (d.got_at is not null or d.read_at is not null) order by d.id desc limit 1), 0)));
-    select coalesce(jsonb_agg(jsonb_build_object('id', d.id, 'from', d.from_id, 'kind', d.kind, 'body', left(d.body, 160), 'name', case when d.kind = 'file' then left(d.meta ->> 'name', 80) end, 'pin_at', d.pin_at, 'by', d.pin_by) order by d.pin_at desc), '[]'::jsonb) into v_pins
+    select coalesce(jsonb_agg(jsonb_build_object('id', d.id, 'from', d.from_id, 'kind', d.kind, 'body', left(d.body, 160), 'name', case when d.kind = 'file' then left(d.meta ->> 'name', 80) end, 'meta', case when d.kind in ('game', 'voice') then d.meta - 'path' - 'wave' end, 'pin_at', d.pin_at, 'by', d.pin_by) order by d.pin_at desc), '[]'::jsonb) into v_pins
       from public.dms d where ((d.from_id = v_me and d.to_id = p_id) or (d.from_id = p_id and d.to_id = v_me)) and d.id > v_clear and d.pin_at is not null and d.deleted_at is null and (d.exp_at is null or d.exp_at > now())
         and not exists (select 1 from public.chat_hidden h where h.user_id = v_me and h.msg_id = d.id);
   else
@@ -11999,14 +12005,15 @@ begin
     or not ((v_k in ('login', 'signup', 'verify') and v_m in ('email', 'username', 'google', 'google_relay', '', 'recovery'))
       or (v_k = 'recover' and v_m = 'email')
       or (v_k = 'password' and v_m in ('recovery', 'settings'))
-      or (v_k = 'name' and v_m in ('signup', 'choose', 'rename'))) then
+      or (v_k = 'name' and v_m in ('signup', 'choose', 'rename'))
+      or (v_k = 'word' and v_m in ('username', 'display', 'group', 'descr', 'poll', 'story', 'other'))) then
     return false;
   end if;
   if private.over('sec:' || coalesce(md5(v_ip), auth.uid()::text, 'none'), date_trunc('hour', now()), 120) then
     return false;
   end if;
   v_g := private.sd_geo();
-  if v_k = 'name' then
+  if v_k in ('name', 'word') then
     insert into private.sd_sec (kind, method, ok, code, uid, ip_h, cc, acct)
     values (v_k, v_m, p_ok, left(regexp_replace(lower(coalesce(p_code, '')), '[^a-z0-9_]', '', 'g'), 40), null, null, v_g[1], private.sd_acct(auth.uid()));
   else
@@ -12105,11 +12112,14 @@ as $$
 begin
   if tg_table_name = 'tickets' then
     if tg_op = 'INSERT' then
-      insert into private.sd_ticket (ticket_id, opened_at, acct) values (new.id, new.created_at, private.sd_acct(new.user_id)) on conflict (ticket_id) do nothing;
+      insert into private.sd_ticket (ticket_id, opened_at, acct, topic) values (new.id, new.created_at, private.sd_acct(new.user_id), case when new.subject like 'Report: %' then 'report' end) on conflict (ticket_id) do nothing;
     elsif new.status is distinct from old.status then
       insert into private.sd_ticket as t (ticket_id, opened_at, acct, closed_at)
       values (new.id, new.created_at, private.sd_acct(new.user_id), case when new.status = 'closed' then now() end)
       on conflict (ticket_id) do update set closed_at = case when new.status = 'closed' then coalesce(t.closed_at, now()) else null end;
+      if new.status = 'open' and old.status = 'closed' then
+        insert into private.sd_ticket_ev (ticket_id, by_staff) values (new.id, auth.uid() is distinct from new.user_id);
+      end if;
     end if;
   elsif new.is_admin then
     update private.sd_ticket t set first_staff_at = new.created_at
@@ -12414,6 +12424,12 @@ begin
   delete from private.sd_roll where k like 'm20:%' and day < (now() at time zone 'Europe/Paris')::date - 400;
   delete from private.sd_gone where at < now() - interval '1096 days';
   delete from private.sd_ticket where opened_at < now() - interval '1096 days';
+  if to_regclass('private.sd_adb') is not null then
+    delete from private.sd_adb where day < (now() at time zone 'Europe/Paris')::date - 1096;
+  end if;
+  if to_regclass('private.sd_ticket_ev') is not null then
+    delete from private.sd_ticket_ev where at < now() - interval '1096 days';
+  end if;
   delete from private.sd_mark where day < (now() at time zone 'Europe/Paris')::date - 1096;
 end;
 $$;
@@ -17018,6 +17034,13 @@ begin
         when 'recap' then case when e.p ->> 'act' = 'open' then 'm89:recap' end
         when 'tile_click' then case when e.p ->> 'src' = 'today' then 'm89:today' end end, '', e.cc, e.sdev, e.acct, 1, 0
       from pg_temp.sd_e e where e.event in ('notif', 'friend', 'recap', 'tile_click')
+    union all select 'm90:' || coalesce(t.topic, 'none'), '', '*', '*', t.acct, 1, 0 from private.sd_ticket t where t.opened_at >= v_t0 and t.opened_at < v_t1
+    union all select v.k, '', '*', '*', t.acct, 1, 0
+      from private.sd_ticket_ev e join private.sd_ticket t on t.ticket_id = e.ticket_id
+      cross join lateral (values ('m90.ro:' || coalesce(t.topic, 'none')), ('m90.rb:' || case when e.by_staff then 'staff' else 'player' end)) v(k)
+      where e.at >= v_t0 and e.at < v_t1
+    union all select 'm92:' || q.method, '', q.cc, '*', coalesce(q.acct, 'anon'), 1, 0
+      from private.sd_sec q where q.kind = 'word' and q.at >= v_t0 and q.at < v_t1
   ) u
   where u.k is not null and u.s is not null
   group by u.k, u.game, u.cc, u.dev, u.acct;
@@ -17249,6 +17272,27 @@ begin
         group by 1) q), '{}'::jsonb),
       'off', coalesce((select jsonb_agg(jsonb_build_array(e.k, coalesce(e.v ->> 'mode', 'on'), private.jnum(e.v, 'share')) order by e.k)
         from public.site_flags f cross join lateral jsonb_each(f.features) e(k, v) where f.id = 1 and jsonb_typeof(e.v) = 'object' and coalesce(e.v ->> 'mode', 'on') <> 'on'), '[]'::jsonb)));
+  if to_regclass('private.sd_adb') is not null then
+    r := r || jsonb_build_object('adb', coalesce((
+      select jsonb_agg(jsonb_build_array(q.dev, q.yes, q.no) order by q.dev)
+      from (select a.dev, coalesce(sum(a.n) filter (where a.k = 'on'), 0) as yes, coalesce(sum(a.n) filter (where a.k = 'off'), 0) as no
+        from private.sd_adb a where a.day between p_from and p_to and (p_dev is null or a.dev = p_dev) group by a.dev) q), '[]'::jsonb));
+  end if;
+  if to_regclass('private.sd_cal') is not null then
+    with d as materialized (
+      select z.d::date as day, private.sd_daytype(z.d::date) as t from generate_series(p_from, least(p_to, v_today), interval '1 day') z(d)
+    )
+    select r || jsonb_build_object(
+      'sch', jsonb_build_object(
+        'days', coalesce((select jsonb_object_agg(q.t, q.n) from (select d.t, count(*) as n from d group by 1) q), '{}'::jsonb),
+        'h', coalesce((select jsonb_agg(jsonb_build_array(q.t, q.h, q.n) order by q.t, q.h) from (
+          select d.t, hh.h, count(*) as n
+          from private.sd_act a join d on d.day = a.day cross join generate_series(0, 23) hh(h)
+          where a.game = v_g and a.acct = any (p_acct) and (p_cc is null or a.cc = p_cc) and (p_dev is null or a.dev = p_dev) and (a.hrs >> hh.h) & 1 = 1
+          group by 1, 2) q), '[]'::jsonb)),
+      'cal', coalesce((select jsonb_agg(jsonb_build_array(c.id, c.kind, c.zone, c.d0, c.d1, c.label) order by c.d0, c.zone, c.id) from private.sd_cal c), '[]'::jsonb))
+    into r;
+  end if;
   return r;
 end;
 $$;
@@ -18743,3 +18787,191 @@ notify pgrst, 'reload schema';
 -- The browser reports when the notification list is opened and which kind of notification is clicked; the recap opening
 -- the site already reports is now kept.
 insert into private.an_events (event) select unnest(array['notif', 'recap']) on conflict (event) do nothing;
+
+-- 2026-12-08 stats: the last four statistics (gp-board/stats_new.md N22, N36, N38, N46). Players per hour on French school days,
+-- weekends and school holidays, from a holiday table the admins can edit (seeded once with the 2026-2027 dates of zones A, B and C
+-- published by the Ministry of Education on data.education.gouv.fr, dataset fr-en-calendrier-scolaire, and the public holidays);
+-- the topic of support tickets and when a closed ticket is opened again; the share of sessions with an ad blocker by device
+-- class, kept only as day totals with no session, visitor or account; refusals of the word filter noted by the browser
+-- without the text. Totals only, nothing per player.
+create table if not exists private.sd_adb (
+  day date not null,
+  dev text not null,
+  k text not null,
+  n integer not null default 0,
+  primary key (day, dev, k)
+);
+alter table private.sd_adb drop constraint if exists sd_adb_check;
+alter table private.sd_adb add constraint sd_adb_check check (dev in ('desktop', 'tablet', 'phone', 'other') and k in ('on', 'off'));
+alter table private.sd_adb enable row level security;
+revoke all on table private.sd_adb from public, anon, authenticated;
+
+create or replace function public.adb_note(p_dev text, p_on boolean)
+returns boolean
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  v_d text := lower(coalesce(p_dev, ''));
+  v_ip text := nullif(private.client_ip(), '');
+begin
+  if p_on is null then
+    return false;
+  end if;
+  if v_d not in ('desktop', 'tablet', 'phone') then
+    v_d := 'other';
+  end if;
+  if private.over('ab:' || coalesce(md5(v_ip), 'none'), date_trunc('hour', now()), 600) then
+    return false;
+  end if;
+  insert into private.sd_adb as a (day, dev, k, n) values ((now() at time zone 'Europe/Paris')::date, v_d, case when p_on then 'on' else 'off' end, 1)
+    on conflict (day, dev, k) do update set n = a.n + 1 where a.n < 1000000;
+  return true;
+end;
+$$;
+revoke all on function public.adb_note(text, boolean) from public, anon, authenticated;
+grant execute on function public.adb_note(text, boolean) to anon, authenticated;
+
+alter table public.tickets add column if not exists topic text;
+alter table public.tickets drop constraint if exists tickets_topic_check;
+alter table public.tickets add constraint tickets_topic_check check (topic is null or topic in ('account', 'game', 'chat', 'idea', 'other', 'report'));
+alter table private.sd_ticket add column if not exists topic text;
+
+create table if not exists private.sd_ticket_ev (
+  id bigint generated always as identity primary key,
+  ticket_id bigint not null,
+  at timestamptz not null default now(),
+  by_staff boolean not null default false
+);
+create index if not exists sd_ticket_ev_at_idx on private.sd_ticket_ev (at);
+alter table private.sd_ticket_ev enable row level security;
+revoke all on table private.sd_ticket_ev from public, anon, authenticated;
+
+create or replace function public.ticket_topic(p_ticket bigint, p_topic text)
+returns boolean
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  v_uid uuid := auth.uid();
+begin
+  if v_uid is null then
+    raise exception 'Not signed in' using errcode = '28000';
+  end if;
+  if p_topic is null or p_topic not in ('account', 'game', 'chat', 'idea', 'other') then
+    raise exception 'Bad topic' using errcode = '22023';
+  end if;
+  update public.tickets t set topic = p_topic where t.id = p_ticket and t.user_id = v_uid and t.topic is null;
+  if not found then
+    return false;
+  end if;
+  update private.sd_ticket s set topic = p_topic where s.ticket_id = p_ticket;
+  return true;
+end;
+$$;
+revoke all on function public.ticket_topic(bigint, text) from public, anon, authenticated;
+grant execute on function public.ticket_topic(bigint, text) to authenticated;
+
+update private.sd_ticket s set topic = 'report'
+from public.tickets t where t.id = s.ticket_id and s.topic is null and t.subject like 'Report: %';
+
+create table if not exists private.sd_cal (
+  id bigint generated always as identity primary key,
+  kind text not null,
+  zone text not null default 'all',
+  d0 date not null,
+  d1 date not null,
+  label text not null default '',
+  at timestamptz not null default now(),
+  by_id uuid
+);
+alter table private.sd_cal drop constraint if exists sd_cal_check;
+alter table private.sd_cal add constraint sd_cal_check check (kind in ('year', 'holiday', 'public') and zone in ('A', 'B', 'C', 'all') and d1 >= d0 and d1 - d0 <= 400 and char_length(label) <= 80);
+create index if not exists sd_cal_d_idx on private.sd_cal (d0, d1);
+alter table private.sd_cal enable row level security;
+revoke all on table private.sd_cal from public, anon, authenticated;
+
+create or replace function private.sd_daytype(p_day date)
+returns text
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select case
+    when extract(isodow from p_day) >= 6 then 'we'
+    when exists (select 1 from private.sd_cal c where c.kind = 'public' and p_day between c.d0 and c.d1)
+      or exists (select 1 from private.sd_cal c where c.kind = 'holiday' and c.zone = 'all' and p_day between c.d0 and c.d1) then 'hol'
+    else case (select count(distinct c.zone) from private.sd_cal c where c.kind = 'holiday' and c.zone <> 'all' and p_day between c.d0 and c.d1)
+      when 3 then 'hol'
+      when 0 then case when exists (select 1 from private.sd_cal c where c.kind = 'year' and p_day between c.d0 and c.d1) then 'sch' else 'none' end
+      else 'part' end
+  end;
+$$;
+revoke all on function private.sd_daytype(date) from public, anon, authenticated;
+
+create or replace function public.admin_sd_cal_set(p_id bigint, p_kind text, p_zone text, p_d0 date, p_d1 date, p_label text)
+returns bigint
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  v_me uuid := private.need_admin();
+  v_id bigint := p_id;
+  v_label text := left(btrim(regexp_replace(coalesce(p_label, ''), '[[:cntrl:]]', '', 'g')), 80);
+begin
+  if p_kind is null then
+    delete from private.sd_cal c where c.id = p_id;
+    if not found then
+      raise exception 'not_found' using errcode = 'P0002';
+    end if;
+    perform private.admin_log('sd_cal', null, jsonb_build_object('id', p_id, 'act', 'delete'));
+    return p_id;
+  end if;
+  if p_kind not in ('year', 'holiday', 'public') or coalesce(p_zone, '') not in ('A', 'B', 'C', 'all') or p_d0 is null or p_d1 is null or p_d1 < p_d0 or p_d1 - p_d0 > 400 then
+    raise exception 'bad_period' using errcode = '22023';
+  end if;
+  if p_id is null then
+    insert into private.sd_cal (kind, zone, d0, d1, label, by_id) values (p_kind, p_zone, p_d0, p_d1, v_label, v_me) returning id into v_id;
+  else
+    update private.sd_cal c set kind = p_kind, zone = p_zone, d0 = p_d0, d1 = p_d1, label = v_label, at = now(), by_id = v_me where c.id = p_id;
+    if not found then
+      raise exception 'not_found' using errcode = 'P0002';
+    end if;
+  end if;
+  perform private.admin_log('sd_cal', null, jsonb_build_object('id', v_id, 'act', case when p_id is null then 'add' else 'edit' end, 'kind', p_kind, 'zone', p_zone, 'd0', p_d0, 'd1', p_d1));
+  return v_id;
+end;
+$$;
+revoke all on function public.admin_sd_cal_set(bigint, text, text, date, date, text) from public, anon, authenticated;
+grant execute on function public.admin_sd_cal_set(bigint, text, text, date, date, text) to authenticated;
+
+do $$
+begin
+  if not exists (select 1 from private.once_done where id = '2026-12-08 school calendar 2026-2027') then
+    insert into private.sd_cal (kind, zone, d0, d1, label) values
+      ('year', 'all', '2026-09-01', '2027-07-02', 'School year 2026-2027'),
+      ('holiday', 'all', '2026-10-17', '2026-11-01', 'Toussaint'),
+      ('holiday', 'all', '2026-12-19', '2027-01-03', 'Noël'),
+      ('holiday', 'C', '2027-02-06', '2027-02-21', 'Hiver'),
+      ('holiday', 'A', '2027-02-13', '2027-02-28', 'Hiver'),
+      ('holiday', 'B', '2027-02-20', '2027-03-07', 'Hiver'),
+      ('holiday', 'C', '2027-04-03', '2027-04-18', 'Printemps'),
+      ('holiday', 'A', '2027-04-10', '2027-04-25', 'Printemps'),
+      ('holiday', 'B', '2027-04-17', '2027-05-02', 'Printemps'),
+      ('holiday', 'all', '2027-05-07', '2027-05-07', 'Pont de l''Ascension'),
+      ('holiday', 'all', '2027-07-03', '2027-08-31', 'Été'),
+      ('public', 'all', '2026-11-11', '2026-11-11', 'Armistice'),
+      ('public', 'all', '2027-03-29', '2027-03-29', 'Lundi de Pâques'),
+      ('public', 'all', '2027-05-06', '2027-05-06', 'Ascension'),
+      ('public', 'all', '2027-05-17', '2027-05-17', 'Lundi de Pentecôte');
+    insert into private.once_done (id) values ('2026-12-08 school calendar 2026-2027');
+  end if;
+end;
+$$;

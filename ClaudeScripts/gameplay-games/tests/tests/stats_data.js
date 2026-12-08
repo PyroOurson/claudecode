@@ -289,9 +289,9 @@ const hide = p => p.evaluate(() => { Object.defineProperty(document, 'visibility
     must(await V.page.evaluate(() => !!Ameplay.statsData.data), 'the Data view loaded: ' + await V.page.evaluate(() => (document.querySelector('.sd-msg') || {}).textContent));
     await sleep(800);
     const view = await V.page.evaluate(() => ({ cards: document.querySelectorAll('.sd-card').length, errs: [...document.querySelectorAll('.sd-err')].map(e => e.textContent), csv: Ameplay.statsData.csv(), groups: document.querySelectorAll('.sd-grp').length, ads: document.querySelectorAll('#sd-g-ads .sd-card').length }));
-    must(view.cards === 99 && !view.errs.length, 'the Data view draws 99 measures without errors: ' + view.cards + ' ' + view.errs.join(' | '));
-    must([...Array(99).keys()].every(i => new RegExp('(^|\\n)' + (i + 1) + ',').test(view.csv)), 'the CSV export has every measure');
-    must(view.groups === 7 && view.ads === 4, 'the group "Advertising (for later)" holds its measures: ' + view.groups + ' groups, ' + view.ads + ' measures');
+    must(view.cards === 103 && !view.errs.length, 'the Data view draws 103 measures without errors: ' + view.cards + ' ' + view.errs.join(' | '));
+    must([...Array(103).keys()].every(i => new RegExp('(^|\\n)' + (i + 1) + ',').test(view.csv)), 'the CSV export has every measure');
+    must(view.groups === 7 && view.ads === 5, 'the group "Advertising (for later)" holds its measures: ' + view.groups + ' groups, ' + view.ads + ' measures');
     await V.page.evaluate(() => { const s = document.querySelector('[data-sdf="game"]'); s.value = 'snake'; s.dispatchEvent(new Event('change', { bubbles: true })); });
     await V.page.waitForFunction(() => Ameplay.statsData.data && Ameplay.statsData.data.filters.game === 'snake', null, { timeout: 60000 });
     await V.page.evaluate(() => { const h = document.querySelector('#sd-m9 th button[data-sdk="o"]'); if (h) h.click(); });
@@ -302,7 +302,7 @@ const hide = p => p.evaluate(() => { Object.defineProperty(document, 'visibility
     const over = await V.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     must(over <= 1, 'no sideways scrolling at phone width: ' + over);
     await V.shot(SHOTS, 'stats_data_phone_dark', false);
-    const SYN = { zzsyn: 1, from: '2026-12-01', to: '2026-12-01', pending: 0, daily: [[0, 'm70.v', 5, 0], [0, 'm3.n', 8, 800], [0, 'm74', 24, 24]], ret: [], heat: [], errs: [], act: [{ d: '2026-12-01', dau: 40, wau: 45, mau: 50 }],
+    const SYN = { zzsyn: 1, from: '2026-12-01', to: '2026-12-01', pending: 0, daily: [[0, 'm70.v', 5, 0], [0, 'm3.n', 8, 800], [0, 'm74', 24, 24], [0, 'm92', 5, 0]], ret: [], heat: [], errs: [], act: [{ d: '2026-12-01', dau: 40, wau: 45, mau: 50 }],
       rows: [['m51', 'snake', 4, 1], ['m52.t', 'snake', 2, 6], ['m52.b:<5', 'snake', 2, 0], ['m54', '', 10, 4], ['m54.re', '', 3, 0], ['m55:cat=arcade', '', 4, 2], ['m56:bar', 'snake', 2, 0], ['m56:key', 'snake', 3, 0],
         ['m53.b:<7200', '', 1, 5000], ['m53.b:>=7200', '', 1, 10000], ['m61', '', 6, 30], ['m62.dm', '', 20, 0], ['m62.grp', '', 10, 0], ['m63', '', 10, 7], ['m63.t', '', 7, 700],
         ['m40:text', '', 200, 0], ['m64.react', '', 10, 0], ['m64.edit', '', 4, 0], ['m64.del', '', 2, 0], ['m65.dm:ans', '', 3, 600], ['m65.dm:no', '', 1, 0], ['m65.group:ans', '', 1, 300], ['m65.vid', '', 2, 0],
@@ -324,13 +324,17 @@ const hide = p => p.evaluate(() => { Object.defineProperty(document, 'visibility
         ['m85.open:image', '', 2, 120], ['m85.open:voice', '', 2, 60], ['m85.exp', '', 7, 0], ['m85.loc:approx', '', 3, 0], ['m85.loc:exact', '', 1, 0], ['m85.tm:86400', '', 2, 0], ['m85.tm:0', '', 1, 0],
         ['m86:text', '', 3, 0], ['m86:image', '', 2, 0], ['m86:voice', '', 1, 20], ['m86.view', '', 12, 3], ['m86.rx', '', 3, 0], ['m86.re', '', 2, 0], ['m86.rep', '', 1, 0], ['m86.aud:all', '', 4, 0], ['m86.aud:only', '', 2, 0], ['m86.vu', '', 5, 0], ['m86.del', '', 1, 0],
         ['m87.new', '', 3, 0], ['m87.off', '', 1, 0], ['m87.j:seen', '', 4, 0], ['m87.j:asked', '', 2, 0], ['m87.j:joined', '', 3, 0], ['m87.j:refused', '', 1, 0], ['m87.ok', '', 2, 0],
-        ['m88:open', '', 7, 0], ['m88.click:dm', '', 4, 0], ['m88.click:invite', '', 1, 0], ['m88.toast:dm', '', 2, 0], ['m88.toast:friend', '', 1, 0], ['m89:fcode', '', 2, 0], ['m89:recap', '', 5, 0], ['m89:today', '', 8, 0]],
+        ['m88:open', '', 7, 0], ['m88.click:dm', '', 4, 0], ['m88.click:invite', '', 1, 0], ['m88.toast:dm', '', 2, 0], ['m88.toast:friend', '', 1, 0], ['m89:fcode', '', 2, 0], ['m89:recap', '', 5, 0], ['m89:today', '', 8, 0],
+        ['m90:account', '', 3, 0], ['m90:game', '', 1, 0], ['m90:report', '', 2, 0], ['m90:none', '', 4, 0], ['m90.ro:account', '', 1, 0], ['m90.ro:report', '', 1, 0], ['m90.rb:player', '', 1, 0], ['m90.rb:staff', '', 1, 0], ['m42.res', '', 8, 0],
+        ['m92:poll', '', 2, 0], ['m92:username', '', 1, 0], ['m92:story', '', 1, 0], ['m92:group', '', 1, 0]],
       x: { rg: [['snake', 4, 1]], fav: [['snake', 3], ['pong', 2]], freq: { '1': 6, '2-3': 2, '8-15': 1, '16+': 1 }, churn: { prev: 10, cur: 8, kept: 6 }, back: [['2026-11-30', 8, 2], ['2026-12-07', 9, 1]], fg: [['snake', 4, 4, 2, 2, 1]],
         fr: { n: 10, f0: 4, f1: 3, f2: 2, f5: 1, f10: 0, hid: 2 }, gact: 2, grp: { '2': 1, '3-4': 1 }, rep3: 1, open: { '<1h': 1, '7d+': 2 }, ideas: { n: 4, st: { new: 2, done: 2 }, rn: 2, rs: 7200 }, nw: [['snake', '2026-12-01', 12, 5]],
         bld: [['10.12345', '2026-11-20', 6, 3], ['9.12000', '2026-11-01', 2, 1]], rel: { v: 10, d0: '2026-11-20', d90: '2026-11-23' },
         cons: [['2026-12-01', 50, 20, 5, 15]], pgs: { since: '2026-11-30T10:00:00Z', rows: [['admin_data', 69, 8955.4, 129.79, 1531.7], ['username_check', 1000, 500, 0.5, 20]] },
         cg: { g: 10, g2a: 4, gsend: 2, gedit: 3, gadd: 1, gappr: 1, glink: 1, gdesc: 5, gtm: 2, arch: { dm: 3, group: 1 }, mute: { dm: 2, group: 2 }, clr: 1, rcpt: 6, ls: { everyone: 20, friends: 3, nobody: 2 }, gask: 4, dmt: { '604800': 3 }, smu: 4, sau: { all: 10, only: 2 } },
-        nf: { fc: 12, fcn: 3, sc: 7, bd: 2, vl: 9, vn: 3, pc: 4, pca: 3, ch: 5, chp: 4, che: 2, stk: { '1': 3, '2-3': 2, '8-14': 1, '31+': 1 }, off: [['zzfeat', 'share', 25], ['zzoff', 'off', null]] } } };
+        nf: { fc: 12, fcn: 3, sc: 7, bd: 2, vl: 9, vn: 3, pc: 4, pca: 3, ch: 5, chp: 4, che: 2, stk: { '1': 3, '2-3': 2, '8-14': 1, '31+': 1 }, off: [['zzfeat', 'share', 25], ['zzoff', 'off', null]] },
+        adb: [['desktop', 2, 6], ['phone', 2, 2]], sch: { days: { sch: 2, we: 1, hol: 0, part: 1 }, h: [['sch', 9, 12], ['sch', 17, 36], ['we', 15, 12], ['part', 9, 36]] },
+        cal: [[1, 'holiday', 'A', '2027-02-13', '2027-02-28', 'Hiver'], [2, 'public', 'all', '2026-11-11', '2026-11-11', 'Armistice']] } };
     const WANT = { 51: { 'Game visits ended': '4', 'Ended within 30 seconds': '25 %' }, 52: { 'Average': '3 s', 'Game visits': '2' }, 53: { 'Players': '4', 'Back within 7 days': '25 %' },
       55: { 'Searches': '10', 'Followed by a game': '40 %', 'Retyped': '3' }, 56: { 'Favourites': '5', 'Games': '2' }, 57: { 'Pauses': '5', 'With the button': '2', 'With the key': '3' },
       58: { 'Player-days': '2', 'Average per player per day': '2.1 h', 'Playtime from players over 2 hours a day': '66.7 %' }, 59: { 'Players': '10', 'Came on 8 days or more': '20 %' },
@@ -357,8 +361,12 @@ const hide = p => p.evaluate(() => { Object.defineProperty(document, 'visibility
       96: { 'Links created': '3', 'Turned off': '1', 'Links opened': '10', 'Joined': '30 %', 'Approved': '2' },
       97: { 'Groups': '10', 'More than one admin': '40 %', 'Archived chats': '4', 'Muted chats': '4', 'Read receipts off': '6' },
       98: { 'List opened': '7', 'Clicked in the list': '5', 'Pop-ups clicked': '3' },
-      99: { 'Friend codes now': '12', 'Profiles with a showcase': '7', 'Recaps opened': '5', 'Play requests answered': '75 %', 'Streaks going on': '7' } };
-    const TXT = { 54: '2 h', 61: '50 %', 75: '12', 76: '50', 78: '12,345', 83: 'otp_expired', 85: '0.67', 87: '1.53 s', 88: 'Could not hear', 89: 'Muted someone', 90: 'Speaker', 91: 'Through the relay', 94: '24 hours', 95: 'Everyone except some', 96: 'Only looked', 97: 'Admins approve joins from links', 98: 'Game invitation', 99: 'Part of the players' };
+      99: { 'Friend codes now': '12', 'Profiles with a showcase': '7', 'Recaps opened': '5', 'Play requests answered': '75 %', 'Streaks going on': '7' },
+      100: { 'Tickets': '10', 'Reopened': '2', 'Reopened per 100 closed': '25', 'Reopened by the player': '50 %', 'Most common topic': 'No topic given' },
+      101: { 'Sessions checked': '12', 'With an ad blocker': '33.3 %', 'On computers': '25 %', 'On phones': '50 %' },
+      102: { 'Refusals': '5', 'Per day': '5', 'Usernames': '1', 'Polls and stories': '3' },
+      103: { 'School days': '1', 'Weekends': '0.5', 'Holidays': '–', 'Some zones on holiday': '1.5', 'Busiest hour on school days': '17:00' } };
+    const TXT = { 54: '2 h', 61: '50 %', 75: '12', 76: '50', 78: '12,345', 83: 'otp_expired', 85: '0.67', 87: '1.53 s', 88: 'Could not hear', 89: 'Muted someone', 90: 'Speaker', 91: 'Through the relay', 94: '24 hours', 95: 'Everyone except some', 96: 'Only looked', 97: 'Admins approve joins from links', 98: 'Game invitation', 99: 'Part of the players', 100: 'Report a player', 101: 'Tablet', 102: 'Group names', 103: 'Public holiday · All zones' };
     await V.page.evaluate(() => window.gpI18n && gpI18n.set && gpI18n.set('en'));
     await V.page.evaluate(p => { const o = Ameplay.statsData.rpc; window.__sdRpc = o; Ameplay.statsData.rpc = async (f, b) => f === 'admin_measures' ? JSON.parse(JSON.stringify(p)) : o(f, b); Ameplay.statsData.refresh(); }, SYN);
     await V.page.waitForFunction(() => Ameplay.statsData.data && Ameplay.statsData.data.zzsyn, null, { timeout: 30000 });
@@ -366,9 +374,10 @@ const hide = p => p.evaluate(() => { Object.defineProperty(document, 'visibility
     const got = await V.page.evaluate(() => { const o = {}; document.querySelectorAll('.sd-card').forEach(c => { const n = +c.dataset.sdn; if (n < 51) return; o[n] = { k: {}, t: c.textContent.replace(/\s+/g, ' ') }; c.querySelectorAll('.sd-kpi').forEach(k => { o[n].k[k.querySelector('span').textContent] = k.querySelector('b').textContent.replace(/\s+/g, ' '); }); }); return o; });
     for (const [n, w] of Object.entries(WANT)) for (const [l, v] of Object.entries(w)) must(got[n] && got[n].k[l] === v, `${n} ${l} drawn from its keys: ${got[n] && got[n].k[l]} (want ${v})`);
     for (const [n, v] of Object.entries(TXT)) must(got[n] && got[n].t.includes(v), `${n} shows ${v}`);
+    must(got[102] && got[102].t.includes('counted only for players who allow statistics'), '102 says the refusals are counted only for players who allow statistics');
     await V.page.evaluate(() => { Ameplay.statsData.rpc = window.__sdRpc; });
     log.push('D: Data view drawn, filtered, sorted, exported; screenshots in ' + SHOTS);
-    log.push('E: measures 51 to 99 drawn from a known set of keys');
+    log.push('E: measures 51 to 103 drawn from a known set of keys');
 
     const C = await lib.player(b, 'ann', { viewport: { width: 1366, height: 900 }, init: NOPAD });
     const pc = C.page;
@@ -567,6 +576,89 @@ const hide = p => p.evaluate(() => { Object.defineProperty(document, 'visibility
       must(ne.length && ne.every(p => Object.keys(p).every(k => k === 'a' || k === 'k')), 'I: the notification events carry the action and the kind only, never the text or who sent it');
     } finally { await NI.close().catch(() => {}); try { sql(`delete from public.dms where body = 'zz notification test' and group_id is null`); } catch (e) {} }
     log.push('I: opening the notification list and clicking a notification (list or pop-up) send the kind only');
+
+    const until2 = async (fn, ms) => { const t0 = Date.now(); for (;;) { const r = await fn().catch(() => null); if (r) return r; if (Date.now() - t0 > ms) return null; await sleep(250); } };
+    const ADB = () => { try { Object.defineProperty(navigator, 'getGamepads', { value: () => [], configurable: true }); } catch (e) {} const t0 = Date.now(), iv = setInterval(() => { if (Date.now() - t0 > 60000) clearInterval(iv); if (document.head && !document.getElementById('zzadb')) { const st = document.createElement('style'); st.id = 'zzadb'; st.textContent = '.adsbox{display:none!important}'; document.head.append(st); } }, 30); };
+    const dJ = sql(`select (now() at time zone 'Europe/Paris')::date`), adbN = k => num(`select coalesce(sum(n), 0) from private.sd_adb where day = '${dJ}' and dev = 'desktop' and k = '${k}'`);
+    sql(`delete from private.analytics_rate where k like 'ab:%'`);
+    const on0 = adbN('on'), off0 = adbN('off'), abq = [], sids = [];
+    for (const init of [ADB, NOPAD]) {
+      const Q = await lib.player(b, 'ann', { viewport: { width: 1366, height: 900 }, init, setup: v => v.page.on('request', q => { if (/\/rpc\/adb_note/.test(q.url())) abq.push([q.postData() || '', q.headers()['authorization'] || '']); }) });
+      await until2(async () => abq.length >= (init === ADB ? 1 : 2), 25000);
+      sids.push(await Q.page.evaluate(() => Ameplay.analytics.session));
+      await flush(Q.page).catch(() => {});
+      await Q.close();
+    }
+    must(adbN('on') - on0 === 1 && adbN('off') - off0 === 1, `J: the ad-blocker check adds one session with a blocker (test element hidden) and one without to the day totals (${adbN('on') - on0}, ${adbN('off') - off0})`);
+    must(abq.length === 2 && abq.every(([x, a]) => /^\{"p_dev":"desktop","p_on":(true|false)\}$/.test(x) && !jwtSub(a)), 'J: the check sends the device class and yes or no only, without the account token: ' + JSON.stringify(abq.map(x => x[0])));
+    must(!num(`select count(*) from public.analytics_events where session_id in ('${sids.join("','")}') and props ? 'adb'`), 'J: the answer is not kept with the session events');
+    log.push('J: ad-blocker check once per session, counted in day totals with no account');
+
+    const bw = sql(`select word from private.name_words where kind = 'bad' and mode = 'any' and length(word) between 4 and 10 order by word limit 1`);
+    must(!!bw, 'J: a blocked word exists for the test');
+    const sec7 = num(`select coalesce(max(id), 0) from private.sd_sec`);
+    sql(`delete from private.analytics_rate where k like 'sec:%'`);
+    const GJ = sql(`select gen_random_uuid()`), cfJ = api.conf(), uaJ = await acct('ann');
+    sql(`insert into public.chat_groups (id, name, created_by) values ('${GJ}', 'zz poll ${R}', '${uaJ.uid}'); insert into public.chat_members (group_id, user_id, role) values ('${GJ}', '${uaJ.uid}', 'admin');`);
+    const WR = () => sql(`select method || '|' || ok || '|' || code || '|' || coalesce(uid::text, '-') || '|' || coalesce(ip_h, '-') || '|' || coalesce(acct, '-') from private.sd_sec where id > ${sec7} and kind = 'word' order by id`).split('\n').filter(Boolean);
+    const refuse = async pg => {
+      await pg.waitForFunction(w => { const r = Ameplay.nameCheck('zz ' + w + ' zz'); return !!(r && r.ready); }, bw, { polling: 250, timeout: 30000 });
+      await pg.evaluate(w => Ameplay.nameCheck('zz ' + w + ' zz'), bw);
+      const st = await pg.evaluate(async ([u, k, t, to, w]) => { const r = await fetch(u + '/rest/v1/rpc/chat_send', { method: 'POST', headers: { apikey: k, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_kind: 'group', p_id: to, p_type: 'poll', p_body: null, p_meta: { q: 'zz ' + w, opts: ['zz a', 'zz b'] } }) }); return r.status + ' ' + (await r.text()).slice(0, 120); }, [cfJ.url, cfJ.key, uaJ.token, GJ, bw]);
+      await pg.evaluate(() => document.getElementById('unedit').click());
+      await sleep(500);
+      await pg.fill('#unew', ('zz' + bw).slice(0, 16));
+      await sleep(4500);
+      await pg.keyboard.press('Escape');
+      await sleep(300);
+      return st;
+    };
+    const wq = [], EJ = await lib.player(b, 'ann', { viewport: { width: 1366, height: 900 }, init: NOPAD, consent: 'essential', setup: v => v.page.on('request', q => { if (/\/rpc\/sec_note/.test(q.url()) && /"p_kind":"word"/.test(q.postData() || '')) wq.push(1); }) });
+    let est = '', eok = false;
+    try { eok = await EJ.page.evaluate(() => !!Ameplay.analytics.consent && !Ameplay.analytics.consent.analytics); est = await refuse(EJ.page); await sleep(2000); } finally { await EJ.close().catch(() => {}); }
+    const wr0 = WR();
+    must(eok && /^400 /.test(est) && /bad_words/.test(est) && !wq.length && !wr0.length, `J: with statistics refused ("Only essentials"), the same refusals (story, poll, username) send nothing and nothing is counted (${eok ? 'essentials' : 'consent not set'}, ${wq.length} requests, ${wr0.length} notes)`);
+    const WJ = await lib.player(b, 'ann', { viewport: { width: 1366, height: 900 }, init: NOPAD });
+    try {
+      const wp = WJ.page;
+      const pst = await refuse(wp);
+      const wr = await until2(async () => { const r = WR(); return r.length >= 3 ? r : null; }, 15000) || WR();
+      must(/^400 /.test(pst) && /bad_words/.test(pst), 'J: the server refuses a poll with a blocked word: ' + pst.replace(bw, '*'));
+      must(['story', 'poll', 'username'].every(m => wr.filter(x => x === m + '|false|bad|-|-|user').length === 1), 'J: for a player who allows statistics, a refusal of the word filter is counted once each for a story (checked in the browser), a poll (refused by the server) and a username, with the account type only: ' + wr.join(' '));
+      must(wr.length === 3, 'J: the same refused text is noted once per visit: ' + wr.length);
+      must(!sql(`select string_agg(code || method, '') from private.sd_sec where id > ${sec7}`).includes(bw), 'J: the refused text is never kept');
+
+      await wp.evaluate(() => document.querySelector('#pmenu [data-go="msupport"]').click());
+      await wp.waitForFunction(() => { const f = document.querySelector('#tks .tk-new'), o = document.querySelector('#tks .tk-open'); return !!f && (!f.hidden || (!!o && !o.hidden)); }, null, { polling: 250, timeout: 30000 });
+      await wp.evaluate(() => { const f = document.querySelector('#tks .tk-new'); if (f.hidden) document.querySelector('#tks .tk-open').click(); });
+      const opts = await wp.evaluate(() => [...document.querySelectorAll('#tks .tk-topic-in option')].map(o => o.value).join(','));
+      must(opts === ',account,game,chat,idea,other', 'J: the ticket form offers an optional topic: ' + opts);
+      await wp.fill('#tks .tk-subj-in', 'zz topic ' + R);
+      await wp.selectOption('#tks .tk-topic-in', 'game');
+      await wp.fill('#tks .tk-body-in', 'zz topic test');
+      await wp.evaluate(() => document.querySelector('#tks .tk-new').requestSubmit());
+      const tt = await until2(async () => sql(`select t.topic || '|' || coalesce(s.topic, '-') from public.tickets t left join private.sd_ticket s on s.ticket_id = t.id where t.subject = 'zz topic ${R}'`) || null, 20000);
+      must(tt === 'game|game', 'J: the topic chosen in the form is kept with the ticket and in the statistics: ' + tt);
+      must(await wp.evaluate(() => (document.querySelector('#tks .tk-topic-in') || {}).value === ''), 'J: the topic is cleared after sending');
+    } finally { await WJ.close().catch(() => {}); try { sql(`delete from private.sd_sec where id > ${sec7} and kind in ('word', 'name') and uid is null`); } catch (e) {} try { sql(`delete from private.sd_ticket_ev where ticket_id in (select id from public.tickets where subject = 'zz topic ${R}'); delete from private.sd_ticket where ticket_id in (select id from public.tickets where subject = 'zz topic ${R}'); delete from public.tickets where subject = 'zz topic ${R}'`); } catch (e) {} try { sql(`delete from public.chat_groups where id = '${GJ}'`); } catch (e) {} }
+    log.push('J: word filter refusals noted without the text, ticket topic from the form');
+
+    const lb = 'zz cal ' + R, sel = '#sd-m103 .sd-cal';
+    await V.page.setViewportSize({ width: 1366, height: 900 });
+    await V.page.evaluate(() => Ameplay.statsData.refresh());
+    await V.page.waitForFunction(q => !!document.querySelector(q), sel, { polling: 250, timeout: 60000 });
+    await V.page.evaluate(q => { const c = document.querySelector(q); c.open = true; c.querySelector('[data-sdcal-add]').click(); }, sel);
+    must(/first and last day/.test(await V.page.evaluate(q => document.querySelector(q + ' .sd-cal-n').textContent, sel)), 'J: the calendar form asks for both days');
+    await V.page.evaluate(([q, l]) => { const c = document.querySelector(q), f = k => c.querySelector(`[data-sdcal="${k}"]`); f('kind').value = 'holiday'; f('zone').value = 'B'; f('d0').value = '2031-01-06'; f('d1').value = '2031-01-07'; f('label').value = l; c.querySelector('[data-sdcal-add]').click(); }, [sel, lb]);
+    const cr = await until2(async () => sql(`select kind || '|' || zone || '|' || d0 || '|' || d1 from private.sd_cal where label = '${lb}'`) || null, 20000);
+    must(cr === 'holiday|B|2031-01-06|2031-01-07', 'J: an admin adds a holiday period from the Data view: ' + cr);
+    const shown = await V.page.waitForFunction(([q, l]) => { const c = document.querySelector(q); return !!c && c.open && [...c.querySelectorAll('.sd-cal-l li')].some(li => li.textContent.includes(l)); }, [sel, lb], { polling: 250, timeout: 30000 }).then(() => true, () => false);
+    must(shown, 'J: the new period is listed and the calendar stays open');
+    await V.page.evaluate(([q, l]) => { const li = [...document.querySelectorAll(q + ' .sd-cal-l li')].find(x => x.textContent.includes(l)); li.querySelector('[data-sdcal-del]').click(); }, [sel, lb]);
+    const gone = await until2(async () => num(`select count(*) from private.sd_cal where label = '${lb}'`) === 0, 20000);
+    must(gone, 'J: the admin removes it again');
+    must(num(`select count(*) from public.admin_log where action = 'sd_cal' and detail ->> 'act' in ('add', 'delete') and at > now() - interval '5 minutes'`) >= 2, 'J: both changes are in the admin log');
+    log.push('J: holiday calendar edited from the Data view');
   } catch (e) {
     results.push(['-', 'run', String(e && e.message || e).slice(0, 400), '', false]);
   }

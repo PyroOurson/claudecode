@@ -28,11 +28,11 @@
 @keyframes adOutR{to{opacity:0;transform:translateX(18px)}}
 .adm-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .adm-tools .search{flex:1 1 320px;height:46px}
-.adm select,.apc textarea,.apc input,.adm-dlg input,.adm-dlg select,.tk input,.tk textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px;min-width:0}
+.adm select,.apc textarea,.apc input,.adm-dlg input,.adm-dlg select,.tk input,.tk select,.tk textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px;min-width:0}
 .adm select{height:46px;padding-right:10px;cursor:pointer}
 .apc textarea,.tk textarea{padding:10px 14px;resize:vertical;min-height:44px;line-height:1.45;width:100%}
-.apc input,.adm-dlg input,.adm-dlg select,.tk input{height:44px;width:100%}
-.adm select:focus,.apc textarea:focus,.apc input:focus,.adm-dlg input:focus,.adm-dlg select:focus,.tk input:focus,.tk textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+.apc input,.adm-dlg input,.adm-dlg select,.tk input,.tk select{height:44px;width:100%}
+.adm select:focus,.apc textarea:focus,.apc input:focus,.adm-dlg input:focus,.adm-dlg select:focus,.tk input:focus,.tk select:focus,.tk textarea:focus{outline:2px solid var(--accent);border-color:transparent}
 .adm-tw{overflow:auto;max-height:calc(100vh - 230px);max-height:calc(100dvh - 230px);overflow-anchor:none;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow-sm);overscroll-behavior:contain auto}
 .adm-t{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:14px}
 .adm-t th{position:sticky;top:0;z-index:2;background:var(--surface-2);text-align:left;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap;border-bottom:1px solid var(--line)}
@@ -710,7 +710,7 @@ body:has(.menu:not([hidden])) .so-dl{display:none}
 .ab-t td:first-child{white-space:nowrap}
 .ab-t td:last-child{max-width:none;overflow:visible}
 .ab-t td.ab-d{min-width:220px;max-width:420px}
-.ab-t td.ab-d>span{display:block;overflow-wrap:anywhere}
+.ab-t td.ab-d>span{display:block;overflow-wrap:anywhere;white-space:pre-line}
 .ab-msgs summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:13px;margin-top:4px}
 .ab-msgs div{font-size:12.5px;margin-top:4px;white-space:normal;overflow-wrap:anywhere}
 .ab-acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}

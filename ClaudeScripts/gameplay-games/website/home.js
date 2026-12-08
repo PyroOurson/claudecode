@@ -41,8 +41,9 @@ function hmPopIds() {
 }
 
 function hmLikeMap() {
-  if (HM.lk) return HM.lk;
-  HM.lk = new Map();
+  const uid = SB.user ? SB.user.id : '', key = uid + ':' + byId.size;
+  if (HM.lk && HM.lku === key) return HM.lk;
+  HM.lk = new Map(); HM.lku = key;
   const L = HM.d.likes;
   if (L && Array.isArray(L.list) && (!L.u || (SB.user && SB.user.id === L.u))) L.list.forEach(x => { if (x && typeof x.g === 'string' && byId.has(x.g) && x.n >= 20) HM.lk.set(x.g, x); });
   return HM.lk;
@@ -105,10 +106,10 @@ function hmStreakOf(has, gentle) {
   }
   return n;
 }
+const hmDaysAll = () => { const s = new Set(hmDaysLocal()); if (hmOn('streak')) hmDaysSrv().forEach(k => s.add(k)); return [...s].sort(); };
 function streakNow() {
-  const on = hmOn('streak'), s = new Set(hmDaysLocal());
-  if (on) hmDaysSrv().forEach(k => s.add(k));
-  return hmStreakOf(k => s.has(k), on);
+  const s = new Set(hmDaysAll());
+  return hmStreakOf(k => s.has(k), hmOn('streak'));
 }
 async function hmDaysSync(force) {
   if (!SB.on || !SB.user || !hmOn('streak') || HM.dbusy) return;
@@ -254,7 +255,7 @@ function hmProfile() {
   const h = HM_ICO.flame + `<span>${esc(txt)}</span>`;
   if (el.dataset.h !== h) { el.innerHTML = h; el.dataset.h = h; el.setAttribute('translate', 'no'); el.title = auT('One rest day a week keeps your streak going.'); }
 }
-function hmAuth() { if (HM.wl && !hmWall()) { HM.wl = false; hmPaint(); } }
+function hmAuth() { hmSorts(); if (SB.user && HM.ready) { hmDaysSync(); hmFetch(); } if (HM.wl && !hmWall()) { HM.wl = false; hmPaint(); } }
 function hmPaint() {
   if (view === 'home' && !cur && !pend) hmToday(HM.br);
   hmProfile();

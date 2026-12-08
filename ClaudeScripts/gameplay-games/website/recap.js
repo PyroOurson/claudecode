@@ -18,9 +18,10 @@ function rcData() {
   const plays = ids.reduce((n, id) => n + S.plays[id], 0), time = Object.keys(S.time).filter(id => byId.has(id)).reduce((n, id) => n + S.time[id], 0);
   const top = Object.keys(S.time).filter(id => byId.has(id) && S.time[id] >= 1).sort((a, b) => S.time[b] - S.time[a]).slice(0, 3);
   const recs = Object.keys(S.best).filter(id => byId.has(id)).length;
-  const days = Object.keys(S.daily).filter(k => S.daily[k].s > 0 || S.daily[k].p > 0).sort();
+  const days = hmDaysAll();
   let best = 0, run = 0, prev = null;
   days.forEach(k => { const t = new Date(k + 'T12:00:00').getTime(); run = prev != null && Math.round((t - prev) / 864e5) === 1 ? run + 1 : 1; prev = t; if (run > best) best = run; });
+  best = Math.max(best, streakNow());
   const friends = SB.user && FR.list ? FR.list.length : null, un = SB.user && SB.prof && SB.prof.username || '';
   return { plays, time, tried: ids.length, top, recs, days: days.length, streak: best, genre: pfGenre(), friends, un };
 }

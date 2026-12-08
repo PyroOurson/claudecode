@@ -86,3 +86,4 @@
 .sd-err{margin:0;color:var(--danger);font-size:12.5px}
 @media (max-width:640px){.sd-top{position:static;padding:10px}.sd-f{flex:1 1 calc(50% - 10px)}.sd-f select,.sd-f input{max-width:none;width:100%}.sd-act{margin-left:0;width:100%}.sd-act .sd-btn{flex:1}.sd-card{padding:12px 11px 10px}.sd-bar{grid-template-columns:minmax(0,1fr) auto 48px}}
 @media (prefers-reduced-motion:reduce){.sd *{scroll-behavior:auto!important}}
+.sd-cal{margin-top:12px}.sd-cal summary{cursor:pointer;font-weight:600}.sd-cal-l{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}.sd-cal-l li{display:flex;gap:8px;align-items:center;justify-content:space-between}.sd-cal-l li>span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.sd-cal-l li>.sd-btn{flex:none}.sd-cal-f{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}.sd-cal-n{min-height:1.2em;margin:6px 0 0}

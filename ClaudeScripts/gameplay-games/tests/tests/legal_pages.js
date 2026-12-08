@@ -17,13 +17,19 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     must(/Privacy/.test(sheet.title), 'wrong sheet title: ' + sheet.title);
     await v.close();
     const p = await lib.player(b, 'ann');
-    const out = {};
+    const out = {}, txt = {};
     for (const k of ['terms', 'privacy', 'cookies']) {
       await p.page.evaluate(x => { location.hash = '#/' + x; }, k);
       await p.page.waitForFunction(x => { const d = document.querySelector('#doc'); const a = document.querySelector('.ltabs a[aria-current="page"]'); return !!d && d.innerText.length > 40000 && !!a && a.dataset.legal === x; }, k, { timeout: 60000 });
-      out[k] = await p.page.evaluate(() => document.querySelector('#doc').innerText.trim().split(/\s+/).length);
+      txt[k] = await p.page.evaluate(() => document.querySelector('#doc').innerText);
+      out[k] = txt[k].trim().split(/\s+/).length;
       await sleep(300);
     }
+    must(!/That test has been removed/.test(txt.cookies) && /once per visit the Service places in the page/.test(txt.cookies) && /test for content-blocking software described in Section 44\.3/.test(txt.cookies), 'Cookie Policy 44.3 and 23.11 must describe the content-blocker test that runs now');
+    must(/20\.17 Content blocker count/.test(txt.privacy) && /Content blocker count \(Section 20\.17\)\s+3 years/.test(txt.privacy) && !/or content-blocker test;/.test(txt.privacy), 'Privacy Policy needs 20.17 and its retention row for the content blocker count');
+    must(/Only if you have accepted analytics, when the word filter refuses a text/.test(txt.privacy) && /Notes of texts refused by the word filter\s+90 days/.test(txt.privacy), 'Privacy Policy 20.11 must describe word filter refusals noted only with analytics consent');
+    must(/the topic you may choose for it/.test(txt.privacy) && /Each time a closed ticket is opened again/.test(txt.privacy), 'Privacy Policy 14.1 and 20.13 must describe the ticket topic and the reopen note');
+    must(/school days, weekends and French school holidays/.test(txt.privacy) && /15\.16 School calendar/.test(txt.privacy), 'Privacy Policy must describe the school calendar and its log entry');
     const hc = await p.page.evaluate(() => { const L = Ameplay.debug.ops.help(), f = id => (L.find(x => x.id === id) || { a: [] }).a.join(' '); return { contact: f('contact'), parents: f('parents') }; });
     must(!/Staff can still call you/.test(hc.contact) && /can call you unless Calls from is set to Nobody/.test(hc.contact), 'the help answer "Who can contact me?" must say staff can call you only while Calls from is not Nobody: ' + hc.contact.slice(-160));
     must(/group chat/.test(hc.parents), 'the parents answer must mention group chats');
@@ -42,7 +48,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await p.page.reload({ waitUntil: 'domcontentloaded', timeout: 180000 });
     await p.ready();
     await p.page.waitForFunction(() => { const d = document.querySelector('#doc'); return !!d && d.innerText.length > 40000; }, null, { timeout: 60000 });
-    console.log('PASS legal pages load on demand: cookie notice sheet ' + sheet.len + ' characters; words shown: ' + JSON.stringify(out) + '; What\'s new links: ' + cl.legal.length + ' to legal pages and ' + cl.panes.length + ' to Settings sections, both open their target; help centre call and group chat answers checked; direct reload of a legal page works; files fetched before any legal page was opened: ' + early);
+    console.log('PASS legal pages load on demand: cookie notice sheet ' + sheet.len + ' characters; words shown: ' + JSON.stringify(out) + '; What\'s new links: ' + cl.legal.length + ' to legal pages and ' + cl.panes.length + ' to Settings sections, both open their target; help centre call and group chat answers checked; content blocker, word filter, ticket topic and school calendar texts checked; direct reload of a legal page works; files fetched before any legal page was opened: ' + early);
   } catch (e) { fail = e; console.log('FAIL legal pages: ' + String(e && e.message || e).split('\n')[0]); }
   await b.close().catch(() => {});
   process.exit(fail ? 1 : 0);

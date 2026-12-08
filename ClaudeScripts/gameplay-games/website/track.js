@@ -83,7 +83,49 @@ function trNameTry(pl, v, staff) {
   let loc = null;
   try { loc = typeof unRule === 'function' ? unRule(v, staff) : null; } catch (e) {}
   const c = TR_X.unc && TR_X.unc.get(v);
-  if (loc || c) { TR_X.nm = null; trName(pl, loc || c); } else TR_X.nm = { t: performance.now(), pl };
+  if (loc || c) { TR_X.nm = null; trName(pl, loc || c); if ((loc || c) === 'not_allowed') trWord('username', v); } else TR_X.nm = { t: performance.now(), pl };
+}
+function trBad(v) {
+  try { return typeof nmHit === 'function' && typeof v === 'string' && nmHit(v, 'bad'); } catch (e) { return false; }
+}
+function trWord(where, v, sure) {
+  if (!anOk() || (!sure && !trBad(v))) return;
+  const S = TR_X.wds || (TR_X.wds = new Set()), key = where + ':' + (typeof v === 'string' ? v : '');
+  if (S.has(key) || S.size >= 30) return;
+  S.add(key);
+  trSec('word', where, false, 'bad');
+}
+const TR_WF = { story_post: 'story', chat_group_descr: 'descr' };
+function trWordErr(fn, j, body) {
+  if (!j || typeof j !== 'object') return;
+  const m = String(j.message || ''), h = String(j.hint || ''), vals = body && typeof body === 'object' ? Object.values(body).filter(x => typeof x === 'string') : [], v = vals.find(trBad) || vals.join(' ');
+  if (m === 'bad_words') trWord('poll', v, true);
+  else if (m === 'bad_name') trWord(TR_WF[fn] || 'group', v, fn === 'chat_group_descr');
+  else if (fn === 'story_post' && (h === 'not_allowed' || m === 'not_allowed')) trWord('story', v, true);
+  else if (/^Display name not allowed/.test(m)) trWord('display', vals.find(trBad));
+}
+function trWordBoot() {
+  const nc = window.Ameplay && Ameplay.nameCheck;
+  if (typeof nc === 'function' && !nc.__tr) {
+    const w = function (t, o) { const r = nc.apply(this, arguments); try { if (r && r.ready && r.ok === false) trWord(o && o.reserved ? 'group' : 'story', String(t == null ? '' : t)); } catch (e) {} return r; };
+    w.__tr = 1; Ameplay.nameCheck = w;
+  }
+  const f0 = window.fetch;
+  if (typeof f0 !== 'function' || f0.__tr) return;
+  const f = function (input, init) {
+    const p = f0.apply(this, arguments);
+    try {
+      const u = typeof input === 'string' ? input : input && input.url || '', mt = /\/rest\/v1\/(rpc\/)?([a-z_]+)/.exec(u);
+      if (mt && init && init.method && init.method !== 'GET') {
+        let body = null;
+        try { body = typeof init.body === 'string' ? JSON.parse(init.body) : null; } catch (e) {}
+        p.then(r => { if (r && (r.status === 400 || r.status === 403)) r.clone().json().then(j => trWordErr(mt[1] ? mt[2] : 'rest_' + mt[2], j, body)).catch(() => {}); }).catch(() => {});
+      }
+    } catch (e) {}
+    return p;
+  };
+  f.__tr = 1;
+  window.fetch = f;
 }
 function trNamePl(id) {
   if (id === 'auuser') return 'signup';
@@ -144,7 +186,7 @@ function trAuthSeen(u, init, r) {
       if (C.size > 50) C.clear();
       C.set(nm, st);
       const N = TR_X.nm;
-      if (N && performance.now() - N.t < 15000) { TR_X.nm = null; trName(N.pl, st); }
+      if (N && performance.now() - N.t < 15000) { TR_X.nm = null; trName(N.pl, st); if (st === 'not_allowed') trWord('username', nm); }
     }, () => {});
   } else if (m === 'PATCH' && ok && /\/rest\/v1\/profiles\?id=eq\./.test(path) && /"username"/.test(body)) {
     let g = false;
@@ -508,10 +550,24 @@ function trBr(hi) {
   const m = ua.match(b === 'Firefox' ? /Firefox\/(\d+)/ : b === 'Safari' ? /Version\/(\d+(?:\.\d+)?)/ : b === 'Samsung' ? /SamsungBrowser\/(\d+)/ : b === 'Edge' ? /Edg\/(\d+)/ : b === 'Opera' ? /OPR\/(\d+)/ : /Chrome\/(\d+)/);
   return b + (m ? ' ' + m[1] : '');
 }
+function trAdb() {
+  return new Promise(res => {
+    try {
+      const b = document.createElement('div');
+      b.className = 'adsbox ad-banner ad-unit pub_300x250 textads banner-ads';
+      b.setAttribute('aria-hidden', 'true');
+      b.style.cssText = 'position:absolute;left:-9999px;top:-9999px;width:2px;height:2px;pointer-events:none';
+      b.innerHTML = '&nbsp;';
+      document.body.append(b);
+      setTimeout(() => { let on = 0; try { const st = getComputedStyle(b); on = !b.isConnected || !b.offsetHeight || st.display === 'none' || st.visibility === 'hidden' ? 1 : 0; } catch (e) { on = null; } b.remove(); res(on); }, 400);
+    } catch (e) { res(null); }
+  });
+}
 async function trEnv() {
   if (!anOk() || TR.env) return;
   TR.env = 1;
   try { if (sessionStorage.getItem('gameplay:env') === SID) return; sessionStorage.setItem('gameplay:env', SID); } catch (e) {}
+  trAdb().then(on => { if ((on === 0 || on === 1) && SB.on && anOk()) sbRest('rpc/adb_note', { method: 'POST', body: { p_dev: device().type, p_on: on === 1 }, auth: false, keep: true }).catch(() => {}); }, () => {});
   const ud = navigator.userAgentData, c = navigator.connection || {}, now = new Date(), tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
   const [hi, kbm, geo, hz, glI] = await Promise.all([
     trTo(ud && ud.getHighEntropyValues ? ud.getHighEntropyValues(['platformVersion', 'model', 'architecture', 'bitness', 'fullVersionList']).catch(() => null) : Promise.resolve(null), 2000),
@@ -744,6 +800,7 @@ function trBoot() {
   document.addEventListener('visibilitychange', () => { trVis(); if (TR.g) trTick(TR.g, performance.now()); });
   setInterval(trBeat, 1000);
   try { trPlaceBoot(); } catch (e) {}
+  try { trWordBoot(); } catch (e) {}
   setInterval(() => { if (document.visibilityState === 'visible') trSess(false); }, 300000);
 }
 Ameplay.ads = {

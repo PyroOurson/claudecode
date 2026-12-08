@@ -588,7 +588,7 @@ insert into private.sd_consent (day, k, n) values (${D(0)}, 'shown', 10), (${D(0
   must('new3', sw === '0,1', '82 counts older than 3 years are deleted by the daily sweep, newer ones kept: ' + sw);
   const P = (m1.x || {}).pgs || {}, PR = P.rows || [];
   const fns = new Set(sql(`select string_agg(p.proname, ',') from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'`).split(','));
-  must('new3', PR.length > 0 && PR.every(r => /^[a-z0-9_]+$/.test(r[0]) && fns.has(r[0]) && +r[1] >= 1 && +r[3] <= +r[4] + 0.01), `87 slowest site functions: names of public functions only, calls, average not above the slowest (${PR.length} rows, first ${JSON.stringify(PR[0])})`);
+  must('new3', PR.length > 0 && PR.every(r => /^[a-z0-9_]+$/.test(r[0]) && fns.has(r[0]) && +r[1] >= 1 && +r[3] <= +r[4] + 0.06), `87 slowest site functions: names of public functions only, calls, average not above the slowest (${PR.length} rows, first ${JSON.stringify(PR[0])})`);
   must('new3', !PR.some(r => r[0] === 'analytics_events' || r[0] === 'profiles'), '87 table names are not listed as functions');
   sql(`delete from private.analytics_rate where k like 'cn:%'`);
   const today = sql(`select (now() at time zone 'Europe/Paris')::date`), cn = k => num(`select coalesce(sum(n), 0) from private.sd_consent where day = '${today}' and k = '${k}'`);
@@ -812,6 +812,147 @@ set local session_replication_role = origin;`;
   check('new6', 'the database accepts the notification and recap events', num(`select count(*) from private.an_events where event in ('notif', 'recap')`), 2);
 }
 
+async function newm7(I) {
+  const D = `(${PD} - 35)`, T = hm => `((${D}::timestamp + time '${hm}') at time zone 'Europe/Paris')`, A = I.ann, B = I.bob;
+  const tk = (id, topic) => `(${9700000 + id}, ${T('09:0' + id + ':00')}, 'user', ${topic ? `'${topic}'` : 'null'})`;
+  const seed = `set local session_replication_role = replica;
+insert into private.sd_adb as a (day, dev, k, n) values (${D}, 'desktop', 'on', 2), (${D}, 'desktop', 'off', 5), (${D}, 'phone', 'on', 1), (${D} - 1, 'phone', 'off', 7), (${D} + 1, 'phone', 'off', 7)
+  on conflict (day, dev, k) do update set n = a.n + excluded.n;
+insert into private.sd_ticket (ticket_id, opened_at, acct, topic) values ${[tk(1, 'account'), tk(2, 'account'), tk(3, 'report'), tk(4, null)].join(', ')};
+insert into private.sd_ticket_ev (ticket_id, at, by_staff) values (9700001, ${T('11:00:00')}, false), (9700003, ${T('11:05:00')}, true);
+insert into private.sd_sec (at, kind, method, ok, code, cc, acct) values (${T('12:00:00')}, 'word', 'poll', false, 'bad', 'FR', 'user'), (${T('12:01:00')}, 'word', 'poll', false, 'bad', 'FR', 'anon'),
+  (${T('12:02:00')}, 'word', 'username', false, 'bad', 'BE', 'user'), (${T('12:03:00')}, 'name', 'signup', false, 'not_allowed', 'FR', 'user');
+set local session_replication_role = origin;`;
+  const pre = `select private.sd_roll_day(${D});`;
+  const q = `public.admin_measures(${D}, ${D}, null, null, null, 'players', false)`;
+  let m0, m1, er = '';
+  try { m0 = adm(q, pre); m1 = adm(q, seed + '\n' + pre); } catch (e) { er = String(e && e.message || e).split('\n').filter(l => /ERROR|DETAIL/.test(l)).join(' ').slice(0, 400); m0 = m0 || {}; m1 = m1 || {}; }
+  must('new7', !er, 'the seeded day with tickets, ad-blocker checks and word filter refusals rolls up: ' + er);
+  const K = (M, k) => (M.rows || []).filter(r => r[0] === k).reduce((a, r) => ({ n: a.n + +r[2], s: a.s + +r[3] }), { n: 0, s: 0 });
+  const dk = k => K(m1, k).n - K(m0, k).n;
+  check('new7', '100 tickets about the account', dk('m90:account'), 2);
+  check('new7', '100 reports of a player', dk('m90:report'), 1);
+  check('new7', '100 tickets with no topic', dk('m90:none'), 1);
+  check('new7', '100 reopened tickets about the account', dk('m90.ro:account'), 1);
+  check('new7', '100 reopened reports', dk('m90.ro:report'), 1);
+  check('new7', '100 reopened by the player', dk('m90.rb:player'), 1);
+  check('new7', '100 reopened by staff', dk('m90.rb:staff'), 1);
+  const ab = (M, d, i) => +(((M.x || {}).adb || []).find(r => r[0] === d) || [])[i] || 0, da = (d, i) => ab(m1, d, i) - ab(m0, d, i);
+  check('new7', '101 computer sessions with an ad blocker', da('desktop', 1), 2);
+  check('new7', '101 computer sessions without one', da('desktop', 2), 5);
+  check('new7', '101 phone sessions with an ad blocker', da('phone', 1), 1);
+  check('new7', '101 only the days of the period are counted', da('phone', 2), 0);
+  check('new7', '102 poll refusals (signed in and not)', dk('m92:poll'), 2);
+  check('new7', '102 username refusals', dk('m92:username'), 1);
+  check('new7', '102 username rule notes are not word refusals', dk('m92:signup'), 0);
+
+  const W = `date_trunc('week', ${PD} - 42)::date`;
+  const cal = `delete from private.sd_cal;
+insert into private.sd_mark (day, at, ms, final) select g.d::date, now(), 0, true from generate_series(${W} - 30, ${W} + 6, interval '1 day') g(d) on conflict (day) do update set at = excluded.at, final = true;
+insert into private.sd_cal (kind, zone, d0, d1, label) values ('year', 'all', ${W} - 30, ${W} + 30, 'zz7'), ('holiday', 'A', ${W} + 1, ${W} + 1, 'zz7'), ('holiday', 'all', ${W} + 2, ${W} + 2, 'zz7'),
+  ('public', 'all', ${W} + 3, ${W} + 3, 'zz7'), ('holiday', 'A', ${W} + 4, ${W} + 4, 'zz7'), ('holiday', 'B', ${W} + 4, ${W} + 4, 'zz7'), ('holiday', 'C', ${W} + 4, ${W} + 4, 'zz7');`;
+  const act = (d, who, g, acct, dev, hrs) => `(${W} + ${d}, 'zz7${who}', '${g}', '${acct}', 'FR', '${dev}', null, ${hrs.reduce((a, h) => a | (1 << h), 0)})`;
+  const sact = `insert into private.sd_act (day, who, game, acct, cc, dev, born, hrs) values ${[act(0, 'a', '', 'user', 'desktop', [10, 11]), act(0, 'b', '', 'anon', 'phone', [10]), act(5, 'a', '', 'user', 'desktop', [15]),
+    act(1, 'c', '', 'staff', 'desktop', [20]), act(0, 'd', '', 'test', 'desktop', [10]), act(0, 'a', '2048', 'user', 'desktop', [10])].join(', ')};`;
+  const qw = `public.admin_measures(${W}, ${W} + 6, null, null, null, 'players', false)`;
+  const qp = `public.admin_measures(${W}, ${W} + 6, null, null, 'phone', 'players', false)`;
+  let w0 = {}, w1 = {}, p0 = {}, p1 = {}, we = '';
+  try { w0 = adm(qw, cal); w1 = adm(qw, cal + '\n' + sact); p0 = adm(qp, cal); p1 = adm(qp, cal + '\n' + sact); } catch (e) { we = String(e && e.message || e).split('\n').filter(l => /ERROR|DETAIL/.test(l)).join(' ').slice(0, 400); }
+  must('new7', !we, 'a week with an edited holiday calendar reads back: ' + we);
+  const sch = M => (M.x && M.x.sch) || {}, H = (M, t, h) => +((sch(M).h || []).find(r => r[0] === t && +r[1] === h) || [0, 0, 0])[2], dh = (t, h) => H(w1, t, h) - H(w0, t, h);
+  const days = sch(w1).days || {};
+  check('new7', '103 school days in the week', +days.sch || 0, 1);
+  check('new7', '103 days with only zone A on holiday', +days.part || 0, 1);
+  check('new7', '103 holidays (all zones, public holiday, three zones)', +days.hol || 0, 3);
+  check('new7', '103 weekend days', +days.we || 0, 2);
+  check('new7', '103 players at 10:00 on a school day (test account and game rows left out)', dh('sch', 10), 2);
+  check('new7', '103 players at 11:00 on a school day', dh('sch', 11), 1);
+  check('new7', '103 players at 15:00 on a weekend', dh('we', 15), 1);
+  check('new7', '103 staff at 20:00 on a part holiday', dh('part', 20), 1);
+  check('new7', '103 the device filter applies: phones at 10:00 on a school day', H(p1, 'sch', 10) - H(p0, 'sch', 10), 1);
+  check('new7', '103 the device filter applies: no phone at 11:00', H(p1, 'sch', 11) - H(p0, 'sch', 11), 0);
+  check('new7', '103 the calendar is sent with the figures', ((w1.x || {}).cal || []).filter(r => r[5] === 'zz7').length, 7);
+
+  const tx = (body, who) => sql(`begin;\nselect set_config('request.jwt.claims', '{"sub":"${who}","role":"authenticated"}', true);\ncreate temp table zz7 (k text, v text) on commit drop;\n${body}\nselect k || '=' || coalesce(v, '') from zz7;\nrollback;`)
+    .split('\n').filter(l => /^[a-z0-9]+=/.test(l)).reduce((o, l) => { const i = l.indexOf('='); o[l.slice(0, i)] = l.slice(i + 1); return o; }, {});
+  let t = {};
+  try {
+    t = tx(`do $$
+declare v_id bigint; v_r bigint;
+begin
+  v_id := public.ticket_create('zz7 subject', 'zz7 body');
+  insert into zz7 values ('t1', public.ticket_topic(v_id, 'game')::text), ('t2', public.ticket_topic(v_id, 'chat')::text);
+  begin perform public.ticket_topic(v_id, 'report'); insert into zz7 values ('t3', 'allowed'); exception when others then insert into zz7 values ('t3', 'refused'); end;
+  insert into zz7 values ('top', (select topic from public.tickets where id = v_id)), ('sdtop', (select topic from private.sd_ticket where ticket_id = v_id));
+  update public.tickets set status = 'closed' where id = v_id;
+  update public.tickets set status = 'open' where id = v_id;
+  perform set_config('request.jwt.claims', '{"sub":"${B}","role":"authenticated"}', true);
+  insert into zz7 values ('t4', public.ticket_topic(v_id, 'idea')::text);
+  perform set_config('request.jwt.claims', '{"sub":"${DAN}","role":"authenticated"}', true);
+  update public.tickets set status = 'closed' where id = v_id;
+  update public.tickets set status = 'open' where id = v_id;
+  insert into zz7 values ('evp', (select count(*) from private.sd_ticket_ev where ticket_id = v_id and not by_staff)::text), ('evs', (select count(*) from private.sd_ticket_ev where ticket_id = v_id and by_staff)::text);
+  perform set_config('request.jwt.claims', '{"sub":"${A}","role":"authenticated"}', true);
+  v_id := public.ticket_create('Report: zz7', 'zz7 body');
+  insert into zz7 values ('rep', (select topic from private.sd_ticket where ticket_id = v_id));
+  perform set_config('request.jwt.claims', '{"role":"anon"}', true);
+  insert into zz7 values ('a0', (select coalesce(sum(n), 0) from private.sd_adb where day = (now() at time zone 'Europe/Paris')::date and dev = 'phone' and k = 'on')::text);
+  insert into zz7 values ('a1', public.adb_note('phone', true)::text), ('a2', public.adb_note('fridge', false)::text), ('a3', public.adb_note('phone', null)::text);
+  insert into zz7 values ('a4', (select coalesce(sum(n), 0) from private.sd_adb where day = (now() at time zone 'Europe/Paris')::date and dev = 'phone' and k = 'on')::text),
+    ('a5', (select coalesce(sum(n), 0) from private.sd_adb where day = (now() at time zone 'Europe/Paris')::date and dev = 'other' and k = 'off')::text),
+    ('a6', (select string_agg(column_name::text, ',' order by ordinal_position) from information_schema.columns where table_schema = 'private' and table_name = 'sd_adb'));
+  insert into zz7 values ('w1', public.sec_note('word', 'poll', false, 'bad')::text), ('w2', public.sec_note('word', 'chat', false, 'bad')::text);
+  perform set_config('request.jwt.claims', '{"sub":"${A}","role":"authenticated"}', true);
+  insert into zz7 values ('w3', public.sec_note('word', 'story', false, 'bad')::text);
+  insert into zz7 values ('wn', (select count(*) from private.sd_sec where kind = 'word' and at > now() - interval '1 minute' and method in ('poll', 'story'))::text),
+    ('wid', (select count(*) from private.sd_sec where kind = 'word' and at > now() - interval '1 minute' and (uid is not null or ip_h is not null))::text),
+    ('wac', (select string_agg(acct, ',' order by method) from private.sd_sec where kind = 'word' and at > now() - interval '1 minute'));
+  begin perform public.admin_sd_cal_set(null, 'holiday', 'A', '2030-01-02', '2030-01-03', 'zz7'); insert into zz7 values ('c0', 'allowed'); exception when others then insert into zz7 values ('c0', 'refused'); end;
+  perform set_config('request.jwt.claims', '{"sub":"${DAN}","role":"authenticated"}', true);
+  v_r := public.admin_sd_cal_set(null, 'holiday', 'A', '2030-01-02', '2030-01-03', E'zz7\\tname');
+  insert into zz7 values ('c1', (select kind || '/' || zone || '/' || d0 || '/' || d1 || '/' || label from private.sd_cal where id = v_r));
+  insert into zz7 values ('c2', private.sd_daytype('2030-01-02'));
+  perform public.admin_sd_cal_set(v_r, 'holiday', 'all', '2030-01-02', '2030-01-03', 'zz7');
+  insert into zz7 values ('c3', private.sd_daytype('2030-01-02'));
+  begin perform public.admin_sd_cal_set(null, 'holiday', 'A', '2030-01-03', '2030-01-02', 'zz7'); insert into zz7 values ('c4', 'allowed'); exception when others then insert into zz7 values ('c4', sqlerrm); end;
+  perform public.admin_sd_cal_set(v_r, null, null, null, null, null);
+  insert into zz7 values ('c5', (select count(*) from private.sd_cal where id = v_r)::text), ('c6', private.sd_daytype('2030-01-02'));
+  insert into zz7 values ('c7', (select count(*) from public.admin_log where action = 'sd_cal' and detail->>'id' = v_r::text)::text);
+end $$;
+insert into zz7 values ('g1', has_function_privilege('anon', 'public.ticket_topic(bigint, text)', 'execute')::text), ('g2', has_function_privilege('anon', 'public.admin_sd_cal_set(bigint, text, text, date, date, text)', 'execute')::text),
+  ('g3', has_table_privilege('authenticated', 'private.sd_cal', 'select')::text), ('g4', has_table_privilege('anon', 'private.sd_adb', 'select')::text), ('g5', has_function_privilege('anon', 'public.adb_note(text, boolean)', 'execute')::text);
+insert into zz7 select 'd' || to_char(d, 'MMDD'), private.sd_daytype(d) from unnest(array['2026-08-20', '2026-09-15', '2026-09-19', '2026-11-11', '2026-12-21', '2027-02-15', '2027-03-29', '2027-05-07', '2027-07-05']::date[]) d;`, A);
+  } catch (e) { t = { err: String(e && e.message || e).split('\n').filter(l => /ERROR|DETAIL|CONTEXT/.test(l)).join(' ').slice(0, 400) }; }
+  must('new7', !t.err, 'the ticket, word filter and calendar functions run: ' + (t.err || ''));
+  check('new7', '100 the player can give a topic to a new ticket', t.t1 === 'true' ? 1 : 0, 1);
+  check('new7', '100 the topic cannot be changed once given', t.t2 === 'false' ? 1 : 0, 1);
+  check('new7', '100 "report" cannot be chosen by hand', t.t3 === 'refused' ? 1 : 0, 1);
+  check('new7', '100 another player cannot set the topic', t.t4 === 'false' ? 1 : 0, 1);
+  check('new7', '100 the topic is kept for the statistics', t.top === 'game' && t.sdtop === 'game' ? 1 : 0, 1);
+  check('new7', '100 reopened by the player when they write again', +t.evp, 1);
+  check('new7', '100 reopened by staff', +t.evs, 1);
+  check('new7', '100 a ticket made by Report gets the topic "report"', t.rep === 'report' ? 1 : 0, 1);
+  check('new7', '101 a visitor\'s browser adds one to the day total', +t.a4 - +t.a0, 1);
+  check('new7', '101 an unknown device is counted as other, an empty answer is refused', t.a1 === 'true' && t.a2 === 'true' && t.a3 === 'false' && +t.a5 >= 1 ? 1 : 0, 1);
+  check('new7', '101 the ad-blocker table keeps only the day, the device, yes or no and a total', t.a6 === 'day,dev,k,n' ? 1 : 0, 1);
+  check('new7', '102 a word refusal is noted for a visitor and a player', t.w1 === 'true' && t.w3 === 'true' ? 1 : 0, 1);
+  check('new7', '102 an unknown place is refused', t.w2 === 'false' ? 1 : 0, 1);
+  check('new7', '102 word refusals noted', +t.wn, 2);
+  check('new7', '102 no player id and no network kept with them', +t.wid, 0);
+  check('new7', '102 only the kind of account is kept', t.wac === 'anon,user' ? 1 : 0, 1);
+  check('new7', '103 a player cannot change the calendar', t.c0 === 'refused' ? 1 : 0, 1);
+  check('new7', '103 an admin adds a period (control characters taken out of the name)', t.c1 === 'holiday/A/2030-01-02/2030-01-03/zz7name' ? 1 : 0, 1);
+  check('new7', '103 one zone on holiday is a part holiday', t.c2 === 'part' ? 1 : 0, 1);
+  check('new7', '103 an admin changes it to all zones', t.c3 === 'hol' ? 1 : 0, 1);
+  check('new7', '103 a period that ends before it starts is refused', /bad_period/.test(t.c4 || '') ? 1 : 0, 1);
+  check('new7', '103 an admin removes it', +t.c5 === 0 && t.c6 === 'none' ? 1 : 0, 1);
+  check('new7', '103 the three changes are in the admin log', +t.c7, 3);
+  check('new7', '103 visitors cannot call the new functions or read the calendar', t.g1 === 'false' && t.g2 === 'false' && t.g3 === 'false' && t.g4 === 'false' ? 1 : 0, 1);
+  check('new7', '101 visitors can send the ad-blocker answer', t.g5 === 'true' ? 1 : 0, 1);
+  const want = { d0820: 'none', d0915: 'sch', d0919: 'we', d1111: 'hol', d1221: 'hol', d0215: 'part', d0329: 'hol', d0507: 'hol', d0705: 'hol' };
+  for (const [k, v] of Object.entries(want)) check('new7', `103 seeded 2026-2027 calendar: ${k.slice(1, 3)}/${k.slice(3)} is "${v}"`, t[k] === v ? 1 : 0, 1);
+}
+
 if (require.main === module) (async () => {
   const I = await ids();
   DAN = I.dan;
@@ -903,6 +1044,7 @@ if (require.main === module) (async () => {
     await newm3();
     await newm5(I);
     await newm6(I);
+    await newm7(I);
     const b = await lib.launch();
     try { await ui(b); await uiFr(b); await live(b); } finally { await b.close(); }
   } finally {

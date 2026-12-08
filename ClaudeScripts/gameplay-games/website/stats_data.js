@@ -653,6 +653,41 @@ def(99, 'act', 'New features in use', 'Totals only, nothing per player. Friend c
       { title: sdT('Streaks going on, in days'), cols: [Object.assign(cS('v', 'Days'), { sk: 'o' }), cN('n', 'Players'), shCol], sort: 'o', dir: 1, rows: ST.map((k, i) => ({ o: i, v: k, n: +stk[k] || 0, sh: sn ? 100 * (+stk[k] || 0) / sn : 0 })) },
       { title: sdT('Feature switches not fully on'), cols: [cS('v', 'Feature'), cS('m', 'State'), cN('s', 'Share of players', x => x == null ? '–' : sdNum(x) + ' %')], rows: (f.off || []).map(([k, m, s]) => ({ v: k, m: sdT(ML[m] || m), s: m === 'share' ? s : null })) }] };
 });
+def(100, 'social', 'Ticket topics and reopened tickets', 'Tickets opened in the period by the topic chosen in the form (reports of a player are counted as reports), and closed tickets opened again, by the player who sent a new message or by staff.', ['game', 'cc', 'dev'], I => {
+  const TL = { account: 'Account and sign-in', game: 'A game', chat: 'Friends, chat and calls', idea: 'Idea or suggestion', other: 'Something else', report: 'Report a player', none: 'No topic given' };
+  const O = I.byV('m90'), R = I.byV('m90.ro'), n = O.reduce((a, x) => a + x.n, 0), rn = R.reduce((a, x) => a + x.n, 0), cl = I.tot('m42.res').n, top = O.slice().sort((a, b) => b.n - a.n)[0], all = new Map();
+  O.forEach(x => all.set(x.v, { v: sdT(TL[x.v] || x.v), n: x.n, r: 0 }));
+  R.forEach(x => { const o = all.get(x.v) || { v: sdT(TL[x.v] || x.v), n: 0, r: 0 }; o.r += x.n; all.set(x.v, o); });
+  const rows = [...all.values()].map(r => Object.assign(r, { sh: n ? 100 * r.n / n : 0 }));
+  return { html: sdKpis([[sdT('Tickets'), sdNum(n)], [sdT('Reopened'), sdNum(rn)], [sdT('Reopened per 100 closed'), cl ? sdNum(100 * rn / cl, 1) : '–'], [sdT('Reopened by the player'), sdPct(I.val('m90.rb', 'player').n, rn)], [sdT('Most common topic'), top ? sdT(TL[top.v] || top.v) : '–']]) + sdBars(O.slice().sort((a, b) => b.n - a.n).map(x => ({ l: sdT(TL[x.v] || x.v), v: x.n }))),
+    tables: [{ cols: [cS('v', 'Topic'), cN('n', 'Tickets'), shCol, cN('r', 'Reopened')], sort: 'n', rows }] };
+});
+def(101, 'ads', 'Ad blockers', 'Share of sessions where an ad blocker hid a test element, by device class. Checked once per session in the browser of players who allow statistics; only yes or no and the kind of device are sent, without the account, and added to day totals. Nothing per player.', ['game', 'cc'], I => {
+  const A = sdX(I).adb || [], D = [['desktop', 'Computer'], ['tablet', 'Tablet'], ['phone', 'Phone'], ['other', 'Other']], g = (k, i) => A.filter(r => r[0] === k).reduce((a, r) => a + (+r[i] || 0), 0), on = k => g(k, 1), off = k => g(k, 2);
+  const rows = D.map(([k, l]) => ({ v: sdT(l), n: on(k) + off(k), o: on(k), r: on(k) + off(k) ? 100 * on(k) / (on(k) + off(k)) : 0 })).filter((r, i) => r.n || i < 3), n = rows.reduce((a, r) => a + r.n, 0), o = rows.reduce((a, r) => a + r.o, 0);
+  return { html: sdKpis([[sdT('Sessions checked'), sdNum(n)], [sdT('With an ad blocker'), sdPct(o, n)], [sdT('On computers'), sdPct(on('desktop'), on('desktop') + off('desktop'))], [sdT('On phones'), sdPct(on('phone'), on('phone') + off('phone'))]]),
+    tables: [{ cols: [cS('v', 'Device'), cN('n', 'Sessions checked'), cN('o', 'With an ad blocker'), pctCol('r', 'Share')], rows }] };
+});
+def(102, 'safe', 'Word filter refusals', 'Usernames, display names, group names and descriptions, polls and stories refused because they contain a blocked word. Noted by the browser when the filter refuses, counted only for players who allow statistics; the text is never sent or kept. Private and group messages have no word filter.', ['game', 'dev'], I => {
+  const WL = { username: 'Usernames', display: 'Display names', group: 'Group names', descr: 'Group descriptions', poll: 'Polls', story: 'Stories', other: 'Other' };
+  const W = I.byV('m92'), n = W.reduce((a, x) => a + x.n, 0), v = k => I.val('m92', k).n;
+  return { html: sdKpis([[sdT('Refusals'), sdNum(n)], [sdT('Per day'), sdNum(sdAvg(n, I.days.length), 1)], [sdT('Usernames'), sdNum(v('username'))], [sdT('Polls and stories'), sdNum(v('poll') + v('story'))]]) + sdLine([{ t: sdT('Refusals'), v: I.day('m92').map(x => x.n) }], dayLab(I)),
+    tables: [{ cols: [cS('v', 'Where'), cN('n', 'Refusals'), shCol], sort: 'n', rows: W.map(x => ({ v: sdT(WL[x.v] || x.v), n: x.n, sh: n ? 100 * x.n / n : 0 })) }] };
+});
+def(103, 'act', 'School days, weekends and holidays', 'Average players in each hour (Paris time) on French school days, weekends, days when all zones are on school holidays or it is a public holiday, and days when only some zones are on holiday. The holiday calendar below can be changed by admins; days outside it are left out.', [], I => {
+  const x = sdX(I), S = x.sch || {}, dn = S.days || {}, T = [['sch', 'School days'], ['we', 'Weekends'], ['hol', 'Holidays'], ['part', 'Some zones on holiday']], H = new Map();
+  (S.h || []).forEach(([t, h, n]) => H.set(t + ':' + h, +n || 0));
+  const av = (t, h) => dn[t] ? (H.get(t + ':' + h) || 0) / dn[t] : 0, avd = t => dn[t] ? [...Array(24).keys()].reduce((a, h) => a + av(t, h), 0) / 24 : null;
+  const pk = [...Array(24).keys()].reduce((b, h) => av('sch', h) > av('sch', b) ? h : b, 0), hh = h => String(h).padStart(2, '0') + ':00';
+  const KL = { year: 'School year', holiday: 'School holidays', public: 'Public holiday' }, ZL = { all: 'All zones', A: 'Zone A', B: 'Zone B', C: 'Zone C' }, cal = x.cal || [];
+  const opt = (o, L) => Object.keys(L).map(k => `<option value="${k}">${sdEsc(sdT(L[k]))}</option>`).join('');
+  const ed = `<details class="sd-cal"${SD.calOpen ? ' open' : ''}><summary>${sdEsc(sdT('Holiday calendar'))} (${sdNum(cal.length)})</summary><ul class="sd-cal-l">${cal.map(([id, k, z, d0, d1, l]) => `<li><span>${sdEsc(sdT(KL[k] || k))} · ${sdEsc(sdT(ZL[z] || z))} · ${sdEsc(d0)} → ${sdEsc(d1)}${l ? ' · ' + sdEsc(l) : ''}</span><button type="button" class="sd-btn" data-sdcal-del="${+id}">${sdEsc(sdT('Remove'))}</button></li>`).join('')}</ul>
+<div class="sd-cal-f"><label class="sd-f"><span>${sdEsc(sdT('Kind'))}</span><select data-sdcal="kind">${opt(0, KL)}</select></label><label class="sd-f"><span>${sdEsc(sdT('Zone'))}</span><select data-sdcal="zone">${opt(0, ZL)}</select></label><label class="sd-f"><span>${sdEsc(sdT('First day'))}</span><input type="date" data-sdcal="d0"></label><label class="sd-f"><span>${sdEsc(sdT('Last day'))}</span><input type="date" data-sdcal="d1"></label><label class="sd-f"><span>${sdEsc(sdT('Name'))}</span><input type="text" maxlength="80" data-sdcal="label"></label><button type="button" class="sd-btn pri" data-sdcal-add="1">${sdEsc(sdT('Add'))}</button></div><p class="sd-cal-n" role="status"></p></details>`;
+  return { html: sdKpis(T.map(([t, l]) => [sdT(l), avd(t) == null ? '–' : sdNum(avd(t), 1)]).concat([[sdT('Busiest hour on school days'), dn.sch ? hh(pk) : '–']])) + ed,
+    tables: [{ title: sdT('Players per hour'), cols: [Object.assign(cS('v', 'Hour'), { sk: 'o' })].concat(T.map(([t, l]) => cN(t, l, v => sdNum(v, 1)))), sort: 'o', dir: 1, rows: [...Array(24).keys()].map(h => Object.assign({ o: h, v: hh(h) }, Object.fromEntries(T.map(([t]) => [t, av(t, h)])))) },
+      { title: sdT('Days in the period'), cols: [cS('v', 'Kind of day'), cN('n', 'Days')], rows: T.concat([['none', 'Outside the calendar']]).map(([t, l]) => ({ v: sdT(l), n: +dn[t] || 0 })) },
+      { title: sdT('Holiday calendar'), cols: [cS('k', 'Kind'), cS('z', 'Zone'), cS('a', 'First day'), cS('b', 'Last day'), cS('l', 'Name')], rows: cal.map(([id, k, z, d0, d1, l]) => ({ k: sdT(KL[k] || k), z: sdT(ZL[z] || z), a: d0, b: d1, l })) }] };
+});
 const NF = { game: 'Not split by game', cc: 'Not split by country', dev: 'Not split by device', acct: 'Not split by account type' };
 function sdCard(m, I) {
   let r;
@@ -753,6 +788,8 @@ function sdWire(el) {
     if (c) { const m = M.find(x => x.n === +c.dataset.sdcsv); if (m) sdDownload(sdName(m.n), sdCsvOf(m)); return; }
     const g = t.closest('[data-sdg]');
     if (g) { e.preventDefault(); const s = el.querySelector('#sd-g-' + g.dataset.sdg); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    const cd = t.closest('[data-sdcal-del]'), ca = t.closest('[data-sdcal-add]');
+    if (cd || ca) { sdCal(t.closest('.sd-cal'), cd ? { p_id: +cd.dataset.sdcalDel, p_kind: null, p_zone: null, p_d0: null, p_d1: null, p_label: null } : null); return; }
     const mo = t.closest('[data-sdm]');
     const h = t.closest('[data-sdk]');
     if (!mo && !h) return;
@@ -762,6 +799,15 @@ function sdWire(el) {
     else { const id = h.closest('[data-sdt]').dataset.sdt, k = h.dataset.sdk, cur = SD.sort[id]; SD.sort[id] = { k, d: cur && cur.k === k ? -cur.d : (m.last.tables[+id.split(':')[1]].cols.find(x => x.k === k) || {}).num ? -1 : 1 }; }
     card.outerHTML = sdCard(m, sdIndex(SD.d));
   });
+}
+async function sdCal(box, del) {
+  if (!box) return;
+  const q = k => box.querySelector(`[data-sdcal="${k}"]`), note = box.querySelector('.sd-cal-n');
+  const b = del || { p_id: null, p_kind: q('kind').value, p_zone: q('zone').value, p_d0: q('d0').value || null, p_d1: q('d1').value || null, p_label: q('label').value };
+  if (!del && (!b.p_d0 || !b.p_d1 || b.p_d1 < b.p_d0)) { note.textContent = sdT('Choose the first and last day.'); return; }
+  note.textContent = sdT('Saving…');
+  try { await sdRpc('admin_sd_cal_set', b); SD.calOpen = true; await sdFetch(true); }
+  catch (e) { note.textContent = sdT('Could not save the calendar.'); }
 }
 function render(el) {
   if (!el) return;

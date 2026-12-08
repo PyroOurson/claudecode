@@ -83,7 +83,7 @@ async function stoLoad(force) {
       STO.at = Date.now(); STO.miss = false;
     } catch (e) { if (sbMissing(e)) STO.miss = true; if (/feature_off/.test(String(e && e.message || ''))) stoFtOff(); }
     finally { STO.busy = null; }
-    stoDraw(); stoProf();
+    stoDraw(); stoProf(); stoQuoteSync();
   })();
   return STO.busy;
 }
@@ -423,10 +423,18 @@ async function stoViewers(s) {
 }
 function stoQuote(q, m) {
   if (!q || !q.id) return '';
-  const me = stoMe(), mine = !!m && !!m.mine, ow = mine ? (DM.cv && DM.cv.id) || '' : me, live = (mine ? STO.people.some(p => p.stories.some(s => s.id === q.id)) : STO.me.some(s => s.id === q.id));
+  const me = stoMe(), mine = !!m && !!m.mine, ow = mine ? (DM.cv && DM.cv.id) || '' : me, live = !STO.at || (mine ? STO.people.some(p => p.stories.some(s => s.id === q.id)) : STO.me.some(s => s.id === q.id));
+  if (!STO.at && SB.user && !STO.off) setTimeout(() => stoLoad(), 0);
   const lab = q.rx ? (mine ? auT('You reacted {e} to their story') : auT('Reacted {e} to your story')).replace('{e}', q.rx) : mine ? auT('You replied to their story') : auT('Replied to your story');
   const th = q.k === 'image' ? `<span class="sy-qt">${q.p ? `<img data-stp="${esc(q.p)}" alt="">` : ''}${SO_ICO.img}</span>` : q.k === 'voice' ? `<span class="sy-qt sy-qv sy-bg${+q.bg || 0}">${STO_ICO.mic}</span>` : `<span class="sy-qt sy-bg${+q.bg || 0} sy-f${+q.f || 0}"><i translate="no">${esc(String(q.t || '').slice(0, 24))}</i></span>`;
   return `<button class="ch-q sy-q" type="button" data-st="q" data-sid="${+q.id}" style="--h:${soHue(ow)}" aria-label="${esc(lab + (q.t ? ': ' + q.t : ''))}">${th}<span class="sy-qx"><b>${esc(lab)}</b><span>${esc(q.t || (q.k === 'image' ? auT('Picture') : q.k === 'voice' ? auT('Voice story') : ''))}</span>${live ? '' : `<small>${esc(auT('Story no longer available'))}</small>`}</span></button>`;
+}
+function stoQuoteSync() {
+  document.querySelectorAll('#chat .sy-q[data-sid]').forEach(b => {
+    const id = +b.dataset.sid, live = STO.me.some(s => s.id === id) || STO.people.some(p => p.stories.some(s => s.id === id)), sm = b.querySelector('.sy-qx small'), x = b.querySelector('.sy-qx');
+    if (live && sm) sm.remove();
+    else if (!live && !sm && x) x.insertAdjacentHTML('beforeend', `<small>${esc(auT('Story no longer available'))}</small>`);
+  });
 }
 function stoQuoteOpen(b) {
   const id = +b.dataset.sid, own = STO.me.find(s => s.id === id);
@@ -739,7 +747,7 @@ function stoTick() {
   if (sl && !sl.querySelector('.sy-bar') && !STO.miss) stoDraw();
   if (on && !STO.vis) stoLoad(Date.now() - STO.at > 30000);
   STO.vis = on;
-  if (stoTrim()) stoDraw();
+  if (stoTrim()) { stoDraw(); stoQuoteSync(); }
   document.querySelectorAll('#chat .sy-qt img[data-stp]:not([data-stl])').forEach(stoImg);
   const ps = document.getElementById('stPrivSlot');
   if (ps && !ps.firstChild) { stoPrivRow(); if (!STO.prefs) stoPrefs().then(stoPrivRow); }

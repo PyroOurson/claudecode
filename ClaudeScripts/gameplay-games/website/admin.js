@@ -1997,7 +1997,7 @@ function tkBox(el, mode) {
   el._tk = { mode, list: null, cur: null, n: 0, sig: '', compose: false };
   el.classList.add('tk');
   el.dataset.mode = mode;
-  el.innerHTML = `<div class="tk-side">${mode === 'user' ? `<form class="tk-new" novalidate hidden><div class="fld"><label>${esc(auT('Subject'))}</label><input class="tk-subj-in" maxlength="120" autocomplete="off" aria-label="${esc(auT('Subject'))}"></div><div class="fld"><label>${esc(auT('Message'))}</label><textarea class="tk-body-in" aria-label="${esc(auT('Message'))}" maxlength="2000" rows="4"></textarea></div><div class="tk-fx tk-fxn"></div><div class="tk-row"><button class="btn2 tk-cancel" type="button" data-tk="cancel">${esc(auT('Cancel'))}</button><button class="btn2 pri" type="submit">${esc(auT('Send ticket'))}</button></div></form><button class="btn2 pri tk-open" type="button" data-tk="new">${esc(auT('New ticket'))}</button>` : ''}<div class="tk-list"></div></div><div class="tk-main" hidden><div class="tk-h"><button class="back" type="button" data-tk="back">${AD_ICO.back}${esc(auT('All tickets'))}</button><div class="tk-ht"><b class="tk-subj" translate="no"></b><span class="tk-meta"></span></div><button class="btn2 tk-tog" type="button" data-tk="toggle"></button>${mode === 'admin' ? `<button class="btn2 danger tk-del" type="button" data-tk="del">${esc(auT('Delete ticket'))}</button>` : ''}</div><div class="tk-msgs" translate="no" aria-live="polite"></div><form class="tk-comp" novalidate><textarea maxlength="2000" rows="2" placeholder="${esc(auT('Write a message'))}"></textarea><button class="btn2 pri" type="submit" aria-label="${esc(auT('Send'))}">${AD_ICO.send}<span>${esc(auT('Send'))}</span></button><div class="tk-fx tk-fxc"></div></form></div><div class="note tk-note" role="status"></div>`;
+  el.innerHTML = `<div class="tk-side">${mode === 'user' ? `<form class="tk-new" novalidate hidden><div class="fld"><label>${esc(auT('Subject'))}</label><input class="tk-subj-in" maxlength="120" autocomplete="off" aria-label="${esc(auT('Subject'))}"></div><div class="fld"><label>${esc(auT('Topic'))}</label><select class="tk-topic-in" aria-label="${esc(auT('Topic'))}"><option value="">${esc(auT('Choose a topic'))}</option>${TK_TOPIC.map(([k, l]) => `<option value="${k}">${esc(auT(l))}</option>`).join('')}</select></div><div class="fld"><label>${esc(auT('Message'))}</label><textarea class="tk-body-in" aria-label="${esc(auT('Message'))}" maxlength="2000" rows="4"></textarea></div><div class="tk-fx tk-fxn"></div><div class="tk-row"><button class="btn2 tk-cancel" type="button" data-tk="cancel">${esc(auT('Cancel'))}</button><button class="btn2 pri" type="submit">${esc(auT('Send ticket'))}</button></div></form><button class="btn2 pri tk-open" type="button" data-tk="new">${esc(auT('New ticket'))}</button>` : ''}<div class="tk-list"></div></div><div class="tk-main" hidden><div class="tk-h"><button class="back" type="button" data-tk="back">${AD_ICO.back}${esc(auT('All tickets'))}</button><div class="tk-ht"><b class="tk-subj" translate="no"></b><span class="tk-meta"></span></div><button class="btn2 tk-tog" type="button" data-tk="toggle"></button>${mode === 'admin' ? `<button class="btn2 danger tk-del" type="button" data-tk="del">${esc(auT('Delete ticket'))}</button>` : ''}</div><div class="tk-msgs" translate="no" aria-live="polite"></div><form class="tk-comp" novalidate><textarea maxlength="2000" rows="2" placeholder="${esc(auT('Write a message'))}"></textarea><button class="btn2 pri" type="submit" aria-label="${esc(auT('Send'))}">${AD_ICO.send}<span>${esc(auT('Send'))}</span></button><div class="tk-fx tk-fxc"></div></form></div><div class="note tk-note" role="status"></div>`;
   if (el.id !== 'tkb') {
     const nf = el.querySelector('.tk-new'), cf = el.querySelector('.tk-comp');
     if (nf) el._tk.fxn = fxBox(nf.querySelector('.tk-fxn'), { drop: nf, paste: [nf] });
@@ -2098,8 +2098,9 @@ async function tkRpc(fn, args, files) {
   try { return await adRpc(fn, Object.assign({}, args, { p_files: files })); }
   catch (e) { if (!sbMissing(e)) throw e; if (files.length) throw Object.assign(new Error(auT('Files cannot be attached yet. Send your message without them.')), { fx: true }); return adRpc(fn, args); }
 }
+const TK_TOPIC = [['account', 'Account and sign-in'], ['game', 'A game'], ['chat', 'Friends, chat and calls'], ['idea', 'Idea or suggestion'], ['other', 'Something else']];
 async function tkCreate(el) {
-  const f = el.querySelector('.tk-new'), s = f.querySelector('.tk-subj-in'), m = f.querySelector('.tk-body-in'), b = f.querySelector('[type=submit]');
+  const f = el.querySelector('.tk-new'), s = f.querySelector('.tk-subj-in'), m = f.querySelector('.tk-body-in'), b = f.querySelector('[type=submit]'), tp = f.querySelector('.tk-topic-in');
   if (!s.value.trim()) { tkNote(el, 'Write a subject.', 'bad'); auShake(s.closest('.fld')); return; }
   if (!m.value.trim()) { tkNote(el, 'Write a message.', 'bad'); auShake(m.closest('.fld')); return; }
   if (b.disabled) return;
@@ -2108,9 +2109,10 @@ async function tkCreate(el) {
   try {
     const files = n ? await fx.upload('tickets', SB.user.id) : [];
     if (n) tkNote(el, 'Sending…');
-    const id = await tkRpc('ticket_create', { p_subject: s.value, p_body: m.value }, files);
+    const id = await tkRpc('ticket_create', { p_subject: s.value, p_body: m.value }, files), tv = tp ? tp.value : '';
+    if (tv && id) await adRpc('ticket_topic', { p_ticket: +id, p_topic: tv }).catch(() => {});
     if (fx) fx.clear();
-    s.value = ''; m.value = ''; el._tk.compose = false;
+    s.value = ''; m.value = ''; if (tp) tp.value = ''; el._tk.compose = false;
     track('ticket', { act: 'create' });
     tkNote(el, '');
     await tkLoad(el);
