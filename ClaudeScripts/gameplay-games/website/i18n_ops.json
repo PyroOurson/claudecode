@@ -1,0 +1,1162 @@
+[
+ [
+  "Staff only",
+  "Équipe seulement",
+  "Solo el equipo",
+  "Nur Team",
+  "Solo lo staff",
+  "Só a equipa"
+ ],
+ [
+  "Some players",
+  "Certains joueurs",
+  "Algunos jugadores",
+  "Einige Spieler",
+  "Alcuni giocatori",
+  "Alguns jogadores"
+ ],
+ [
+  "Today card",
+  "Carte du jour",
+  "Tarjeta de hoy",
+  "Heute-Karte",
+  "Scheda di oggi",
+  "Cartão de hoje"
+ ],
+ [
+  "Popular now from real plays",
+  "Populaire en ce moment (vraies parties)",
+  "Popular ahora (partidas reales)",
+  "Gerade beliebt (echte Spiele)",
+  "Popolari ora (partite vere)",
+  "Popular agora (jogos reais)"
+ ],
+ [
+  "Gentle streak",
+  "Série en douceur",
+  "Racha suave",
+  "Sanfte Serie",
+  "Serie tranquilla",
+  "Sequência tranquila"
+ ],
+ [
+  "First-visit welcome",
+  "Accueil de la première visite",
+  "Bienvenida de la primera visita",
+  "Begrüßung beim ersten Besuch",
+  "Benvenuto alla prima visita",
+  "Boas-vindas da primeira visita"
+ ],
+ [
+  "What players think of each game",
+  "L’avis des joueurs sur chaque jeu",
+  "Lo que opinan los jugadores de cada juego",
+  "Was Spieler von jedem Spiel halten",
+  "Cosa pensano i giocatori di ogni gioco",
+  "O que os jogadores pensam de cada jogo"
+ ],
+ [
+  "Friends board on each game",
+  "Classement entre amis sur chaque jeu",
+  "Clasificación de amigos en cada juego",
+  "Freunde-Bestenliste bei jedem Spiel",
+  "Classifica tra amici in ogni gioco",
+  "Classificação de amigos em cada jogo"
+ ],
+ [
+  "Who can find you",
+  "Qui peut te trouver",
+  "Quién puede encontrarte",
+  "Wer dich finden kann",
+  "Chi può trovarti",
+  "Quem te pode encontrar"
+ ],
+ [
+  "Friend codes",
+  "Codes ami",
+  "Códigos de amigo",
+  "Freundescodes",
+  "Codici amico",
+  "Códigos de amigo"
+ ],
+ [
+  "Who wants to play?",
+  "Qui veut jouer ?",
+  "¿Quién quiere jugar?",
+  "Wer will spielen?",
+  "Chi vuole giocare?",
+  "Quem quer jogar?"
+ ],
+ [
+  "Send a game to a friend",
+  "Envoyer un jeu à un ami",
+  "Enviar un juego a un amigo",
+  "Ein Spiel an einen Freund senden",
+  "Invia un gioco a un amico",
+  "Enviar um jogo a um amigo"
+ ],
+ [
+  "Challenge a friend",
+  "Défier un ami",
+  "Retar a un amigo",
+  "Einen Freund herausfordern",
+  "Sfida un amico",
+  "Desafiar um amigo"
+ ],
+ [
+  "Profile showcase",
+  "Vitrine du profil",
+  "Escaparate del perfil",
+  "Profil-Vitrine",
+  "Vetrina del profilo",
+  "Montra do perfil"
+ ],
+ [
+  "Badges",
+  "Badges",
+  "Insignias",
+  "Abzeichen",
+  "Badge",
+  "Emblemas"
+ ],
+ [
+  "Your year on gameplay",
+  "Ton année sur gameplay",
+  "Tu año en gameplay",
+  "Dein Jahr auf gameplay",
+  "Il tuo anno su gameplay",
+  "O teu ano no gameplay"
+ ],
+ [
+  "Help and safety centre",
+  "Centre d’aide et de sécurité",
+  "Centro de ayuda y seguridad",
+  "Hilfe- und Sicherheitscenter",
+  "Centro aiuto e sicurezza",
+  "Centro de ajuda e segurança"
+ ],
+ [
+  "Game page",
+  "Page du jeu",
+  "Página del juego",
+  "Spielseite",
+  "Pagina del gioco",
+  "Página do jogo"
+ ],
+ [
+  "Added {d}",
+  "Ajouté le {d}",
+  "Añadido el {d}",
+  "Hinzugefügt am {d}",
+  "Aggiunto il {d}",
+  "Adicionado a {d}"
+ ],
+ [
+  "Not set yet: on for everyone",
+  "Pas encore réglé : activé pour tout le monde",
+  "Sin ajustar: activado para todos",
+  "Noch nicht eingestellt: für alle an",
+  "Non ancora impostato: attivo per tutti",
+  "Ainda não definido: ligado para todos"
+ ],
+ [
+  "Changed {t} by {u}",
+  "Modifié {t} par {u}",
+  "Cambiado {t} por {u}",
+  "Geändert {t} von {u}",
+  "Modificato {t} da {u}",
+  "Alterado {t} por {u}"
+ ],
+ [
+  "Changed {t}",
+  "Modifié {t}",
+  "Cambiado {t}",
+  "Geändert {t}",
+  "Modificato {t}",
+  "Alterado {t}"
+ ],
+ [
+  "Share of players for {f} (%)",
+  "Part des joueurs pour {f} (%)",
+  "Porcentaje de jugadores para {f} (%)",
+  "Anteil der Spieler für {f} (%)",
+  "Quota di giocatori per {f} (%)",
+  "Percentagem de jogadores para {f} (%)"
+ ],
+ [
+  "% of players",
+  "% des joueurs",
+  "% de los jugadores",
+  "% der Spieler",
+  "% dei giocatori",
+  "% dos jogadores"
+ ],
+ [
+  "{n} % of players",
+  "{n} % des joueurs",
+  "{n} % de los jugadores",
+  "{n} % der Spieler",
+  "{n}% dei giocatori",
+  "{n} % dos jogadores"
+ ],
+ [
+  "Reset {f} to the default (on for everyone)",
+  "Remettre {f} par défaut (activé pour tout le monde)",
+  "Restablecer {f} al valor por defecto (activado para todos)",
+  "{f} auf Standard zurücksetzen (für alle an)",
+  "Ripristina {f} al valore predefinito (attivo per tutti)",
+  "Repor {f} no valor predefinido (ligado para todos)"
+ ],
+ [
+  "Feature switches",
+  "Interrupteurs de fonctionnalités",
+  "Interruptores de funciones",
+  "Funktionsschalter",
+  "Interruttori delle funzioni",
+  "Interruptores de funcionalidades"
+ ],
+ [
+  "1 not on for everyone",
+  "1 pas activé pour tout le monde",
+  "1 no activado para todos",
+  "1 nicht für alle an",
+  "1 non attivo per tutti",
+  "1 não ligado para todos"
+ ],
+ [
+  "{n} not on for everyone",
+  "{n} pas activés pour tout le monde",
+  "{n} no activados para todos",
+  "{n} nicht für alle an",
+  "{n} non attivi per tutti",
+  "{n} não ligados para todos"
+ ],
+ [
+  "Turn a new feature off, on for staff only, on for some players, or on for everyone. Open pages follow within a minute, without a new version. Every change is in the admin log.",
+  "Désactive une nouvelle fonctionnalité, active-la pour l’équipe seulement, pour une partie des joueurs ou pour tout le monde. Les pages ouvertes suivent en moins d’une minute, sans nouvelle version. Chaque changement est dans le journal admin.",
+  "Desactiva una función nueva o actívala solo para el equipo, para algunos jugadores o para todos. Las páginas abiertas se actualizan en menos de un minuto, sin versión nueva. Cada cambio queda en el registro de admin.",
+  "Schalte eine neue Funktion aus oder nur für das Team, für einen Teil der Spieler oder für alle ein. Offene Seiten übernehmen das innerhalb einer Minute, ohne neue Version. Jede Änderung steht im Admin-Protokoll.",
+  "Disattiva una nuova funzione o attivala solo per lo staff, per alcuni giocatori o per tutti. Le pagine aperte si aggiornano entro un minuto, senza una nuova versione. Ogni modifica è nel registro admin.",
+  "Desliga uma funcionalidade nova ou liga-a só para a equipa, para alguns jogadores ou para todos. As páginas abertas atualizam-se em menos de um minuto, sem nova versão. Cada alteração fica no registo de administração."
+ ],
+ [
+  "Load the latest gameplay.sql in the Supabase SQL editor to use feature switches.",
+  "Charge le dernier gameplay.sql dans l’éditeur SQL de Supabase pour utiliser les interrupteurs de fonctionnalités.",
+  "Carga el último gameplay.sql en el editor SQL de Supabase para usar los interruptores de funciones.",
+  "Lade die neueste gameplay.sql im SQL-Editor von Supabase, um die Funktionsschalter zu nutzen.",
+  "Carica l’ultimo gameplay.sql nell’editor SQL di Supabase per usare gli interruttori delle funzioni.",
+  "Carrega o gameplay.sql mais recente no editor SQL do Supabase para usar os interruptores de funcionalidades."
+ ],
+ [
+  "Switch reset: on for everyone",
+  "Interrupteur remis par défaut : activé pour tout le monde",
+  "Interruptor restablecido: activado para todos",
+  "Schalter zurückgesetzt: für alle an",
+  "Interruttore ripristinato: attivo per tutti",
+  "Interruptor reposto: ligado para todos"
+ ],
+ [
+  "Saved. Open pages follow within a minute.",
+  "Enregistré. Les pages ouvertes suivent en moins d’une minute.",
+  "Guardado. Las páginas abiertas se actualizan en menos de un minuto.",
+  "Gespeichert. Offene Seiten übernehmen das innerhalb einer Minute.",
+  "Salvato. Le pagine aperte si aggiornano entro un minuto.",
+  "Guardado. As páginas abertas atualizam-se em menos de um minuto."
+ ],
+ [
+  "Use a number from 0 to 100.",
+  "Utilise un nombre entre 0 et 100.",
+  "Usa un número entre 0 y 100.",
+  "Gib eine Zahl von 0 bis 100 ein.",
+  "Usa un numero da 0 a 100.",
+  "Usa um número de 0 a 100."
+ ],
+ [
+  "Was: {m}",
+  "Avant : {m}",
+  "Antes: {m}",
+  "Vorher: {m}",
+  "Prima: {m}",
+  "Antes: {m}"
+ ],
+ [
+  "Not set",
+  "Pas réglé",
+  "Sin ajustar",
+  "Nicht eingestellt",
+  "Non impostato",
+  "Não definido"
+ ],
+ [
+  "{a} turned the feature “{g}” off for everyone",
+  "{a} a désactivé la fonctionnalité « {g} » pour tout le monde",
+  "{a} desactivó la función «{g}» para todos",
+  "{a} hat die Funktion „{g}“ für alle ausgeschaltet",
+  "{a} ha disattivato la funzione «{g}» per tutti",
+  "{a} desligou a funcionalidade «{g}» para todos"
+ ],
+ [
+  "{a} turned the feature “{g}” on for staff only",
+  "{a} a activé la fonctionnalité « {g} » pour l’équipe seulement",
+  "{a} activó la función «{g}» solo para el equipo",
+  "{a} hat die Funktion „{g}“ nur für das Team eingeschaltet",
+  "{a} ha attivato la funzione «{g}» solo per lo staff",
+  "{a} ligou a funcionalidade «{g}» só para a equipa"
+ ],
+ [
+  "{a} turned the feature “{g}” on for some players",
+  "{a} a activé la fonctionnalité « {g} » pour une partie des joueurs",
+  "{a} activó la función «{g}» para algunos jugadores",
+  "{a} hat die Funktion „{g}“ für einen Teil der Spieler eingeschaltet",
+  "{a} ha attivato la funzione «{g}» per alcuni giocatori",
+  "{a} ligou a funcionalidade «{g}» para alguns jogadores"
+ ],
+ [
+  "{a} turned the feature “{g}” on for everyone",
+  "{a} a activé la fonctionnalité « {g} » pour tout le monde",
+  "{a} activó la función «{g}» para todos",
+  "{a} hat die Funktion „{g}“ für alle eingeschaltet",
+  "{a} ha attivato la funzione «{g}» per tutti",
+  "{a} ligou a funcionalidade «{g}» para todos"
+ ],
+ [
+  "{a} reset the feature “{g}” to the default (on for everyone)",
+  "{a} a remis la fonctionnalité « {g} » par défaut (activée pour tout le monde)",
+  "{a} restableció la función «{g}» al valor por defecto (activada para todos)",
+  "{a} hat die Funktion „{g}“ auf Standard zurückgesetzt (für alle an)",
+  "{a} ha ripristinato la funzione «{g}» al valore predefinito (attiva per tutti)",
+  "{a} repôs a funcionalidade «{g}» no valor predefinido (ligada para todos)"
+ ],
+ [
+  "Alert dismissed",
+  "Alerte ignorée",
+  "Alerta descartada",
+  "Warnung verworfen",
+  "Avviso ignorato",
+  "Alerta ignorado"
+ ],
+ [
+  "An error alert closed after a quiet day",
+  "Une alerte d’erreurs s’est fermée après une journée calme",
+  "Una alerta de errores se cerró tras un día tranquilo",
+  "Eine Fehlerwarnung wurde nach einem ruhigen Tag geschlossen",
+  "Un avviso di errori si è chiuso dopo una giornata tranquilla",
+  "Um alerta de erros fechou depois de um dia calmo"
+ ],
+ [
+  "Dismiss",
+  "Ignorer",
+  "Descartar",
+  "Verwerfen",
+  "Ignora",
+  "Ignorar"
+ ],
+ [
+  "Error alert",
+  "Alerte d’erreurs",
+  "Alerta de errores",
+  "Fehlerwarnung",
+  "Avviso di errori",
+  "Alerta de erros"
+ ],
+ [
+  "Error alert: errors jumped in a game",
+  "Alerte d’erreurs : les erreurs ont bondi dans un jeu",
+  "Alerta de errores: los errores se dispararon en un juego",
+  "Fehlerwarnung: Die Fehler in einem Spiel sind stark gestiegen",
+  "Avviso di errori: gli errori sono aumentati di colpo in un gioco",
+  "Alerta de erros: os erros dispararam num jogo"
+ ],
+ [
+  "Error alerts",
+  "Alertes d’erreurs",
+  "Alertas de errores",
+  "Fehlerwarnungen",
+  "Avvisi di errori",
+  "Alertas de erros"
+ ],
+ [
+  "Errors jumped in {g}",
+  "Les erreurs ont bondi dans {g}",
+  "Los errores se dispararon en {g}",
+  "Die Fehler in {g} sind stark gestiegen",
+  "Gli errori sono aumentati di colpo in {g}",
+  "Os erros dispararam em {g}"
+ ],
+ [
+  "Every 5 minutes",
+  "Toutes les 5 minutes",
+  "Cada 5 minutos",
+  "Alle 5 Minuten",
+  "Ogni 5 minuti",
+  "A cada 5 minutos"
+ ],
+ [
+  "Game health",
+  "Santé des jeux",
+  "Salud de los juegos",
+  "Spielzustand",
+  "Salute dei giochi",
+  "Saúde dos jogos"
+ ],
+ [
+  "Games launched, with errors or with votes in this period",
+  "Jeux lancés, avec des erreurs ou des votes sur cette période",
+  "Juegos iniciados, con errores o con votos en este periodo",
+  "Spiele, die in diesem Zeitraum gestartet wurden, Fehler oder Stimmen hatten",
+  "Giochi avviati, con errori o con voti in questo periodo",
+  "Jogos iniciados, com erros ou com votos neste período"
+ ],
+ [
+  "Games ranked Some or High: sessions with errors, slow sessions and dislikes, weighted by how much the game is played",
+  "Jeux classés Moyen ou Élevé : sessions avec erreurs, sessions lentes et votes négatifs, pondérés par le nombre de parties",
+  "Juegos con nivel Medio o Alto: sesiones con errores, sesiones lentas y votos negativos, ponderados por lo que se juega",
+  "Spiele mit Stufe Mittel oder Hoch: Sitzungen mit Fehlern, langsame Sitzungen und Daumen runter, gewichtet nach Spielhäufigkeit",
+  "Giochi con livello Medio o Alto: sessioni con errori, sessioni lente e voti negativi, pesati per quanto si gioca",
+  "Jogos com nível Médio ou Alto: sessões com erros, sessões lentas e votos negativos, ponderados por quanto o jogo é jogado"
+ ],
+ [
+  "Games turned off for players in Site",
+  "Jeux désactivés pour les joueurs dans Site",
+  "Juegos desactivados para los jugadores en Sitio",
+  "Spiele, die unter „Seite“ für Spieler ausgeschaltet sind",
+  "Giochi disattivati per i giocatori in Sito",
+  "Jogos desligados para os jogadores em Site"
+ ],
+ [
+  "Games with data",
+  "Jeux avec des données",
+  "Juegos con datos",
+  "Spiele mit Daten",
+  "Giochi con dati",
+  "Jogos com dados"
+ ],
+ [
+  "Last check",
+  "Dernière vérification",
+  "Última comprobación",
+  "Letzte Prüfung",
+  "Ultimo controllo",
+  "Última verificação"
+ ],
+ [
+  "Likes",
+  "J’aime",
+  "Me gusta",
+  "Likes",
+  "Mi piace",
+  "Gostos"
+ ],
+ [
+  "Need attention",
+  "À surveiller",
+  "Necesitan atención",
+  "Mit Handlungsbedarf",
+  "Da controllare",
+  "Precisam de atenção"
+ ],
+ [
+  "Needs attention",
+  "Priorité",
+  "Prioridad",
+  "Priorität",
+  "Priorità",
+  "Prioridade"
+ ],
+ [
+  "Some",
+  "Moyen",
+  "Medio",
+  "Mittel",
+  "Medio",
+  "Médio"
+ ],
+ [
+  "No errors in the last hour. Peak: {n} errors in an hour.",
+  "Aucune erreur dans la dernière heure. Pic : {n} erreurs en une heure.",
+  "Ningún error en la última hora. Pico: {n} errores en una hora.",
+  "Keine Fehler in der letzten Stunde. Höchstwert: {n} Fehler in einer Stunde.",
+  "Nessun errore nell’ultima ora. Picco: {n} errori in un’ora.",
+  "Nenhum erro na última hora. Pico: {n} erros numa hora."
+ ],
+ [
+  "No game was played in this period.",
+  "Aucun jeu n’a été joué sur cette période.",
+  "No se jugó ningún juego en este periodo.",
+  "In diesem Zeitraum wurde kein Spiel gespielt.",
+  "Nessun gioco è stato giocato in questo periodo.",
+  "Nenhum jogo foi jogado neste período."
+ ],
+ [
+  "One row per game, the games that need attention first. Likes count every vote so far; staff and test accounts are left out.",
+  "Une ligne par jeu, les jeux à surveiller en premier. Les j’aime comptent tous les votes jusqu’ici ; l’équipe et les comptes de test sont exclus.",
+  "Una fila por juego, primero los que necesitan atención. Los me gusta cuentan todos los votos hasta ahora; el equipo y las cuentas de prueba no cuentan.",
+  "Eine Zeile pro Spiel, Spiele mit Handlungsbedarf zuerst. Likes zählen alle bisherigen Stimmen; Team- und Testkonten sind ausgenommen.",
+  "Una riga per gioco, prima quelli da controllare. I mi piace contano tutti i voti finora; staff e account di prova sono esclusi.",
+  "Uma linha por jogo, primeiro os que precisam de atenção. Os gostos contam todos os votos até agora; a equipa e as contas de teste ficam de fora."
+ ],
+ [
+  "Only while the dashboard is open",
+  "Seulement quand le tableau de bord est ouvert",
+  "Solo con el panel abierto",
+  "Nur bei geöffnetem Dashboard",
+  "Solo con la dashboard aperta",
+  "Só com o painel aberto"
+ ],
+ [
+  "Peak: {n} errors in an hour",
+  "Pic : {n} erreurs en une heure",
+  "Pico: {n} errores en una hora",
+  "Höchstwert: {n} Fehler in einer Stunde",
+  "Picco: {n} errori in un’ora",
+  "Pico: {n} erros numa hora"
+ ],
+ [
+  "Play sessions of this game with at least one error, and the number of errors",
+  "Sessions de jeu avec au moins une erreur, et le nombre d’erreurs",
+  "Sesiones de este juego con al menos un error, y el número de errores",
+  "Spielsitzungen dieses Spiels mit mindestens einem Fehler, und die Anzahl der Fehler",
+  "Sessioni di questo gioco con almeno un errore, e il numero di errori",
+  "Sessões deste jogo com pelo menos um erro, e o número de erros"
+ ],
+ [
+  "See the errors",
+  "Voir les erreurs",
+  "Ver los errores",
+  "Fehler ansehen",
+  "Vedi gli errori",
+  "Ver os erros"
+ ],
+ [
+  "Sessions with errors",
+  "Sessions avec erreurs",
+  "Sesiones con errores",
+  "Sitzungen mit Fehlern",
+  "Sessioni con errori",
+  "Sessões com erros"
+ ],
+ [
+  "Sessions with errors, slow sessions and dislikes, weighted by how much the game is played",
+  "Sessions avec erreurs, sessions lentes et votes négatifs, pondérés par le nombre de parties",
+  "Sesiones con errores, sesiones lentas y votos negativos, ponderados por lo que se juega",
+  "Sitzungen mit Fehlern, langsame Sitzungen und Daumen runter, gewichtet nach Spielhäufigkeit",
+  "Sessioni con errori, sessioni lente e voti negativi, pesati per quanto si gioca",
+  "Sessões com erros, sessões lentas e votos negativos, ponderados por quanto o jogo é jogado"
+ ],
+ [
+  "Since {t}",
+  "Depuis {t}",
+  "Desde {t}",
+  "Seit {t}",
+  "Da {t}",
+  "Desde {t}"
+ ],
+ [
+  "The scheduled check (pg_cron) is off, so errors are only checked while this dashboard is open. The owner can turn it on in Supabase (Database, Extensions, pg_cron), then load gameplay.sql again.",
+  "La vérification programmée (pg_cron) est désactivée : les erreurs ne sont vérifiées que lorsque ce tableau de bord est ouvert. Le propriétaire peut l’activer dans Supabase (Database, Extensions, pg_cron), puis recharger gameplay.sql.",
+  "La comprobación programada (pg_cron) está desactivada: los errores solo se comprueban con este panel abierto. El propietario puede activarla en Supabase (Database, Extensions, pg_cron) y volver a cargar gameplay.sql.",
+  "Die geplante Prüfung (pg_cron) ist aus, deshalb werden Fehler nur bei geöffnetem Dashboard geprüft. Der Inhaber kann sie in Supabase einschalten (Database, Extensions, pg_cron) und danach gameplay.sql erneut laden.",
+  "Il controllo programmato (pg_cron) è disattivato, quindi gli errori vengono controllati solo con questa dashboard aperta. Il proprietario può attivarlo in Supabase (Database, Extensions, pg_cron) e poi ricaricare gameplay.sql.",
+  "A verificação agendada (pg_cron) está desligada, por isso os erros só são verificados com este painel aberto. O proprietário pode ligá-la no Supabase (Database, Extensions, pg_cron) e voltar a carregar o gameplay.sql."
+ ],
+ [
+  "Thumbs up out of all votes",
+  "Pouces levés sur l’ensemble des votes",
+  "Pulgares arriba sobre todos los votos",
+  "Anteil Daumen hoch an allen Stimmen",
+  "Pollici in su sul totale dei voti",
+  "Polegares para cima em todos os votos"
+ ],
+ [
+  "Times the game started",
+  "Nombre de lancements du jeu",
+  "Veces que se inició el juego",
+  "Wie oft das Spiel gestartet wurde",
+  "Volte in cui il gioco è stato avviato",
+  "Vezes que o jogo foi iniciado"
+ ],
+ [
+  "Turn off this game",
+  "Désactiver ce jeu",
+  "Desactivar este juego",
+  "Dieses Spiel ausschalten",
+  "Disattiva questo gioco",
+  "Desligar este jogo"
+ ],
+ [
+  "Turned off",
+  "Désactivé",
+  "Desactivado",
+  "Ausgeschaltet",
+  "Disattivato",
+  "Desligado"
+ ],
+ [
+  "Usually about {n} an hour",
+  "D’habitude environ {n} par heure",
+  "Normalmente unos {n} por hora",
+  "Normalerweise etwa {n} pro Stunde",
+  "Di solito circa {n} all’ora",
+  "Normalmente cerca de {n} por hora"
+ ],
+ [
+  "Usually no errors",
+  "D’habitude aucune erreur",
+  "Normalmente sin errores",
+  "Normalerweise keine Fehler",
+  "Di solito nessun errore",
+  "Normalmente sem erros"
+ ],
+ [
+  "When errors per game were last compared with the 7 days before",
+  "Dernière comparaison des erreurs par jeu avec les 7 jours précédents",
+  "Última vez que se compararon los errores por juego con los 7 días anteriores",
+  "Wann die Fehler pro Spiel zuletzt mit den 7 Tagen davor verglichen wurden",
+  "Ultimo confronto degli errori per gioco con i 7 giorni precedenti",
+  "Última comparação dos erros por jogo com os 7 dias anteriores"
+ ],
+ [
+  "{g} is turned off for players. Turn it back on in Site.",
+  "{g} est désactivé pour les joueurs. Réactive-le dans Site.",
+  "{g} está desactivado para los jugadores. Vuelve a activarlo en Sitio.",
+  "{g} ist für Spieler ausgeschaltet. Schalte es unter „Seite“ wieder ein.",
+  "{g} è disattivato per i giocatori. Riattivalo in Sito.",
+  "{g} está desligado para os jogadores. Volta a ligá-lo em Site."
+ ],
+ [
+  "1 error alert",
+  "1 alerte d’erreurs",
+  "1 alerta de errores",
+  "1 Fehlerwarnung",
+  "1 avviso di errori",
+  "1 alerta de erros"
+ ],
+ [
+  "{n} error alerts",
+  "{n} alertes d’erreurs",
+  "{n} alertas de errores",
+  "{n} Fehlerwarnungen",
+  "{n} avvisi di errori",
+  "{n} alertas de erros"
+ ],
+ [
+  "{a} dismissed an error alert",
+  "{a} a ignoré une alerte d’erreurs",
+  "{a} descartó una alerta de errores",
+  "{a} hat eine Fehlerwarnung verworfen",
+  "{a} ha ignorato un avviso di errori",
+  "{a} ignorou um alerta de erros"
+ ],
+ [
+  "{a} turned off a game after an error alert",
+  "{a} a désactivé un jeu après une alerte d’erreurs",
+  "{a} desactivó un juego tras una alerta de errores",
+  "{a} hat nach einer Fehlerwarnung ein Spiel ausgeschaltet",
+  "{a} ha disattivato un gioco dopo un avviso di errori",
+  "{a} desligou um jogo depois de um alerta de erros"
+ ],
+ [
+  "{n} error",
+  "{n} erreur",
+  "{n} error",
+  "{n} Fehler",
+  "{n} errore",
+  "{n} erro"
+ ],
+ [
+  "{n} errors in the last hour from {s} sessions",
+  "{n} erreurs dans la dernière heure, sur {s} sessions",
+  "{n} errores en la última hora, en {s} sesiones",
+  "{n} Fehler in der letzten Stunde aus {s} Sitzungen",
+  "{n} errori nell’ultima ora da {s} sessioni",
+  "{n} erros na última hora, em {s} sessões"
+ ],
+ [
+  "{n} vote",
+  "{n} vote",
+  "{n} voto",
+  "{n} Stimme",
+  "{n} voto",
+  "{n} voto"
+ ],
+ [
+  "Help and safety",
+  "Aide et sécurité",
+  "Ayuda y seguridad",
+  "Hilfe und Sicherheit",
+  "Aiuto e sicurezza",
+  "Ajuda e segurança"
+ ],
+ [
+  "For parents",
+  "Pour les parents",
+  "Para los padres",
+  "Für Eltern",
+  "Per i genitori",
+  "Para os pais"
+ ],
+ [
+  "What parents should know",
+  "Ce que les parents doivent savoir",
+  "Lo que los padres deben saber",
+  "Was Eltern wissen sollten",
+  "Cosa devono sapere i genitori",
+  "O que os pais devem saber"
+ ],
+ [
+  "How do I block someone?",
+  "Comment bloquer quelqu’un ?",
+  "¿Cómo bloqueo a alguien?",
+  "Wie blockiere ich jemanden?",
+  "Come blocco qualcuno?",
+  "Como bloqueio alguém?"
+ ],
+ [
+  "Open Friends, choose the player and press Block. You can also block from the menu at the top of your chat with that player, or by pressing their name in a group chat.",
+  "Ouvre Amis, choisis le joueur et appuie sur Bloquer. Tu peux aussi bloquer depuis le menu en haut de ta discussion avec ce joueur, ou en appuyant sur son nom dans une discussion de groupe.",
+  "Abre Amigos, elige al jugador y pulsa Bloquear. También puedes bloquear desde el menú de arriba de tu chat con ese jugador, o pulsando su nombre en un chat de grupo.",
+  "Öffne Freunde, wähle den Spieler aus und tippe auf Blockieren. Du kannst auch über das Menü oben in deinem Chat mit diesem Spieler blockieren oder in einem Gruppenchat auf seinen Namen tippen.",
+  "Apri Amici, scegli il giocatore e premi Blocca. Puoi anche bloccare dal menu in alto nella tua chat con quel giocatore, o premendo il suo nome in una chat di gruppo.",
+  "Abre Amigos, escolhe o jogador e carrega em Bloquear. Também podes bloquear no menu do topo da tua conversa com esse jogador ou carregar no nome dele numa conversa de grupo."
+ ],
+ [
+  "They stop being your friend and can no longer send you messages or call you. They are not told. Blocking does not take either of you out of a group chat you are both in: leave the group if you need to.",
+  "Il n’est plus ton ami et ne peut plus t’envoyer de messages ni t’appeler. Il n’est pas prévenu. Bloquer ne retire aucun de vous deux d’une discussion de groupe où vous êtes tous les deux : quitte le groupe si besoin.",
+  "Deja de ser tu amigo y ya no puede enviarte mensajes ni llamarte. No se le avisa. Bloquear no saca a ninguno de los dos de un chat de grupo en el que estéis ambos: sal del grupo si lo necesitas.",
+  "Er ist dann nicht mehr dein Freund und kann dir keine Nachrichten mehr schicken oder dich anrufen. Er erfährt es nicht. Blockieren entfernt keinen von euch aus einem Gruppenchat, in dem ihr beide seid: Verlass die Gruppe, wenn nötig.",
+  "Quel giocatore non è più tuo amico e non può più scriverti né chiamarti. Non riceve nessun avviso. Se siete tutti e due nella stessa chat di gruppo, il blocco non vi fa uscire: se serve, esci tu dal gruppo.",
+  "Deixa de ser teu amigo e já não te pode enviar mensagens nem ligar-te. Não é avisado. Bloquear não tira nenhum de vocês de uma conversa de grupo em que estejam os dois: sai do grupo se precisares."
+ ],
+ [
+  "You can unblock them later from the Blocked list in Friends.",
+  "Tu peux le débloquer plus tard depuis la liste Bloqués dans Amis.",
+  "Puedes desbloquearlo más tarde desde la lista Bloqueados en Amigos.",
+  "Du kannst die Blockierung später unter Freunde in der Liste Blockiert wieder aufheben.",
+  "Puoi sbloccarlo più tardi dall’elenco Bloccati in Amici.",
+  "Podes desbloqueá-lo mais tarde na lista Bloqueados, em Amigos."
+ ],
+ [
+  "Open Friends",
+  "Ouvrir Amis",
+  "Abrir Amigos",
+  "Freunde öffnen",
+  "Apri Amici",
+  "Abrir Amigos"
+ ],
+ [
+  "How do I report someone?",
+  "Comment signaler quelqu’un ?",
+  "¿Cómo reporto a alguien?",
+  "Wie melde ich jemanden?",
+  "Come segnalo qualcuno?",
+  "Como denuncio alguém?"
+ ],
+ [
+  "Open Friends, choose the player, press Report and pick a reason. To report one message, open the menu of that message and choose Report.",
+  "Ouvre Amis, choisis le joueur, appuie sur Signaler et choisis une raison. Pour signaler un seul message, ouvre le menu de ce message et choisis Signaler.",
+  "Abre Amigos, elige al jugador, pulsa Reportar y elige un motivo. Para reportar un solo mensaje, abre el menú de ese mensaje y elige Reportar.",
+  "Öffne Freunde, wähle den Spieler aus, tippe auf Melden und wähle einen Grund. Um eine einzelne Nachricht zu melden, öffne das Menü dieser Nachricht und wähle Melden.",
+  "Apri Amici, scegli il giocatore, premi Segnala e scegli un motivo. Per segnalare un solo messaggio, apri il menu di quel messaggio e scegli Segnala.",
+  "Abre Amigos, escolhe o jogador, carrega em Denunciar e escolhe um motivo. Para denunciar uma só mensagem, abre o menu dessa mensagem e escolhe Denunciar."
+ ],
+ [
+  "If you have chatted with the player, the latest messages between you are added to the report so staff can check them. Staff read every report and may answer you through support, but they may not tell you what happened to the other player.",
+  "Si tu as discuté avec ce joueur, les derniers messages entre vous sont ajoutés au signalement pour que l’équipe puisse les vérifier. L’équipe lit chaque signalement et peut te répondre via l’assistance, mais elle ne te dira pas forcément ce qui est arrivé à l’autre joueur.",
+  "Si has chateado con el jugador, los últimos mensajes entre vosotros se añaden al reporte para que el equipo pueda revisarlos. El equipo lee cada reporte y puede responderte a través de soporte, pero puede que no te diga qué le pasó al otro jugador.",
+  "Wenn du mit dem Spieler gechattet hast, werden die letzten Nachrichten zwischen euch an die Meldung angehängt, damit das Team sie prüfen kann. Das Team liest jede Meldung und kann dir über den Support antworten, sagt dir aber nicht unbedingt, was mit dem anderen Spieler passiert ist.",
+  "Se hai chattato con il giocatore, gli ultimi messaggi tra voi vengono aggiunti alla segnalazione perché lo staff possa controllarli. Lo staff legge ogni segnalazione e può risponderti tramite l’assistenza, ma potrebbe non dirti cosa è successo all’altro giocatore.",
+  "Se conversaste com o jogador, as últimas mensagens entre vocês são acrescentadas à denúncia para que a equipa as possa verificar. A equipa lê todas as denúncias e pode responder-te através do suporte, mas pode não te dizer o que aconteceu ao outro jogador."
+ ],
+ [
+  "Who can contact me?",
+  "Qui peut me contacter ?",
+  "¿Quién puede contactarme?",
+  "Wer kann mich kontaktieren?",
+  "Chi può contattarmi?",
+  "Quem me pode contactar?"
+ ],
+ [
+  "A friend can add you to a group chat. You can leave it at any time and choose that nobody can add you back. In a public party, anyone who joins can chat with you.",
+  "Un ami peut t’ajouter à une discussion de groupe. Tu peux la quitter à tout moment et choisir que personne ne puisse t’y rajouter. Dans un salon public, toute personne qui le rejoint peut discuter avec toi.",
+  "Un amigo puede añadirte a un chat de grupo. Puedes salir cuando quieras y elegir que nadie pueda volver a añadirte. En una sala pública, cualquiera que se una puede chatear contigo.",
+  "Ein Freund kann dich zu einem Gruppenchat hinzufügen. Du kannst ihn jederzeit verlassen und festlegen, dass dich niemand wieder hinzufügen kann. In einer öffentlichen Party kann jeder, der beitritt, mit dir chatten.",
+  "Un amico può aggiungerti a una chat di gruppo. Puoi uscirne quando vuoi e scegliere che nessuno possa aggiungerti di nuovo. In un party pubblico, chiunque entri può chattare con te.",
+  "Um amigo pode adicionar-te a uma conversa de grupo. Podes sair a qualquer momento e escolher que ninguém te volte a adicionar. Numa sala pública, qualquer pessoa que entre pode conversar contigo."
+ ],
+ [
+  "Open Privacy",
+  "Ouvrir Confidentialité",
+  "Abrir Privacidad",
+  "Datenschutz öffnen",
+  "Apri Privacy",
+  "Abrir Privacidade"
+ ],
+ [
+  "What can staff see?",
+  "Que peut voir l’équipe ?",
+  "¿Qué puede ver el equipo?",
+  "Was kann das Team sehen?",
+  "Cosa può vedere lo staff?",
+  "O que é que a equipa pode ver?"
+ ],
+ [
+  "To keep players safe, staff can read messages, group chats and party chat, including deleted messages for 30 days. When they open someone’s messages, it is written in a log.",
+  "Pour protéger les joueurs, l’équipe peut lire les messages, les discussions de groupe et le chat des salons, y compris les messages supprimés pendant 30 jours. Quand elle ouvre les messages de quelqu’un, c’est noté dans un journal.",
+  "Para proteger a los jugadores, el equipo puede leer los mensajes, los chats de grupo y el chat de las salas, incluidos los mensajes borrados en los últimos 30 días. Cuando abre los mensajes de alguien, queda anotado en un registro.",
+  "Um Spieler zu schützen, kann das Team Nachrichten, Gruppenchats und den Party-Chat lesen, auch gelöschte Nachrichten 30 Tage lang. Wenn es die Nachrichten von jemandem öffnet, wird das in einem Protokoll festgehalten.",
+  "Per proteggere i giocatori, lo staff può leggere i messaggi, le chat di gruppo e la chat dei party, compresi i messaggi eliminati da meno di 30 giorni. Quando lo staff apre i messaggi di qualcuno, viene annotato in un registro.",
+  "Para proteger os jogadores, a equipa pode ler as mensagens, as conversas de grupo e as conversas das salas, incluindo as mensagens eliminadas há menos de 30 dias. Quando abre as mensagens de alguém, isso fica anotado num registo."
+ ],
+ [
+  "They can see your account details, such as your email address, and whether you are online, even if you hide it. They can never see your password, and calls are not recorded. Other players never see your email address.",
+  "Elle voit les infos de ton compte, comme ton adresse e-mail, et si tu es en ligne, même si tu le caches. Elle ne voit jamais ton mot de passe, et les appels ne sont pas enregistrés. Les autres joueurs ne voient jamais ton adresse e-mail.",
+  "Puede ver los datos de tu cuenta, como tu correo electrónico, y si estás en línea, aunque lo ocultes. Nunca puede ver tu contraseña, y las llamadas no se graban. Los demás jugadores nunca ven tu correo electrónico.",
+  "Das Team sieht deine Kontodaten, zum Beispiel deine E-Mail-Adresse, und ob du online bist, auch wenn du das verbirgst. Dein Passwort sieht es nie, und Anrufe werden nicht aufgezeichnet. Andere Spieler sehen deine E-Mail-Adresse nie.",
+  "Può vedere i dati del tuo account, come il tuo indirizzo email, e se sei online, anche se lo nascondi. Non può mai vedere la tua password, e le chiamate non vengono registrate. Gli altri giocatori non vedono mai il tuo indirizzo email.",
+  "A equipa pode ver os dados da tua conta, como o teu endereço de e-mail, e se estás online, mesmo que o escondas. Nunca pode ver a tua palavra-passe, e as chamadas não são gravadas. Os outros jogadores nunca veem o teu endereço de e-mail."
+ ],
+ [
+  "Someone asks for photos or my address",
+  "Quelqu’un me demande des photos ou mon adresse",
+  "Alguien me pide fotos o mi dirección",
+  "Jemand will Fotos oder meine Adresse",
+  "Qualcuno mi chiede foto o il mio indirizzo",
+  "Alguém me pede fotos ou a minha morada"
+ ],
+ [
+  "Do not send them, and stop replying. gameplay never asks for your photo, address, school or phone number, and staff never ask for your password.",
+  "Ne les envoie pas et arrête de répondre. gameplay ne demande jamais ta photo, ton adresse, ton école ou ton numéro de téléphone, et l’équipe ne demande jamais ton mot de passe.",
+  "No envíes nada y deja de responder. gameplay nunca pide tu foto, tu dirección, tu colegio ni tu número de teléfono, y el equipo nunca pide tu contraseña.",
+  "Schick sie nicht und antworte nicht mehr. gameplay fragt nie nach deinem Foto, deiner Adresse, deiner Schule oder deiner Telefonnummer, und das Team fragt nie nach deinem Passwort.",
+  "Non mandare niente e smetti di rispondere. gameplay non ti chiede mai foto, indirizzo, scuola o numero di telefono, e lo staff non ti chiede mai la password.",
+  "Não as envies e deixa de responder. O gameplay nunca pede a tua foto, a tua morada, a tua escola nem o teu número de telemóvel, e a equipa nunca pede a tua palavra-passe."
+ ],
+ [
+  "Block and report the player, then tell a trusted adult. It is not your fault.",
+  "Bloque et signale le joueur, puis parles-en à un adulte de confiance. Ce n’est pas ta faute.",
+  "Bloquea y reporta al jugador, y luego cuéntaselo a un adulto de confianza. No es culpa tuya.",
+  "Blockiere und melde den Spieler und erzähl es dann einem Erwachsenen, dem du vertraust. Es ist nicht deine Schuld.",
+  "Blocca e segnala il giocatore, poi parlane con un adulto di cui ti fidi. Non è colpa tua.",
+  "Bloqueia e denuncia o jogador e depois conta a um adulto de confiança. A culpa não é tua."
+ ],
+ [
+  "If you or someone else is in danger, call the emergency services or tell a trusted adult now: staff do not watch the site all the time.",
+  "Si tu es en danger, ou si quelqu’un d’autre l’est, appelle les secours ou parles-en tout de suite à un adulte de confiance : l’équipe ne surveille pas le site en permanence.",
+  "Si tú u otra persona estáis en peligro, llama a los servicios de emergencia o cuéntaselo ahora a un adulto de confianza: el equipo no vigila el sitio todo el tiempo.",
+  "Wenn du oder jemand anderes in Gefahr ist, ruf den Notruf an oder sag es sofort einem Erwachsenen, dem du vertraust: Das Team beobachtet die Seite nicht ständig.",
+  "Se tu o qualcun altro siete in pericolo, chiama i servizi di emergenza o parlane subito con un adulto di cui ti fidi: lo staff non controlla il sito in ogni momento.",
+  "Se tu ou outra pessoa estiverem em perigo, liga para os serviços de emergência ou conta já a um adulto de confiança: a equipa não vigia o site a toda a hora."
+ ],
+ [
+  "In danger? Call the emergency services or tell a trusted adult now. Staff do not watch the site all the time.",
+  "En danger ? Appelle les secours ou parles-en tout de suite à un adulte de confiance. L’équipe ne surveille pas le site en permanence.",
+  "¿En peligro? Llama a los servicios de emergencia o cuéntaselo ahora a un adulto de confianza. El equipo no vigila el sitio todo el tiempo.",
+  "In Gefahr? Ruf den Notruf an oder sag es sofort einem Erwachsenen, dem du vertraust. Das Team beobachtet die Seite nicht ständig.",
+  "In pericolo? Chiama i servizi di emergenza o parlane subito con un adulto di cui ti fidi. Lo staff non controlla il sito in ogni momento.",
+  "Em perigo? Liga para os serviços de emergência ou conta já a um adulto de confiança. A equipa não vigia o site a toda a hora."
+ ],
+ [
+  "How do I delete my account?",
+  "Comment supprimer mon compte ?",
+  "¿Cómo elimino mi cuenta?",
+  "Wie lösche ich mein Konto?",
+  "Come elimino il mio account?",
+  "Como elimino a minha conta?"
+ ],
+ [
+  "Go to Settings, Your data, Delete my account, and type DELETE to confirm. It happens at once and cannot be undone: your account, profile, records, saves, friends and messages are removed, also for the people you talked to.",
+  "Va dans Paramètres, Tes données, Supprimer mon compte, et tape DELETE pour confirmer. C’est immédiat et irréversible : ton compte, ton profil, tes records, tes sauvegardes, tes amis et tes messages sont supprimés, y compris chez les personnes avec qui tu as parlé.",
+  "Ve a Ajustes, Tus datos, Eliminar mi cuenta, y escribe DELETE para confirmar. Es inmediato y no se puede deshacer: se eliminan tu cuenta, tu perfil, tus récords, tus partidas guardadas, tus amigos y tus mensajes, también para las personas con las que hablaste.",
+  "Geh zu Einstellungen, Deine Daten, Mein Konto löschen, und gib DELETE ein, um zu bestätigen. Das passiert sofort und lässt sich nicht rückgängig machen: Dein Konto, dein Profil, deine Rekorde, Spielstände, Freunde und Nachrichten werden gelöscht, auch für die Leute, mit denen du geschrieben hast.",
+  "Vai in Impostazioni, I tuoi dati, Elimina il mio account, e scrivi DELETE per confermare. Avviene subito e non si può annullare: account, profilo, record, salvataggi, amici e messaggi vengono eliminati, anche per le persone con cui hai parlato.",
+  "Vai a Definições, Os teus dados, Eliminar a minha conta, e escreve DELETE para confirmar. Acontece de imediato e não pode ser anulado: a tua conta, perfil, recordes, jogos guardados, amigos e mensagens são eliminados, também para as pessoas com quem falaste."
+ ],
+ [
+  "Want a copy first? Press Download my data before. Deleting your account does not clear this browser: use Delete my data for that.",
+  "Tu veux une copie d’abord ? Appuie avant sur Télécharger mes données. Supprimer ton compte ne vide pas ce navigateur : utilise Supprimer mes données pour ça.",
+  "¿Quieres una copia antes? Pulsa primero Descargar mis datos. Eliminar tu cuenta no borra este navegador: usa Borrar mis datos para eso.",
+  "Du willst vorher eine Kopie? Tippe zuerst auf Meine Daten herunterladen. Das Löschen deines Kontos leert diesen Browser nicht: Nutze dafür Meine Daten löschen.",
+  "Vuoi una copia? Prima premi Scarica i miei dati. Eliminare l’account non svuota questo browser: per quello usa Elimina i miei dati.",
+  "Queres uma cópia primeiro? Carrega antes em Transferir os meus dados. Eliminar a conta não limpa este navegador: para isso usa Eliminar os meus dados."
+ ],
+ [
+  "Open Your data",
+  "Ouvrir Tes données",
+  "Abrir Tus datos",
+  "Deine Daten öffnen",
+  "Apri I tuoi dati",
+  "Abrir Os teus dados"
+ ],
+ [
+  "A game does not load on a school network",
+  "Un jeu ne se charge pas sur le réseau de l’école",
+  "Un juego no carga en la red del colegio",
+  "Ein Spiel lädt nicht im Schulnetz",
+  "Un gioco non si carica sulla rete della scuola",
+  "Um jogo não carrega na rede da escola"
+ ],
+ [
+  "Some school networks block games or the services gameplay needs. Run the connection check to see what is blocked, and try reloading the page: big games can take a while the first time.",
+  "Certains réseaux d’école bloquent les jeux ou les services dont gameplay a besoin. Lance le test de connexion pour voir ce qui est bloqué, et essaie de recharger la page : les gros jeux peuvent mettre du temps la première fois.",
+  "Algunas redes de colegio bloquean los juegos o los servicios que gameplay necesita. Haz la prueba de conexión para ver qué está bloqueado e intenta recargar la página: los juegos grandes pueden tardar la primera vez.",
+  "Manche Schulnetze sperren Spiele oder die Dienste, die gameplay braucht. Starte den Verbindungstest, um zu sehen, was gesperrt ist, und lade die Seite neu: Große Spiele brauchen beim ersten Mal etwas länger.",
+  "Alcune reti scolastiche bloccano i giochi o i servizi di cui gameplay ha bisogno. Esegui il test di connessione per vedere cosa è bloccato e prova a ricaricare la pagina: i giochi grandi possono metterci un po’ la prima volta.",
+  "Algumas redes de escola bloqueiam jogos ou os serviços de que o gameplay precisa. Faz o teste de ligação para ver o que está bloqueado e tenta recarregar a página: os jogos grandes podem demorar da primeira vez."
+ ],
+ [
+  "If your school does not allow games, follow its rules and do not try to get around them.",
+  "Si ton école n’autorise pas les jeux, respecte ses règles et n’essaie pas de les contourner.",
+  "Si tu colegio no permite los juegos, sigue sus normas y no intentes saltártelas.",
+  "Wenn deine Schule keine Spiele erlaubt, halte dich an ihre Regeln und versuch nicht, sie zu umgehen.",
+  "Se la tua scuola non permette i giochi, rispetta le sue regole e non cercare di aggirarle.",
+  "Se a tua escola não permite jogos, cumpre as regras e não tentes contorná-las."
+ ],
+ [
+  "I lost my progress",
+  "J’ai perdu ma progression",
+  "He perdido mi progreso",
+  "Mein Fortschritt ist weg",
+  "Ho perso i miei progressi",
+  "Perdi o meu progresso"
+ ],
+ [
+  "When you are signed in, your records, favourites and saves are kept with your account and come back on any device. Check that you are signed in to the same account, then press Sync now in Settings, Account.",
+  "Quand tu es connecté, tes records, tes favoris et tes sauvegardes sont gardés avec ton compte et reviennent sur n’importe quel appareil. Vérifie que tu es connecté au même compte, puis appuie sur Synchroniser dans Paramètres, Compte.",
+  "Cuando has iniciado sesión, tus récords, favoritos y partidas guardadas se quedan en tu cuenta y los recuperas en cualquier dispositivo. Comprueba que has iniciado sesión con la misma cuenta y pulsa Sincronizar ahora en Ajustes, Cuenta.",
+  "Wenn du angemeldet bist, werden deine Rekorde, Favoriten und Spielstände mit deinem Konto gespeichert und sind auf jedem Gerät wieder da. Prüfe, ob du mit demselben Konto angemeldet bist, und tippe dann unter Einstellungen, Konto auf Jetzt synchronisieren.",
+  "Quando hai eseguito l’accesso, i tuoi record, preferiti e salvataggi restano nel tuo account e tornano su qualsiasi dispositivo. Controlla di aver eseguito l’accesso con lo stesso account, poi premi Sincronizza ora in Impostazioni, Account.",
+  "Com a sessão iniciada, os teus recordes, favoritos e jogos guardados ficam na tua conta e voltam em qualquer dispositivo. Confirma que tens sessão iniciada na mesma conta e carrega em Sincronizar agora em Definições, Conta."
+ ],
+ [
+  "Big saves and the worlds built in some games stay only in this browser. They are lost if the browser data is cleared, in private browsing, or in another browser.",
+  "Les grosses sauvegardes et les mondes construits dans certains jeux restent seulement dans ce navigateur. Ils sont perdus si les données du navigateur sont effacées, en navigation privée ou dans un autre navigateur.",
+  "Las partidas guardadas grandes y los mundos construidos en algunos juegos se quedan solo en este navegador. Se pierden si se borran los datos del navegador, en navegación privada o en otro navegador.",
+  "Große Spielstände und die Welten, die du in manchen Spielen baust, bleiben nur in diesem Browser. Sie gehen verloren, wenn die Browserdaten gelöscht werden, im privaten Modus oder in einem anderen Browser.",
+  "I salvataggi grandi e i mondi costruiti in alcuni giochi restano solo in questo browser. Si perdono se i dati del browser vengono cancellati, nella navigazione privata o in un altro browser.",
+  "Os jogos guardados grandes e os mundos construídos em alguns jogos ficam só neste navegador. Perdem-se se os dados do navegador forem apagados, na navegação privada ou noutro navegador."
+ ],
+ [
+  "Open Account",
+  "Ouvrir Compte",
+  "Abrir Cuenta",
+  "Konto öffnen",
+  "Apri Account",
+  "Abrir Conta"
+ ],
+ [
+  "I forgot my password",
+  "J’ai oublié mon mot de passe",
+  "He olvidado mi contraseña",
+  "Ich habe mein Passwort vergessen",
+  "Ho dimenticato la password",
+  "Esqueci-me da palavra-passe"
+ ],
+ [
+  "On the sign-in page, press Forgot password? and enter your email address: you get a 6-digit code to choose a new password. If you sign in with Google, use Continue with Google instead.",
+  "Sur la page de connexion, appuie sur Mot de passe oublié ? et entre ton adresse e-mail : tu reçois un code à 6 chiffres pour choisir un nouveau mot de passe. Si tu te connectes avec Google, utilise plutôt Continuer avec Google.",
+  "En la página de inicio de sesión, pulsa ¿Olvidaste tu contraseña? e introduce tu correo electrónico: recibirás un código de 6 cifras para elegir una contraseña nueva. Si inicias sesión con Google, usa Continuar con Google.",
+  "Tippe auf der Anmeldeseite auf Passwort vergessen? und gib deine E-Mail-Adresse ein: Du bekommst einen 6-stelligen Code, um ein neues Passwort zu wählen. Wenn du dich mit Google anmeldest, nutze stattdessen Weiter mit Google.",
+  "Nella pagina di accesso, premi Password dimenticata? e inserisci il tuo indirizzo email: ricevi un codice di 6 cifre per scegliere una nuova password. Se accedi con Google, usa invece Continua con Google.",
+  "Na página de início de sessão, carrega em Esqueceste a palavra-passe? e escreve o teu endereço de e-mail: recebes um código de 6 dígitos para escolheres uma nova palavra-passe. Se entras com o Google, usa antes Continuar com o Google."
+ ],
+ [
+  "Never tell anyone your password or a code, even someone who says they work for gameplay. If you think someone knows it, change it in Settings, Account, and tell support.",
+  "Ne donne jamais ton mot de passe ni un code à personne, même à quelqu’un qui dit travailler pour gameplay. Si tu penses que quelqu’un le connaît, change-le dans Paramètres, Compte, et préviens l’assistance.",
+  "Nunca digas a nadie tu contraseña ni un código, aunque diga que trabaja para gameplay. Si crees que alguien la sabe, cámbiala en Ajustes, Cuenta, y avisa a soporte.",
+  "Sag niemandem dein Passwort oder einen Code, auch nicht jemandem, der behauptet, für gameplay zu arbeiten. Wenn du glaubst, dass jemand es kennt, ändere es unter Einstellungen, Konto, und sag dem Support Bescheid.",
+  "Non dire mai a nessuno la tua password o un codice, nemmeno a chi dice di lavorare per gameplay. Se pensi che qualcuno la conosca, cambiala in Impostazioni, Account, e avvisa l’assistenza.",
+  "Nunca digas a ninguém a tua palavra-passe nem um código, mesmo a quem diga que trabalha para o gameplay. Se achas que alguém a sabe, muda-a em Definições, Conta, e avisa o suporte."
+ ],
+ [
+  "Change my password",
+  "Changer mon mot de passe",
+  "Cambiar mi contraseña",
+  "Mein Passwort ändern",
+  "Cambia la mia password",
+  "Mudar a minha palavra-passe"
+ ],
+ [
+  "What are the rules for usernames?",
+  "Quelles sont les règles pour les noms d’utilisateur ?",
+  "¿Cuáles son las normas de los nombres de usuario?",
+  "Welche Regeln gelten für Benutzernamen?",
+  "Quali sono le regole per i nomi utente?",
+  "Quais são as regras dos nomes de utilizador?"
+ ],
+ [
+  "A username has 4 to 20 lowercase letters, numbers, dots or underscores. It cannot start or end with a dot or have two dots in a row, and nobody else can have it.",
+  "Un nom d’utilisateur a de 4 à 20 lettres minuscules, chiffres, points ou tirets bas. Il ne peut pas commencer ni finir par un point, ni avoir deux points d’affilée, et personne d’autre ne peut l’avoir.",
+  "Un nombre de usuario tiene de 4 a 20 letras minúsculas, números, puntos o guiones bajos. No puede empezar ni terminar con un punto ni tener dos puntos seguidos, y nadie más puede tenerlo.",
+  "Ein Benutzername hat 4 bis 20 Kleinbuchstaben, Ziffern, Punkte oder Unterstriche. Er darf nicht mit einem Punkt beginnen oder enden, keine zwei Punkte hintereinander haben und muss einmalig sein.",
+  "Un nome utente ha da 4 a 20 lettere minuscole, numeri, punti o trattini bassi. Non può iniziare o finire con un punto né avere due punti di fila, e nessun altro può averlo.",
+  "Um nome de utilizador tem entre 4 e 20 letras minúsculas, números, pontos ou sublinhados. Não pode começar nem acabar com um ponto nem ter dois pontos seguidos, e mais ninguém o pode ter."
+ ],
+ [
+  "Do not put your real name, school, phone number or where you live in it, and do not pretend to be someone else or staff. Rude names are refused. Signed-in players can see your username.",
+  "N’y mets pas ton vrai nom, ton école, ton numéro de téléphone ou l’endroit où tu habites, et ne te fais pas passer pour quelqu’un d’autre ou pour l’équipe. Les noms grossiers sont refusés. Les joueurs connectés peuvent voir ton nom d’utilisateur.",
+  "No pongas tu nombre real, tu colegio, tu número de teléfono ni dónde vives, y no te hagas pasar por otra persona ni por el equipo. Los nombres groseros se rechazan. Los jugadores con sesión iniciada pueden ver tu nombre de usuario.",
+  "Schreib nicht deinen echten Namen, deine Schule, deine Telefonnummer oder deinen Wohnort hinein, und gib dich nicht als jemand anderes oder als Mitglied des Teams aus. Gemeine oder unanständige Namen werden abgelehnt. Angemeldete Spieler können deinen Benutzernamen sehen.",
+  "Non metterci il tuo vero nome, la tua scuola, il tuo numero di telefono o dove abiti, e non fingerti un’altra persona o lo staff. I nomi volgari vengono rifiutati. I giocatori che hanno eseguito l’accesso possono vedere il tuo nome utente.",
+  "Não ponhas o teu nome verdadeiro, a tua escola, o teu número de telemóvel nem onde moras, e não te faças passar por outra pessoa nem pela equipa. Os nomes ofensivos são recusados. Os jogadores com sessão iniciada podem ver o teu nome de utilizador."
+ ],
+ [
+  "You can change it in your profile, but not too often.",
+  "Tu peux le changer dans ton profil, mais pas trop souvent.",
+  "Puedes cambiarlo en tu perfil, pero no demasiado a menudo.",
+  "Du kannst ihn in deinem Profil ändern, aber nicht zu oft.",
+  "Puoi cambiarlo nel tuo profilo, ma non troppo spesso.",
+  "Podes mudá-lo no teu perfil, mas não muitas vezes."
+ ],
+ [
+  "gameplay is free, shows no ads and sells nothing. Children under 13 may not create an account. We never ask for a real name, date of birth, address, school or photo.",
+  "gameplay est gratuit, sans publicité et ne vend rien. Les enfants de moins de 13 ans ne peuvent pas créer de compte. Nous ne demandons jamais de vrai nom, de date de naissance, d’adresse, d’école ni de photo.",
+  "gameplay es gratis, no muestra anuncios y no vende nada. Los menores de 13 años no pueden crear una cuenta. Nunca pedimos nombre real, fecha de nacimiento, dirección, colegio ni foto.",
+  "gameplay ist kostenlos, zeigt keine Werbung und verkauft nichts. Kinder unter 13 Jahren dürfen kein Konto erstellen. Wir fragen nie nach echtem Namen, Geburtsdatum, Adresse, Schule oder Foto.",
+  "gameplay è gratuito, non mostra pubblicità e non vende nulla. I bambini sotto i 13 anni non possono creare un account. Non chiediamo mai nome reale, data di nascita, indirizzo, scuola o foto.",
+  "O gameplay é gratuito, não mostra anúncios e não vende nada. As crianças com menos de 13 anos não podem criar conta. Nunca pedimos nome verdadeiro, data de nascimento, morada, escola nem fotografia."
+ ],
+ [
+  "Private messages can only be sent between friends. Only a friend can add your child to a group chat, and your child can choose to be asked first. A group can also be joined with an invite link, and by default an admin of the group must approve each request. Staff can read messages, including in group chats, to keep players safe. Calls are not recorded. Players can block and report others, hide that they are online and turn off calls.",
+  "Les messages privés ne peuvent être envoyés qu’entre amis. Seul un ami peut ajouter ton enfant à une discussion de groupe, et ton enfant peut choisir qu’on lui demande d’abord. On peut aussi rejoindre un groupe avec un lien d’invitation, et par défaut un admin du groupe doit accepter chaque demande. L’équipe peut lire les messages, y compris dans les groupes, pour protéger les joueurs. Les appels ne sont pas enregistrés. Les joueurs peuvent bloquer et signaler les autres, cacher qu’ils sont en ligne et désactiver les appels.",
+  "Los mensajes privados solo se pueden enviar entre amigos. Solo un amigo puede añadir a tu hijo a un chat de grupo, y tu hijo puede elegir que se le pregunte antes. También se puede entrar en un grupo con un enlace de invitación, y por defecto un admin del grupo debe aprobar cada solicitud. El equipo puede leer los mensajes, también en los chats de grupo, para proteger a los jugadores. Las llamadas no se graban. Los jugadores pueden bloquear y reportar a otros, ocultar que están en línea y desactivar las llamadas.",
+  "Private Nachrichten gibt es nur zwischen Freunden. Nur ein Freund kann dein Kind zu einem Gruppenchat hinzufügen, und dein Kind kann wählen, dass es vorher gefragt wird. Einer Gruppe kann man auch über einen Einladungslink beitreten, und standardmäßig muss ein Admin der Gruppe jede Anfrage annehmen. Das Team kann Nachrichten lesen, auch in Gruppenchats, um Spieler zu schützen. Anrufe werden nicht aufgezeichnet. Spieler können andere blockieren und melden, verbergen, dass sie online sind, und Anrufe ausschalten.",
+  "I messaggi privati si possono inviare solo tra amici. Solo un amico può aggiungere tuo figlio a una chat di gruppo, e tuo figlio può scegliere di ricevere prima una richiesta. Si può anche entrare in un gruppo con un link di invito, e per impostazione predefinita un admin del gruppo deve approvare ogni richiesta. Lo staff può leggere i messaggi, anche nelle chat di gruppo, per proteggere i giocatori. Le chiamate non vengono registrate. I giocatori possono bloccare e segnalare gli altri, nascondere che sono online e disattivare le chiamate.",
+  "As mensagens privadas só podem ser enviadas entre amigos. Só um amigo pode adicionar o teu filho a uma conversa de grupo, e o teu filho pode escolher que lhe perguntem primeiro. Também se pode entrar num grupo com um link de convite, e por predefinição um admin do grupo tem de aprovar cada pedido. A equipa pode ler as mensagens, incluindo nas conversas de grupo, para proteger os jogadores. As chamadas não são gravadas. Os jogadores podem bloquear e denunciar outros, esconder que estão online e desligar as chamadas."
+ ],
+ [
+  "There is no parent account or parental dashboard. Look at the site together with your child on their device, and agree on time limits.",
+  "Il n’y a pas de compte parent ni de tableau de bord parental. Regarde le site avec ton enfant sur son appareil, et mettez-vous d’accord sur des limites de temps.",
+  "No hay cuenta para padres ni panel parental. Mira el sitio junto con tu hijo o hija en su dispositivo y poneos de acuerdo en los límites de tiempo.",
+  "Es gibt kein Elternkonto und kein Eltern-Dashboard. Schau dir die Seite zusammen mit deinem Kind auf seinem Gerät an und vereinbart Zeitlimits.",
+  "Non esiste un account per genitori né un pannello di controllo parentale. Guarda il sito insieme a tuo figlio sul suo dispositivo e mettetevi d’accordo sui limiti di tempo.",
+  "Não há conta de pais nem painel parental. Vê o site com o teu filho ou filha no dispositivo dele e combinem limites de tempo."
+ ],
+ [
+  "To ask us to close or restrict your child’s account, or for any safety concern, write to the address in section 42 of the Terms of Service.",
+  "Pour nous demander de fermer ou de limiter le compte de ton enfant, ou pour toute question de sécurité, écris à l’adresse de la section 42 des Conditions d’utilisation.",
+  "Para pedirnos que cerremos o limitemos la cuenta de tu hijo o hija, o por cualquier problema de seguridad, escribe a la dirección de la sección 42 de los Términos del servicio.",
+  "Wenn wir das Konto deines Kindes schließen oder einschränken sollen oder du dir Sorgen um die Sicherheit machst, schreib an die Adresse in Abschnitt 42 der Nutzungsbedingungen.",
+  "Per chiederci di chiudere o limitare l’account di tuo figlio, o per qualsiasi problema di sicurezza, scrivi all’indirizzo indicato nella sezione 42 dei Termini di servizio.",
+  "Para nos pedires que fechemos ou limitemos a conta do teu filho ou filha, ou por qualquer questão de segurança, escreve para o endereço da secção 42 dos Termos de Serviço."
+ ],
+ [
+  "Privacy Policy, section 10",
+  "Politique de confidentialité, section 10",
+  "Política de privacidad, sección 10",
+  "Datenschutzerklärung, Abschnitt 10",
+  "Politica sulla privacy, sezione 10",
+  "Política de Privacidade, secção 10"
+ ],
+ [
+  "Privacy Policy, section 15",
+  "Politique de confidentialité, section 15",
+  "Política de privacidad, sección 15",
+  "Datenschutzerklärung, Abschnitt 15",
+  "Politica sulla privacy, sezione 15",
+  "Política de Privacidade, secção 15"
+ ],
+ [
+  "Privacy Policy, section 31",
+  "Politique de confidentialité, section 31",
+  "Política de privacidad, sección 31",
+  "Datenschutzerklärung, Abschnitt 31",
+  "Politica sulla privacy, sezione 31",
+  "Política de Privacidade, secção 31"
+ ],
+ [
+  "Privacy Policy, section 35",
+  "Politique de confidentialité, section 35",
+  "Política de privacidad, sección 35",
+  "Datenschutzerklärung, Abschnitt 35",
+  "Politica sulla privacy, sezione 35",
+  "Política de Privacidade, secção 35"
+ ],
+ [
+  "Terms of Service, section 5",
+  "Conditions d’utilisation, section 5",
+  "Términos del servicio, sección 5",
+  "Nutzungsbedingungen, Abschnitt 5",
+  "Termini di servizio, sezione 5",
+  "Termos de Serviço, secção 5"
+ ],
+ [
+  "Terms of Service, section 7",
+  "Conditions d’utilisation, section 7",
+  "Términos del servicio, sección 7",
+  "Nutzungsbedingungen, Abschnitt 7",
+  "Termini di servizio, sezione 7",
+  "Termos de Serviço, secção 7"
+ ],
+ [
+  "Terms of Service, section 9",
+  "Conditions d’utilisation, section 9",
+  "Términos del servicio, sección 9",
+  "Nutzungsbedingungen, Abschnitt 9",
+  "Termini di servizio, sezione 9",
+  "Termos de Serviço, secção 9"
+ ],
+ [
+  "Terms of Service, section 10",
+  "Conditions d’utilisation, section 10",
+  "Términos del servicio, sección 10",
+  "Nutzungsbedingungen, Abschnitt 10",
+  "Termini di servizio, sezione 10",
+  "Termos de Serviço, secção 10"
+ ],
+ [
+  "Terms of Service, section 16",
+  "Conditions d’utilisation, section 16",
+  "Términos del servicio, sección 16",
+  "Nutzungsbedingungen, Abschnitt 16",
+  "Termini di servizio, sezione 16",
+  "Termos de Serviço, secção 16"
+ ],
+ [
+  "Terms of Service, section 20",
+  "Conditions d’utilisation, section 20",
+  "Términos del servicio, sección 20",
+  "Nutzungsbedingungen, Abschnitt 20",
+  "Termini di servizio, sezione 20",
+  "Termos de Serviço, secção 20"
+ ],
+ [
+  "Terms of Service, section 26",
+  "Conditions d’utilisation, section 26",
+  "Términos del servicio, sección 26",
+  "Nutzungsbedingungen, Abschnitt 26",
+  "Termini di servizio, sezione 26",
+  "Termos de Serviço, secção 26"
+ ],
+ [
+  "Terms of Service, section 42",
+  "Conditions d’utilisation, section 42",
+  "Términos del servicio, sección 42",
+  "Nutzungsbedingungen, Abschnitt 42",
+  "Termini di servizio, sezione 42",
+  "Termos de Serviço, secção 42"
+ ],
+ [
+  "Other players can send you a friend request. Only friends can send you messages and invite you to a party. Friends and people in your group chats can call you.",
+  "Les autres joueurs peuvent t’envoyer une demande d’ami. Seuls tes amis peuvent t’envoyer des messages et t’inviter dans un salon. Tes amis et les membres de tes discussions de groupe peuvent t’appeler.",
+  "Otros jugadores pueden enviarte una solicitud de amistad. Solo tus amigos pueden enviarte mensajes e invitarte a una sala. Tus amigos y las personas de tus chats de grupo pueden llamarte.",
+  "Andere Spieler können dir eine Freundschaftsanfrage schicken. Nur Freunde können dir Nachrichten schicken und dich in eine Party einladen. Freunde und Leute aus deinen Gruppenchats können dich anrufen.",
+  "Gli altri giocatori possono inviarti una richiesta di amicizia. Solo gli amici possono inviarti messaggi e invitarti in un party. Gli amici e le persone nelle tue chat di gruppo possono chiamarti.",
+  "Os outros jogadores podem enviar-te um pedido de amizade. Só os amigos te podem enviar mensagens e convidar para uma sala. Os amigos e as pessoas das tuas conversas de grupo podem ligar-te."
+ ],
+ [
+  "In Privacy you choose who can reach you: you can hide that you are online and turn off calls and party invites. Staff can still bring you into a party, and can call you unless Calls from is set to Nobody.",
+  "Dans Confidentialité, tu choisis qui peut te joindre : tu peux cacher que tu es en ligne et désactiver les appels et les invitations aux salons. L’équipe peut quand même te faire entrer dans un salon, et peut t’appeler sauf si Appels de est réglé sur Personne.",
+  "En Privacidad eliges quién puede contactarte: puedes ocultar que estás en línea y desactivar las llamadas y las invitaciones a salas. El equipo puede igualmente meterte en una sala, y puede llamarte salvo si Llamadas de está en Nadie.",
+  "Unter Datenschutz legst du fest, wer dich erreichen kann: Du kannst verbergen, dass du online bist, und Anrufe und Party-Einladungen ausschalten. Das Team kann dich trotzdem in eine Party holen und kann dich anrufen, außer wenn Anrufe von auf Niemand steht.",
+  "In Privacy scegli chi può contattarti: puoi nascondere che sei online e disattivare le chiamate e gli inviti ai party. Lo staff può comunque portarti in un party, e può chiamarti a meno che Chiamate da sia impostato su Nessuno.",
+  "Em Privacidade escolhes quem te pode contactar: podes esconder que estás online e desligar as chamadas e os convites para salas. A equipa pode mesmo assim trazer-te para uma sala, e pode ligar-te, a não ser que Chamadas de esteja em Ninguém."
+ ],
+ [
+  "@area|Chat",
+  "Discussions",
+  "Chat",
+  "Chat",
+  "Chat",
+  "Conversas"
+ ]
+]

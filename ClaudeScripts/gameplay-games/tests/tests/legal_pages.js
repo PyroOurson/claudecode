@@ -1,0 +1,49 @@
+const lib = require('../lib.js');
+const { visitor } = lib;
+const must = (c, m) => { if (!c) throw new Error(m); };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  const b = await lib.launch();
+  let fail = null;
+  try {
+    const v = await visitor(b, {});
+    await v.goto('', 1200);
+    const early = await v.page.evaluate(() => performance.getEntriesByType('resource').filter(r => /\/gameplay\//.test(r.name)).length);
+    const link = await v.page.$('#ckbar [data-legal="privacy"], #ckbar a[href*="privacy"]');
+    must(link, 'no privacy link in the cookie notice');
+    await link.evaluate(e => e.click());
+    await v.page.waitForFunction(() => { const d = document.querySelector('#lgdoc'); return !!d && d.innerText.length > 40000; }, null, { timeout: 60000 });
+    const sheet = await v.page.evaluate(() => ({ title: document.querySelector('#lgt').textContent, len: document.querySelector('#lgdoc').innerText.length }));
+    must(/Privacy/.test(sheet.title), 'wrong sheet title: ' + sheet.title);
+    await v.close();
+    const p = await lib.player(b, 'ann');
+    const out = {};
+    for (const k of ['terms', 'privacy', 'cookies']) {
+      await p.page.evaluate(x => { location.hash = '#/' + x; }, k);
+      await p.page.waitForFunction(x => { const d = document.querySelector('#doc'); const a = document.querySelector('.ltabs a[aria-current="page"]'); return !!d && d.innerText.length > 40000 && !!a && a.dataset.legal === x; }, k, { timeout: 60000 });
+      out[k] = await p.page.evaluate(() => document.querySelector('#doc').innerText.trim().split(/\s+/).length);
+      await sleep(300);
+    }
+    const hc = await p.page.evaluate(() => { const L = Ameplay.debug.ops.help(), f = id => (L.find(x => x.id === id) || { a: [] }).a.join(' '); return { contact: f('contact'), parents: f('parents') }; });
+    must(!/Staff can still call you/.test(hc.contact) && /can call you unless Calls from is set to Nobody/.test(hc.contact), 'the help answer "Who can contact me?" must say staff can call you only while Calls from is not Nobody: ' + hc.contact.slice(-160));
+    must(/group chat/.test(hc.parents), 'the parents answer must mention group chats');
+    const wn = async () => { await p.page.evaluate(() => { location.hash = '#/'; }); await sleep(600); await p.page.click('#sbtn'); await sleep(250); await p.page.click('#clopen'); await p.page.waitForFunction(() => { const e = document.querySelector('#clp'); return !!e && !e.hidden && document.querySelectorAll('#clpb li').length > 5; }, null, { timeout: 15000 }); await sleep(900); };
+    await wn();
+    const cl = await p.page.evaluate(() => ({ legal: [...document.querySelectorAll('#clpb a[data-cllg]')].map(a => a.dataset.cllg + '=' + a.getAttribute('href') + '=' + a.textContent), panes: [...document.querySelectorAll('#clpb a[data-clgo]')].map(a => a.dataset.clgo + '=' + a.textContent), raw: (document.querySelector('#clpb').textContent.match(/\{[a-z:]+\}/g) || []).length, html: [...document.querySelectorAll('#clpb li')].every(li => [...li.querySelectorAll('*')].every(x => x.matches('span.mtext, span.mtext > a[data-cllg], span.mtext > a[data-clgo]'))) }));
+    must(cl.raw === 0 && cl.html, 'What\'s new shows only allow-listed links (no raw {tokens}, no other markup): ' + JSON.stringify(cl));
+    must(cl.legal.some(x => /^terms=.*\/terms=Terms of Service$/.test(x)) && cl.legal.some(x => /^cookies=/.test(x)) && cl.panes.some(x => x === 'privacy=Settings, Privacy') && cl.panes.some(x => x === 'legal=Settings, Help and legal'), 'What\'s new lines link to the legal pages and Settings sections: ' + JSON.stringify(cl));
+    await p.page.click('#clpb a[data-cllg="cookies"]');
+    await p.page.waitForFunction(() => { const a = document.querySelector('.ltabs a[aria-current="page"]'), e = document.querySelector('#clp'); return !!a && a.dataset.legal === 'cookies' && e.hidden; }, null, { timeout: 30000 });
+    await wn();
+    await p.page.click('#clpb a[data-clgo="privacy"]');
+    await p.page.waitForFunction(() => { const b = document.querySelector('#snav button[aria-current="true"]'), e = document.querySelector('#clp'); return !!b && b.dataset.p === 'privacy' && b.getClientRects().length > 0 && e.hidden; }, null, { timeout: 15000 });
+    await p.page.evaluate(() => { location.hash = '#/terms'; });
+    await p.page.waitForFunction(() => { const d = document.querySelector('#doc'); return !!d && d.innerText.length > 40000; }, null, { timeout: 60000 });
+    await p.page.reload({ waitUntil: 'domcontentloaded', timeout: 180000 });
+    await p.ready();
+    await p.page.waitForFunction(() => { const d = document.querySelector('#doc'); return !!d && d.innerText.length > 40000; }, null, { timeout: 60000 });
+    console.log('PASS legal pages load on demand: cookie notice sheet ' + sheet.len + ' characters; words shown: ' + JSON.stringify(out) + '; What\'s new links: ' + cl.legal.length + ' to legal pages and ' + cl.panes.length + ' to Settings sections, both open their target; help centre call and group chat answers checked; direct reload of a legal page works; files fetched before any legal page was opened: ' + early);
+  } catch (e) { fail = e; console.log('FAIL legal pages: ' + String(e && e.message || e).split('\n')[0]); }
+  await b.close().catch(() => {});
+  process.exit(fail ? 1 : 0);
+})();

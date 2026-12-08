@@ -1,0 +1,58 @@
+[
+ [
+  "Show messages",
+  "Afficher les messages",
+  "Mostrar mensajes",
+  "Nachrichten anzeigen",
+  "Mostra i messaggi",
+  "Mostrar mensagens"
+ ],
+ [
+  "Deleted by a group admin",
+  "Supprimé par un admin du groupe",
+  "Eliminado por un admin del grupo",
+  "Von einem Gruppenadmin gelöscht",
+  "Eliminato da un admin del gruppo",
+  "Eliminada por um admin do grupo"
+ ],
+ [
+  "{a} deleted a private message sent by {t}",
+  "{a} a supprimé un message privé envoyé par {t}",
+  "{a} eliminó un mensaje privado enviado por {t}",
+  "{a} hat eine private Nachricht von {t} gelöscht",
+  "{a} ha eliminato un messaggio privato inviato da {t}",
+  "{a} eliminou uma mensagem privada enviada por {t}"
+ ],
+ [
+  "{a} deleted a group chat message sent by {t}",
+  "{a} a supprimé un message de groupe envoyé par {t}",
+  "{a} eliminó un mensaje de grupo enviado por {t}",
+  "{a} hat eine Gruppennachricht von {t} gelöscht",
+  "{a} ha eliminato un messaggio della chat di gruppo inviato da {t}",
+  "{a} eliminou uma mensagem de grupo enviada por {t}"
+ ],
+ [
+  "{a} read message details (locations, poll votes, view once openings)",
+  "{a} a lu les détails de messages (positions, votes aux sondages, ouvertures de vues uniques)",
+  "{a} leyó detalles de mensajes (ubicaciones, votos de encuestas, aperturas de visualización única)",
+  "{a} hat Nachrichtendetails gelesen (Standorte, Umfragestimmen, geöffnete Einmal-Ansichten)",
+  "{a} ha letto i dettagli dei messaggi (posizioni, voti ai sondaggi, aperture di contenuti visualizzabili una volta)",
+  "{a} leu detalhes de mensagens (localizações, votos em sondagens, aberturas de visualização única)"
+ ],
+ [
+  "{a} looked at who viewed a story by {t}",
+  "{a} a regardé qui a vu une story de {t}",
+  "{a} miró quién vio una historia de {t}",
+  "{a} hat angesehen, wer eine Story von {t} gesehen hat",
+  "{a} ha guardato chi ha visto una storia di {t}",
+  "{a} viu quem viu uma história de {t}"
+ ],
+ [
+  "{a} called {t}, who is not their friend",
+  "{a} a appelé {t}, qui n’est pas son ami",
+  "{a} llamó a {t}, que no es su amigo",
+  "{a} hat {t} angerufen, ohne befreundet zu sein",
+  "{a} ha chiamato {t}, che non è suo amico",
+  "{a} ligou a {t}, que não é seu amigo"
+ ]
+]

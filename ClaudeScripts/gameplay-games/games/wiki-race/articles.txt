@@ -1,0 +1,680 @@
+an e Dog
+an e Cat
+an e Horse
+an e Bird
+an e Fish
+an e Insect
+an e Lion
+an e Cattle
+an e Mammal
+an e Reptile
+an m Elephant
+an m Tiger
+an m Giraffe
+an m Penguin
+an m Shark
+an m Dolphin
+an m Whale
+an m Wolf
+an m Bear
+an m Eagle
+an m Owl
+an m Butterfly
+an m Honey bee
+an m Ant
+an m Spider
+an m Frog
+an m Snake
+an m Crocodile
+an m Turtle
+an m Kangaroo
+an m Gorilla
+an m Chimpanzee
+an m Zebra
+an m Camel
+an m Polar bear
+an m Rabbit
+an m Fox
+an m Deer
+an m Parrot
+an m Dinosaur
+an m Tyrannosaurus
+an m Squirrel
+an m Bat
+an h Platypus
+an h Axolotl
+an h Narwhal
+an h Tardigrade
+an h Giant panda
+an h Koala
+an h Chameleon
+an h Octopus
+an h Jellyfish
+an h Seahorse
+an h Flamingo
+an h Hummingbird
+an h Firefly
+an h Coccinellidae
+an h Sloth
+an h Hedgehog
+an h Red panda
+an h Okapi
+an h Komodo dragon
+an h Blue whale
+an h Manta ray
+an h Emperor penguin
+an h Snow leopard
+an h Armadillo
+an h Capybara
+an h Meerkat
+an h Lemur
+an h Toucan
+an h Peafowl
+an h Starfish
+an h Woolly mammoth
+an h Dodo
+an h Triceratops
+an h Stegosaurus
+na e Water
+na e Ocean
+na e River
+na e Mountain
+na e Forest
+na e Desert
+na e Island
+na e Rain
+na e Snow
+na e Tree
+na e Flower
+na e Volcano
+na e Weather
+na m Rainbow
+na m Lightning
+na m Tornado
+na m Earthquake
+na m Glacier
+na m Amazon River
+na m Mount Everest
+na m Sahara
+na m Nile
+na m Amazon rainforest
+na m Cloud
+na m Wind
+na m Coral reef
+na m Waterfall
+na m Cave
+na m Lake
+na m Iceberg
+na m Rose
+na m Oak
+na m Grass
+na m Mushroom
+na h Aurora
+na h Geyser
+na h Stalactite
+na h Fossil
+na h Niagara Falls
+na h Mount Fuji
+na h Grand Canyon
+na h Great Barrier Reef
+na h Dead Sea
+na h Mariana Trench
+na h Venus flytrap
+na h Sunflower
+na h Tulip
+na h Cactus
+na h Bamboo
+na h Adansonia
+na h Sequoiadendron giganteum
+na h Nelumbo nucifera
+na h Fjord
+na h Hail
+na h Fog
+na h Monsoon
+na h Dune
+sp e Sun
+sp e Moon
+sp e Earth
+sp e Star
+sp e Planet
+sp e Solar System
+sp e Universe
+sp e Galaxy
+sp m Mars
+sp m Jupiter
+sp m Saturn
+sp m Venus
+sp m Mercury (planet)
+sp m Neptune
+sp m Uranus
+sp m Black hole
+sp m Milky Way
+sp m Comet
+sp m Asteroid
+sp m Astronaut
+sp m International Space Station
+sp m Apollo 11
+sp m Telescope
+sp m Satellite
+sp m Big Bang
+sp m Solar eclipse
+sp m Constellation
+sp h Halley's Comet
+sp h Pluto
+sp h Hubble Space Telescope
+sp h Meteorite
+sp h Supernova
+sp h Nebula
+sp h Exoplanet
+sp h Space Shuttle
+sp h Sputnik 1
+sp h Voyager 1
+sp h Andromeda Galaxy
+sp h Olympus Mons
+sp h Rings of Saturn
+sp h Europa (moon)
+sp h Titan (moon)
+sp h James Webb Space Telescope
+sp h Big Dipper
+sc e Science
+sc e Mathematics
+sc e Physics
+sc e Chemistry
+sc e Biology
+sc e Computer
+sc e Internet
+sc e Electricity
+sc e Light
+sc e Energy
+sc e Technology
+sc m DNA
+sc m Photosynthesis
+sc m Atom
+sc m Gravity
+sc m Magnetism
+sc m Robot
+sc m Smartphone
+sc m Video game
+sc m Telephone
+sc m Radio
+sc m Television
+sc m Printing press
+sc m Wheel
+sc m Compass
+sc m Microscope
+sc m Periodic table
+sc m Oxygen
+sc m Carbon
+sc m Gold
+sc m Iron
+sc m Steam engine
+sc m Incandescent light bulb
+sc m Electric battery
+sc m Laser
+sc m Calculator
+sc m Camera
+sc m Clock
+sc m Thermometer
+sc m Diamond
+sc m Mirror
+sc h Morse code
+sc h Braille
+sc h Barcode
+sc h QR code
+sc h Emoji
+sc h Hook-and-loop fastener
+sc h Zipper
+sc h Abacus
+sc h Sundial
+sc h Kaleidoscope
+sc h Rubik's Cube
+sc h Holography
+sc h Solar panel
+sc h Wind turbine
+sc h 3D printing
+sc h Pi
+sc h Fibonacci sequence
+sc h Prime number
+sc h Maglev
+sc h Penicillin
+sc h Helium
+sc h Crystal
+sc h Pendulum
+sc h Lever
+sc h Pulley
+fo e Bread
+fo e Rice
+fo e Milk
+fo e Fruit
+fo e Vegetable
+fo e Chocolate
+fo e Cheese
+fo e Apple
+fo e Sugar
+fo e Tea
+fo e Coffee
+fo m Pizza
+fo m Pasta
+fo m Banana
+fo m Orange (fruit)
+fo m Strawberry
+fo m Potato
+fo m Tomato
+fo m Maize
+fo m Honey
+fo m Ice cream
+fo m Cake
+fo m Salt
+fo m Olive oil
+fo m Butter
+fo m Pancake
+fo m Hamburger
+fo m Sandwich
+fo m Soup
+fo m Grape
+fo m Lemon
+fo m Carrot
+fo m Wheat
+fo h Sushi
+fo h Croissant
+fo h Popcorn
+fo h Waffle
+fo h Pretzel
+fo h Maple syrup
+fo h Vanilla
+fo h Cinnamon
+fo h Avocado
+fo h Pineapple
+fo h Coconut
+fo h Peanut
+fo h Baguette
+fo h Paella
+fo h Taco
+fo h Ramen
+fo h Kimchi
+fo h Mango
+fo h Kiwifruit
+fo h Pomegranate
+fo h Saffron
+fo h Marshmallow
+fo h Crêpe
+fo h Macaron
+fo h Gelato
+fo h Dumpling
+fo h Spaghetti
+ar e Music
+ar e Painting
+ar e Book
+ar e Film
+ar e Dance
+ar e Art
+ar e Theatre
+ar e Poetry
+ar m Piano
+ar m Guitar
+ar m Violin
+ar m Drum
+ar m Orchestra
+ar m Opera
+ar m Ballet
+ar m Sculpture
+ar m Photography
+ar m Comics
+ar m Animation
+ar m Rock music
+ar m Jazz
+ar m Mona Lisa
+ar m The Starry Night
+ar m Harry Potter
+ar m Novel
+ar m Fairy tale
+ar m Circus
+ar m Pottery
+ar m Hamlet
+ar h Bagpipes
+ar h Didgeridoo
+ar h Saxophone
+ar h Harp
+ar h Accordion
+ar h Ukulele
+ar h Xylophone
+ar h Mosaic
+ar h Stained glass
+ar h Haiku
+ar h Calligraphy
+ar h Puppetry
+ar h Impressionism
+ar h The Little Prince
+ar h Don Quixote
+ar h Les Misérables
+ar h The Nutcracker
+ar h Swan Lake
+ar h The Four Seasons (Vivaldi)
+ar h Origami
+ar h Pinocchio
+ar h Alice's Adventures in Wonderland
+ar h Cinderella
+ar h The Adventures of Tintin
+ar h Asterix
+ar h Mickey Mouse
+ar h Pokémon
+ar h Super Mario
+hi e Ancient Egypt
+hi e Roman Empire
+hi e Ancient Greece
+hi e Middle Ages
+hi e Renaissance
+hi e Industrial Revolution
+hi m Vikings
+hi m Pharaoh
+hi m Knight
+hi m Castle
+hi m Samurai
+hi m Aztec Empire
+hi m Inca Empire
+hi m Maya civilization
+hi m Byzantine Empire
+hi m Stone Age
+hi m Bronze Age
+hi m Mesopotamia
+hi m Silk Road
+hi m Age of Discovery
+hi m Alexander the Great
+hi m Seven Wonders of the Ancient World
+hi h Rosetta Stone
+hi h Tutankhamun
+hi h Terracotta Army
+hi h Pompeii
+hi h Trojan Horse
+hi h Hanging Gardens of Babylon
+hi h Library of Alexandria
+hi h Magna Carta
+hi h Bayeux Tapestry
+hi h Lighthouse of Alexandria
+hi h Colossus of Rhodes
+hi h Titanic
+hi h Mayflower
+hi h Egyptian hieroglyphs
+hi h Cuneiform
+hi h Code of Hammurabi
+hi h Charlemagne
+pl e Paris
+pl e London
+pl e Rome
+pl e New York City
+pl e Tokyo
+pl e Europe
+pl e Africa
+pl e Asia
+pl e North America
+pl e South America
+pl e Antarctica
+pl e Arctic
+pl e Berlin
+pl e Madrid
+pl e Lisbon
+pl m Eiffel Tower
+pl m Great Wall of China
+pl m Statue of Liberty
+pl m Colosseum
+pl m Giza pyramid complex
+pl m Taj Mahal
+pl m Big Ben
+pl m Louvre
+pl m Venice
+pl m Leaning Tower of Pisa
+pl m Sydney Opera House
+pl m Golden Gate Bridge
+pl m Machu Picchu
+pl m Stonehenge
+pl m Acropolis of Athens
+pl m Parthenon
+pl m Notre-Dame de Paris
+pl m Sagrada Família
+pl m Buckingham Palace
+pl m Times Square
+pl m Hollywood, Los Angeles
+pl m Rio de Janeiro
+pl m Amsterdam
+pl m Barcelona
+pl m Vienna
+pl m Prague
+pl m Istanbul
+pl m Cairo
+pl m Beijing
+pl m Sydney
+pl m Mexico City
+pl m Buenos Aires
+pl h Moai
+pl h Angkor Wat
+pl h Petra
+pl h Chichen Itza
+pl h Neuschwanstein Castle
+pl h Mont-Saint-Michel
+pl h Alhambra
+pl h Palace of Versailles
+pl h Tower Bridge
+pl h Brandenburg Gate
+pl h Arc de Triomphe
+pl h Burj Khalifa
+pl h Empire State Building
+pl h Forbidden City
+pl h Great Sphinx of Giza
+pl h Trevi Fountain
+pl h Atomium
+pl h Matterhorn
+pl h Mont Blanc
+pl h Mount Kilimanjaro
+pl h Galápagos Islands
+pl h Uluru
+pl h Lake Baikal
+pl h Victoria Falls
+pl h Iguazu Falls
+pl h Yellowstone National Park
+pl h Easter Island
+pe m Albert Einstein
+pe m Isaac Newton
+pe m Marie Curie
+pe m Leonardo da Vinci
+pe m Wolfgang Amadeus Mozart
+pe m Ludwig van Beethoven
+pe m William Shakespeare
+pe m Charles Darwin
+pe m Galileo Galilei
+pe m Vincent van Gogh
+pe m Pablo Picasso
+pe m Cleopatra
+pe m Julius Caesar
+pe m Michelangelo
+pe m Christopher Columbus
+pe h Frida Kahlo
+pe h Nikola Tesla
+pe h Thomas Edison
+pe h Ada Lovelace
+pe h Neil Armstrong
+pe h Yuri Gagarin
+pe h Amelia Earhart
+pe h Jules Verne
+pe h Victor Hugo
+pe h Miguel de Cervantes
+pe h Dante Alighieri
+pe h Johann Sebastian Bach
+pe h Claude Monet
+pe h Marco Polo
+pe h Louis Pasteur
+pe h Jane Austen
+pe h Hans Christian Andersen
+pe h Walt Disney
+pe h Charlie Chaplin
+pe h Louis Braille
+pe h Gustave Eiffel
+pe h Alexander Graham Bell
+pe h Wright brothers
+pe h Stephen Hawking
+pe h Rosalind Franklin
+pe h Archimedes
+pe h Pythagoras
+pe h Aristotle
+pe h Antoni Gaudí
+pe h Johannes Gutenberg
+sg e Association football
+sg e Basketball
+sg e Tennis
+sg e Olympic Games
+sg e Sport
+sg m Chess
+sg m Swimming
+sg m Cycling
+sg m Volleyball
+sg m Baseball
+sg m Rugby union
+sg m Golf
+sg m Ice hockey
+sg m Skiing
+sg m Surfing
+sg m Skateboarding
+sg m Gymnastics
+sg m Track and field
+sg m Marathon
+sg m FIFA World Cup
+sg m Tour de France
+sg m Formula One
+sg m Table tennis
+sg m Badminton
+sg m Handball
+sg m Judo
+sg m Board game
+sg m Playing card
+sg m Jigsaw puzzle
+sg m Lego
+sg h Sudoku
+sg h Dominoes
+sg h Crossword
+sg h Yo-yo
+sg h Kite
+sg h Trampoline
+sg h Flying disc
+sg h Ten-pin bowling
+sg h Curling
+sg h Fencing
+sg h Snowboarding
+sg h Water polo
+sg h Sumo
+sg h Cricket
+sg h Bobsleigh
+sg h Hopscotch
+sg h Hide-and-seek
+sg h Tug of war
+sg h Marble (toy)
+sg h Tetris
+sg h Pac-Man
+sg h Minecraft
+sg h Mahjong
+sg h Go (game)
+sg h Backgammon
+sg h Scrabble
+sg h Juggling
+sg h Unicycle
+ev e House
+ev e School
+ev e Clothing
+ev e Money
+ev e Toy
+ev e Paper
+ev e Glass
+ev e Wood
+ev e Color
+ev e Language
+ev e Alphabet
+ev e Number
+ev m Pencil
+ev m Umbrella
+ev m Chair
+ev m Table (furniture)
+ev m Door
+ev m Window
+ev m Bed
+ev m Shoe
+ev m Hat
+ev m Glasses
+ev m Watch
+ev m Key (lock)
+ev m Candle
+ev m Soap
+ev m Toothbrush
+ev m Scissors
+ev m Ball
+ev m Doll
+ev m Teddy bear
+ev m Balloon
+ev m Backpack
+ev m Newspaper
+ev m Postage stamp
+ev m Coin
+ev m Banknote
+ev m Calendar
+ev m Map
+ev m Flag
+ev h Paper clip
+ev h Lighthouse
+ev h Igloo
+ev h Windmill
+ev h Tree house
+ev h Snow globe
+ev h Hourglass
+ev h Teapot
+ev h Spoon
+ev h Chopsticks
+ev h Rubber duck
+ev h Stapler
+ev h Eraser
+ev h Crayon
+ev h Piggy bank
+ev h Weather vane
+ev h Cuckoo clock
+ev h Music box
+ev h Vacuum flask
+ev h Button
+ev h Sock
+ev h Scarf
+ev h Sandal
+tr e Car
+tr e Train
+tr e Ship
+tr e Airplane
+tr e Bicycle
+tr e Boat
+tr e Bus
+tr e Truck
+tr m Rocket
+tr m Helicopter
+tr m Submarine
+tr m Motorcycle
+tr m Tram
+tr m Rapid transit
+tr m Taxi
+tr m Tractor
+tr m Sailing ship
+tr m Bridge
+tr m Road
+tr m Airport
+tr m Canal
+tr m Port
+tr h Hot air balloon
+tr h Airship
+tr h Hovercraft
+tr h Gondola
+tr h Cable car (railway)
+tr h Rickshaw
+tr h Steam locomotive
+tr h TGV
+tr h Shinkansen
+tr h Concorde
+tr h Kayak
+tr h Canoe
+tr h Sled
+tr h Monorail
+tr h Funicular
+tr h Panama Canal
+tr h Suez Canal
+tr h Channel Tunnel

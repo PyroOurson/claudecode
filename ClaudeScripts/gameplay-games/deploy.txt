@@ -1,0 +1,147 @@
+GAMEPLAY GAMES: BUILD, TEST AND PUBLISH
+
+Site:     https://gameplaygames.web.app (Firebase project claudecode-7e172)
+Accounts: Supabase project uafouyvtcijptspjbsqf
+Relay:    https://gameplay-api.vitalang.net (Cloudflare Worker gameplay-api, used on networks that block Supabase)
+
+Run every command from this folder (ClaudeScripts/gameplay-games) unless the line says otherwise.
+On Windows, type python instead of python3.
+
+
+FOLDERS
+
+games/      One folder per game: <game>.js is the game, cover.webp its picture.
+            games/order.json is the order of the catalogue ("listed": false keeps a game off the site).
+            rocket-league, minecraft, krunker and shell-shockers are made from their src/ folder; the build remakes them.
+            krillion, globe-guess and wiki-race each have a build.py that remakes the game file from the data in its folder;
+            run it by hand only after changing that data (the build does not run it).
+website/    The portal: page, menus, accounts, friends and messages, parties, admin, legal pages, translations.
+database/   gameplay.sql (every table and function, safe to run again), functions/login (the sign-in function),
+            emails/ (e-mail templates), setup.py (runs gameplay.sql on Supabase).
+relay/      The Cloudflare relay.
+tests/      Browser tests and the local test copy.
+tools/      The build.
+built/      The finished site. Publishing takes exactly this folder from GitHub.
+deploy.py   Publishes built/ on Firebase.
+
+
+1. BUILD
+
+Needs Python 3.9 or newer, Node 18 or newer, git, and the build secret in ~/.gameplay/gate_secret.txt (one line).
+
+    python3 tools/build.py
+
+It remakes the generated games, builds the site into built/ and rewrites files.txt at the root of the repository.
+Then commit and push everything, built/ and files.txt included.
+
+The build secret encrypts the site. Never put it on GitHub. If it is lost, make a new one and a new password slot:
+
+    mkdir -p ~/.gameplay
+    node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))" > ~/.gameplay/gate_secret.txt
+    GATE_PASS="$(cat ~/.gameplay/gate_secret.txt)" NEW_SITE_PASS='the site password' node tools/gate_slot.js
+
+Run the SQL line it prints in the Supabase SQL editor, then build and publish. Everyone types the site password once more.
+
+
+2. TEST ON A LOCAL COPY FIRST
+
+Needs Docker (running) and Node 18 or newer.
+
+Once, the test tools (in this folder):
+
+    npm i --no-save playwright
+    npx playwright install chromium
+
+Once, a local Supabase in a new folder named staging outside the repository:
+
+    mkdir ~/staging
+    cd ~/staging
+    npm i supabase@3.1.0
+    npx supabase init
+
+Edit ~/staging/supabase/config.toml: change minimum_password_length = 6 to 8, and add at the end:
+
+    [edge_runtime.secrets]
+    EXTRA_ORIGINS = "http://127.0.0.1:8080,http://localhost:8080"
+
+    [functions.login]
+    verify_jwt = false
+
+Then, still in ~/staging (REPO is the folder of the repository):
+
+    mkdir -p supabase/functions
+    cp -r REPO/ClaudeScripts/gameplay-games/database/functions/login supabase/functions/
+    npx supabase start -x studio,logflare,vector,imgproxy,postgres-meta,supavisor
+    npx supabase status -o json > staging.json
+    docker exec -i supabase_db_staging psql -U postgres -d postgres -v ON_ERROR_STOP=1 -q < REPO/ClaudeScripts/gameplay-games/database/gameplay.sql
+    docker exec -i supabase_db_staging psql -U supabase_admin -d postgres -c 'grant supabase_realtime_admin to postgres'
+    docker exec -i supabase_db_staging psql -U postgres -d postgres -v ON_ERROR_STOP=1 -q < REPO/ClaudeScripts/gameplay-games/database/gameplay.sql
+
+Each time, back in this folder:
+
+    export STAGE_JSON=~/staging/staging.json
+    python3 tests/stage.py open
+    node tests/lib.js users
+    node tests/lib.js serve
+
+stage.py builds the test site (with locked instead of open it shows the password screen; the password is stagepass1).
+users makes the test accounts (once is enough). serve keeps running and shows the site on http://127.0.0.1:8080/:
+leave it in its own terminal (with the same export line) and run the tests in another, one at a time:
+
+    node tests/tests/load_sequence.js
+    node tests/tests/signin.js
+    node tests/tests/dm.js
+    ONLY=A,B node tests/tests/party.js
+    node tests/tests/legal_pages.js
+    node tests/tests/stats_data.js
+    node tests/tests/smoke_all.js
+
+Each prints PASS or the reason it failed. The other files in tests/tests/ run the same way.
+Run visadmin.js last: it first fills the test database with made-up players and weeks of plays, and home.js,
+stats_data.js and stats_audit.js count exact numbers, so they fail when run after it.
+After a change to gameplay.sql, load it again with the first docker line. After a change to the login function, copy it
+again and restart: npx supabase stop, then the npx supabase start line.
+
+
+3. PUBLISH
+
+This publishes what is on GitHub (branch mainbranch-claude-code), so push first.
+
+From a computer with the Firebase CLI (npm i -g firebase-tools, then firebase login once):
+
+    python3 deploy.py mainbranch-claude-code
+
+Or from Google Cloud Shell (https://shell.cloud.google.com/?project=claudecode-7e172&show=terminal):
+
+    curl -fsSL https://raw.githubusercontent.com/PyroOurson/claudecode/mainbranch-claude-code/ClaudeScripts/gameplay-games/deploy.py | python3 - mainbranch-claude-code
+
+Add at the end of either command:
+    --preview   publish to a preview address for 7 days instead; the live site does not change
+    --check     only download and check the site; nothing is published
+The site is downloaded into ~/gameplay-games.
+
+
+4. DATABASE, SIGN-IN FUNCTION AND RELAY
+
+When gameplay.sql changed, run it on Supabase before or with publishing. Make an access token in the Supabase
+dashboard (Account > Access Tokens), then:
+
+    SUPABASE_ACCESS_TOKEN=the-token SUPABASE_PROJECT_REF=uafouyvtcijptspjbsqf python3 database/setup.py --skip-auth
+
+(Or paste all of database/gameplay.sql into https://supabase.com/dashboard/project/uafouyvtcijptspjbsqf/sql/new and press Run.)
+
+When database/functions/login changed:
+
+    mkdir -p ~/gameplay-functions/supabase/functions
+    rm -rf ~/gameplay-functions/supabase/functions/login
+    cp -r database/functions/login ~/gameplay-functions/supabase/functions/
+    npx supabase@3 login
+    npx supabase@3 functions deploy login --no-verify-jwt --use-api --remote=uafouyvtcijptspjbsqf --workdir ~/gameplay-functions
+
+When relay/cloudflare-worker.js changed:
+
+    cd relay
+    npx wrangler login
+    npx wrangler deploy
+
+The relay keeps its secrets (RELAY_KEY, TURN_KEY_ID, TURN_KEY_API_TOKEN) on Cloudflare; npx wrangler secret put NAME changes one.

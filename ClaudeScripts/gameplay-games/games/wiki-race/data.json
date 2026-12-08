@@ -1,0 +1,10247 @@
+{
+"items": [
+{
+"q": "Q144",
+"th": "an",
+"tier": "e",
+"t": {
+"en": "Dog",
+"fr": "Chien",
+"es": "Canis familiaris",
+"de": "Haushund",
+"it": "Canis lupus familiaris",
+"pt": "Cão"
+}
+},
+{
+"q": "Q146",
+"th": "an",
+"tier": "e",
+"t": {
+"en": "Cat",
+"fr": "Chat",
+"es": "Felis catus",
+"de": "Hauskatze",
+"it": "Felis silvestris catus",
+"pt": "Gato"
+}
+},
+{
+"q": "Q726",
+"th": "an",
+"tier": "e",
+"t": {
+"en": "Horse",
+"fr": "Cheval",
+"es": "Equus ferus caballus",
+"de": "Hauspferd",
+"it": "Equus ferus caballus",
+"pt": "Cavalo"
+}
+},
+{
+"q": "Q5113",
+"th": "an",
+"tier": "e",
+"t": {
+"en": "Bird",
+"fr": "Oiseau",
+"es": "Aves",
+"de": "Vögel",
+"it": "Aves",
+"pt": "Aves"
+}
+},
+{
+"q": "Q152",
+"th": "an",
+"tier": "e",
+"t": {
+"en": "Fish",
+"fr": "Poisson",
+"es": "Pez",
+"de": "Fische",
+"it": "Pesce",
+"pt": "Peixe"
+}
+},
+{
+"q": "Q1390",
+"th": "an",
+"tier": "e",
+"t": {
+"en": "Insect",
+"fr": "Insecte",
+"es": "Insecta",
+"de": "Insekten",
+"it": "Insecta",
+"pt": "Insetos"
+}
+},
+{
+"q": "Q140",
+"th": "an",
+"tier": "e",
+"t": {
+"en": "Lion",
+"fr": "Lion",
+"es": "Panthera leo",
+"de": "Löwe",
+"it": "Panthera leo",
+"pt": "Leão"
+}
+},
+{
+"q": "Q830",
+"th": "an",
+"tier": "e",
+"t": {
+"en": "Cattle",
+"fr": "Bos taurus",
+"es": "Bos taurus",
+"de": "Hausrind",
+"it": "Bos taurus",
+"pt": "Bos taurus"
+}
+},
+{
+"q": "Q7377",
+"th": "an",
+"tier": "e",
+"t": {
+"en": "Mammal",
+"fr": "Mammifère",
+"es": "Mammalia",
+"de": "Säugetiere",
+"it": "Mammalia",
+"pt": "Mamíferos"
+}
+},
+{
+"q": "Q10811",
+"th": "an",
+"tier": "e",
+"t": {
+"en": "Reptile",
+"fr": "Reptiles",
+"es": "Reptilia",
+"de": "Reptilien",
+"it": "Reptilia",
+"pt": "Répteis"
+}
+},
+{
+"q": "Q7378",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Elephant",
+"fr": "Éléphant",
+"es": "Elephantidae",
+"de": "Elefanten",
+"it": "Elephantidae",
+"pt": "Elefante"
+}
+},
+{
+"q": "Q19939",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Tiger",
+"fr": "Tigre",
+"es": "Panthera tigris",
+"de": "Tiger",
+"it": "Panthera tigris",
+"pt": "Tigre"
+}
+},
+{
+"q": "Q862089",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Giraffe",
+"fr": "Girafe",
+"de": "Giraffen",
+"it": "Giraffa",
+"pt": "Girafa"
+}
+},
+{
+"q": "Q9147",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Penguin",
+"fr": "Sphenisciformes",
+"es": "Spheniscidae",
+"de": "Pinguine",
+"it": "Spheniscidae",
+"pt": "Pinguim"
+}
+},
+{
+"q": "Q7372",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Shark",
+"fr": "Requin",
+"es": "Selachii",
+"de": "Haie",
+"it": "Selachimorpha",
+"pt": "Tubarão"
+}
+},
+{
+"q": "Q7369",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Dolphin",
+"fr": "Dauphin",
+"es": "Delphinidae",
+"de": "Delfine",
+"it": "Delfino",
+"pt": "Golfinho"
+}
+},
+{
+"q": "Q1865281",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Whale",
+"fr": "Baleine",
+"es": "Balaenidae",
+"de": "Wale",
+"it": "Balena"
+}
+},
+{
+"q": "Q18498",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Wolf",
+"fr": "Canis lupus",
+"es": "Canis lupus",
+"de": "Wolf",
+"it": "Canis lupus",
+"pt": "Lobo-cinzento"
+}
+},
+{
+"q": "Q11788",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Bear",
+"fr": "Ursidae",
+"es": "Ursidae",
+"de": "Bären",
+"it": "Ursidae",
+"pt": "Ursidae"
+}
+},
+{
+"q": "Q2092297",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Eagle",
+"fr": "Aigle",
+"es": "Águila",
+"de": "Adler (Biologie)"
+}
+},
+{
+"q": "Q25222",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Owl",
+"fr": "Strigiformes",
+"es": "Strigiformes",
+"de": "Eulen",
+"it": "Strigiformes",
+"pt": "Strigiformes"
+}
+},
+{
+"q": "Q11946202",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Butterfly",
+"fr": "Rhopalocères",
+"es": "Rhopalocera",
+"it": "Farfalla",
+"pt": "Borboleta"
+}
+},
+{
+"q": "Q102857",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Honey bee",
+"fr": "Apis (insecte)",
+"es": "Apis (género)",
+"de": "Honigbienen",
+"it": "Apis"
+}
+},
+{
+"q": "Q7386",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Ant",
+"fr": "Fourmi",
+"es": "Formicidae",
+"de": "Ameisen",
+"it": "Formicidae",
+"pt": "Formiga"
+}
+},
+{
+"q": "Q1357",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Spider",
+"fr": "Araneae",
+"es": "Araneae",
+"de": "Webspinnen",
+"it": "Araneae",
+"pt": "Aranha"
+}
+},
+{
+"q": "Q53636",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Frog",
+"fr": "Anoures",
+"es": "Anura",
+"de": "Froschlurche",
+"it": "Anura",
+"pt": "Anura"
+}
+},
+{
+"q": "Q2102",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Snake",
+"fr": "Serpentes",
+"es": "Serpentes",
+"de": "Schlangen",
+"it": "Serpentes",
+"pt": "Serpente"
+}
+},
+{
+"q": "Q43169",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Crocodile",
+"es": "Crocodylidae",
+"de": "Echte Krokodile",
+"it": "Crocodylidae",
+"pt": "Crocodilo"
+}
+},
+{
+"q": "Q223044",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Turtle",
+"fr": "Tortue",
+"es": "Testudines",
+"de": "Schildkröten",
+"it": "Testudines",
+"pt": "Tartaruga"
+}
+},
+{
+"q": "Q5070208",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Kangaroo",
+"fr": "Kangourou",
+"es": "Canguro",
+"de": "Kängurus",
+"pt": "Canguru"
+}
+},
+{
+"q": "Q36611",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Gorilla",
+"fr": "Gorille",
+"es": "Gorilla",
+"de": "Gorillas",
+"it": "Gorilla",
+"pt": "Gorila"
+}
+},
+{
+"q": "Q4126704",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Chimpanzee",
+"fr": "Pan troglodytes",
+"es": "Pan troglodytes",
+"de": "Gemeiner Schimpanse",
+"it": "Pan troglodytes",
+"pt": "Chimpanzé-comum"
+}
+},
+{
+"q": "Q32789",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Zebra",
+"fr": "Zèbre",
+"es": "Cebra",
+"de": "Zebras",
+"it": "Zebra",
+"pt": "Zebra"
+}
+},
+{
+"q": "Q7375",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Camel",
+"fr": "Camelus",
+"es": "Camelus",
+"de": "Altweltkamele",
+"it": "Camelus",
+"pt": "Camelo"
+}
+},
+{
+"q": "Q33609",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Polar bear",
+"fr": "Ours blanc",
+"es": "Ursus maritimus",
+"de": "Eisbär",
+"it": "Ursus maritimus",
+"pt": "Urso-polar"
+}
+},
+{
+"q": "Q9394",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Rabbit",
+"fr": "Lapin",
+"es": "Oryctolagus cuniculus",
+"de": "Kaninchen",
+"it": "Coniglio",
+"pt": "Coelho"
+}
+},
+{
+"q": "Q8331",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Fox",
+"fr": "Renard",
+"es": "Vulpini",
+"it": "Vulpini",
+"pt": "Raposa"
+}
+},
+{
+"q": "Q23390",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Deer",
+"fr": "Cervidae",
+"es": "Cervidae",
+"de": "Hirsche",
+"it": "Cervidae",
+"pt": "Cervídeos"
+}
+},
+{
+"q": "Q31431",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Parrot",
+"fr": "Psittaciformes",
+"es": "Psittaciformes",
+"de": "Papageien",
+"it": "Psittaciformes",
+"pt": "Psitaciformes"
+}
+},
+{
+"q": "Q430",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Dinosaur",
+"fr": "Dinosauria",
+"es": "Dinosauria",
+"de": "Dinosaurier",
+"it": "Dinosauria",
+"pt": "Dinossauros"
+}
+},
+{
+"q": "Q14332",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Tyrannosaurus",
+"fr": "Tyrannosaurus",
+"es": "Tyrannosaurus",
+"de": "Tyrannosaurus",
+"it": "Tyrannosaurus",
+"pt": "Tiranossauro"
+}
+},
+{
+"q": "Q9482",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Squirrel",
+"fr": "Sciuridae",
+"es": "Sciuridae",
+"de": "Hörnchen",
+"it": "Sciuridae",
+"pt": "Esquilo"
+}
+},
+{
+"q": "Q28425",
+"th": "an",
+"tier": "m",
+"t": {
+"en": "Bat",
+"fr": "Chiroptera",
+"es": "Chiroptera",
+"de": "Fledertiere",
+"it": "Chiroptera",
+"pt": "Morcego"
+}
+},
+{
+"q": "Q15343",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Platypus",
+"fr": "Ornithorynque",
+"es": "Ornithorhynchus anatinus",
+"de": "Schnabeltier",
+"it": "Ornithorhynchus anatinus",
+"pt": "Ornitorrinco"
+}
+},
+{
+"q": "Q22718",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Axolotl",
+"fr": "Axolotl",
+"es": "Ambystoma mexicanum",
+"de": "Axolotl",
+"it": "Ambystoma mexicanum",
+"pt": "Ambystoma mexicanum"
+}
+},
+{
+"q": "Q159426",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Narwhal",
+"fr": "Narval",
+"es": "Monodon monoceros",
+"de": "Narwal",
+"it": "Monodon monoceros",
+"pt": "Narval"
+}
+},
+{
+"q": "Q5194",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Tardigrade",
+"fr": "Tardigrada",
+"es": "Tardigrada",
+"de": "Bärtierchen",
+"it": "Tardigrada",
+"pt": "Tardigrada"
+}
+},
+{
+"q": "Q33602",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Giant panda",
+"fr": "Panda géant",
+"es": "Ailuropoda melanoleuca",
+"de": "Großer Panda",
+"it": "Ailuropoda melanoleuca",
+"pt": "Panda-gigante"
+}
+},
+{
+"q": "Q36101",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Koala",
+"fr": "Koala",
+"es": "Phascolarctos cinereus",
+"de": "Koala",
+"it": "Phascolarctos cinereus",
+"pt": "Coala"
+}
+},
+{
+"q": "Q37686",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Chameleon",
+"fr": "Chamaeleonidae",
+"es": "Chamaeleonidae",
+"de": "Chamäleons",
+"it": "Chamaeleonidae",
+"pt": "Camaleão"
+}
+},
+{
+"q": "Q40152",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Octopus",
+"fr": "Octopoda",
+"es": "Octopoda",
+"de": "Kraken",
+"it": "Octopoda",
+"pt": "Polvo"
+}
+},
+{
+"q": "Q30178",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Jellyfish",
+"fr": "Méduse (animal)",
+"es": "Medusozoa",
+"de": "Qualle",
+"it": "Medusa (zoologia)",
+"pt": "Água-viva (animal)"
+}
+},
+{
+"q": "Q74363",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Seahorse",
+"fr": "Hippocampe (poisson)",
+"es": "Hippocampus",
+"de": "Seepferdchen",
+"it": "Hippocampus",
+"pt": "Cavalo-marinho"
+}
+},
+{
+"q": "Q3901583",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Flamingo",
+"es": "Phoenicopteridae",
+"de": "Flamingos",
+"it": "Phoenicopteridae"
+}
+},
+{
+"q": "Q43624",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Hummingbird",
+"fr": "Trochilidae",
+"es": "Trochilidae",
+"de": "Kolibris",
+"it": "Trochilidae",
+"pt": "Beija-flor"
+}
+},
+{
+"q": "Q25420",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Firefly",
+"fr": "Lampyridae",
+"es": "Lampyridae",
+"de": "Leuchtkäfer",
+"it": "Lampyridae",
+"pt": "Vaga-lume"
+}
+},
+{
+"q": "Q25327",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Coccinellidae",
+"fr": "Coccinellidae",
+"es": "Coccinellidae",
+"de": "Marienkäfer",
+"it": "Coccinellidae",
+"pt": "Joaninha"
+}
+},
+{
+"q": "Q2274076",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Sloth",
+"fr": "Paresseux",
+"es": "Folivora",
+"de": "Faultiere",
+"it": "Folivora",
+"pt": "Folivora"
+}
+},
+{
+"q": "Q6120",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Hedgehog",
+"es": "Erinaceinae",
+"de": "Stacheligel",
+"it": "Erinaceinae"
+}
+},
+{
+"q": "Q41960",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Red panda",
+"fr": "Ailurus fulgens",
+"es": "Ailurus fulgens",
+"de": "Westlicher Kleiner Panda",
+"it": "Ailurus fulgens",
+"pt": "Panda-vermelho"
+}
+},
+{
+"q": "Q82037",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Okapi",
+"fr": "Okapi",
+"es": "Okapia johnstoni",
+"de": "Okapi",
+"it": "Okapia johnstoni",
+"pt": "Ocapi"
+}
+},
+{
+"q": "Q4504",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Komodo dragon",
+"fr": "Dragon de Komodo",
+"es": "Varanus komodoensis",
+"de": "Komodowaran",
+"it": "Varanus komodoensis",
+"pt": "Dragão-de-komodo"
+}
+},
+{
+"q": "Q42196",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Blue whale",
+"fr": "Baleine bleue",
+"es": "Balaenoptera musculus",
+"de": "Blauwal",
+"it": "Balaenoptera musculus",
+"pt": "Baleia-azul"
+}
+},
+{
+"q": "Q1536199",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Manta ray",
+"fr": "Manta (genre)",
+"it": "Manta (zoologia)"
+}
+},
+{
+"q": "Q161829",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Emperor penguin",
+"fr": "Manchot empereur",
+"es": "Aptenodytes forsteri",
+"de": "Kaiserpinguin",
+"it": "Aptenodytes forsteri",
+"pt": "Pinguim-imperador"
+}
+},
+{
+"q": "Q30197",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Snow leopard",
+"fr": "Panthère des neiges",
+"es": "Panthera uncia",
+"de": "Schneeleopard",
+"it": "Panthera uncia",
+"pt": "Leopardo-das-neves"
+}
+},
+{
+"q": "Q104840543",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Armadillo",
+"fr": "Tatou",
+"pt": "Cingulata"
+}
+},
+{
+"q": "Q131538",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Capybara",
+"fr": "Hydrochoerus hydrochaeris",
+"es": "Hydrochoerus hydrochaeris",
+"de": "Capybara",
+"it": "Hydrochoerus hydrochaeris",
+"pt": "Capivara"
+}
+},
+{
+"q": "Q134015",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Meerkat",
+"fr": "Suricate",
+"es": "Suricata suricatta",
+"de": "Erdmännchen",
+"it": "Suricata suricatta",
+"pt": "Suricata suricatta"
+}
+},
+{
+"q": "Q1192405",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Lemur",
+"es": "Lemuroidea",
+"de": "Lemuren"
+}
+},
+{
+"q": "Q1325045",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Toucan",
+"fr": "Ramphastidae",
+"es": "Ramphastidae",
+"de": "Tukane",
+"it": "Ramphastidae",
+"pt": "Tucano"
+}
+},
+{
+"q": "Q201251",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Peafowl",
+"fr": "Paon",
+"pt": "Pavão"
+}
+},
+{
+"q": "Q25349",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Starfish",
+"fr": "Étoile de mer",
+"es": "Asteroidea",
+"de": "Seesterne",
+"it": "Asteroidea",
+"pt": "Estrela-do-mar"
+}
+},
+{
+"q": "Q3699044",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Woolly mammoth",
+"fr": "Mammouth laineux",
+"es": "Mammuthus primigenius",
+"de": "Wollhaarmammut",
+"it": "Mammuthus primigenius",
+"pt": "Mamute-lanoso"
+}
+},
+{
+"q": "Q43502",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Dodo",
+"fr": "Dodo (oiseau)",
+"es": "Raphus cucullatus",
+"de": "Dodo",
+"it": "Raphus cucullatus",
+"pt": "Dodô"
+}
+},
+{
+"q": "Q14384",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Triceratops",
+"fr": "Triceratops",
+"es": "Triceratops",
+"de": "Triceratops",
+"it": "Triceratops",
+"pt": "Triceratops"
+}
+},
+{
+"q": "Q14388",
+"th": "an",
+"tier": "h",
+"t": {
+"en": "Stegosaurus",
+"fr": "Stegosaurus",
+"es": "Stegosaurus",
+"de": "Stegosaurus",
+"it": "Stegosaurus",
+"pt": "Stegosaurus"
+}
+},
+{
+"q": "Q283",
+"th": "na",
+"tier": "e",
+"t": {
+"en": "Water",
+"fr": "Eau",
+"es": "Agua",
+"de": "Wasser",
+"it": "Acqua",
+"pt": "Água"
+}
+},
+{
+"q": "Q9430",
+"th": "na",
+"tier": "e",
+"t": {
+"en": "Ocean",
+"fr": "Océan",
+"es": "Océano",
+"de": "Ozean",
+"it": "Oceano",
+"pt": "Oceano"
+}
+},
+{
+"q": "Q4022",
+"th": "na",
+"tier": "e",
+"t": {
+"en": "River",
+"fr": "Rivière",
+"es": "Río",
+"de": "Fluss",
+"it": "Fiume",
+"pt": "Rio"
+}
+},
+{
+"q": "Q8502",
+"th": "na",
+"tier": "e",
+"t": {
+"en": "Mountain",
+"fr": "Montagne",
+"es": "Montaña",
+"de": "Berg",
+"it": "Montagna",
+"pt": "Montanha"
+}
+},
+{
+"q": "Q4421",
+"th": "na",
+"tier": "e",
+"t": {
+"en": "Forest",
+"fr": "Forêt",
+"es": "Bosque",
+"de": "Wald",
+"it": "Foresta",
+"pt": "Floresta"
+}
+},
+{
+"q": "Q8514",
+"th": "na",
+"tier": "e",
+"t": {
+"en": "Desert",
+"fr": "Désert",
+"es": "Desierto",
+"de": "Wüste",
+"it": "Deserto",
+"pt": "Deserto"
+}
+},
+{
+"q": "Q23442",
+"th": "na",
+"tier": "e",
+"t": {
+"en": "Island",
+"fr": "Île",
+"es": "Isla",
+"de": "Insel",
+"it": "Isola",
+"pt": "Ilha"
+}
+},
+{
+"q": "Q7925",
+"th": "na",
+"tier": "e",
+"t": {
+"en": "Rain",
+"fr": "Pluie",
+"es": "Lluvia",
+"de": "Regen",
+"it": "Pioggia",
+"pt": "Chuva"
+}
+},
+{
+"q": "Q7561",
+"th": "na",
+"tier": "e",
+"t": {
+"en": "Snow",
+"fr": "Neige",
+"es": "Nieve",
+"de": "Schnee",
+"it": "Neve",
+"pt": "Neve"
+}
+},
+{
+"q": "Q10884",
+"th": "na",
+"tier": "e",
+"t": {
+"en": "Tree",
+"fr": "Arbre",
+"es": "Árbol",
+"de": "Baum",
+"it": "Albero",
+"pt": "Árvore"
+}
+},
+{
+"q": "Q506",
+"th": "na",
+"tier": "e",
+"t": {
+"en": "Flower",
+"fr": "Fleur",
+"es": "Flor",
+"de": "Blüte",
+"it": "Fiore",
+"pt": "Flor"
+}
+},
+{
+"q": "Q8072",
+"th": "na",
+"tier": "e",
+"t": {
+"en": "Volcano",
+"fr": "Volcan",
+"es": "Volcán",
+"de": "Vulkan",
+"it": "Vulcano",
+"pt": "Vulcão"
+}
+},
+{
+"q": "Q11663",
+"th": "na",
+"tier": "e",
+"t": {
+"en": "Weather",
+"fr": "Temps (météorologie)",
+"es": "Tiempo atmosférico",
+"de": "Wetter",
+"it": "Tempo (meteorologia)",
+"pt": "Tempo (meteorologia)"
+}
+},
+{
+"q": "Q1052",
+"th": "na",
+"tier": "m",
+"t": {
+"en": "Rainbow",
+"fr": "Arc-en-ciel",
+"es": "Arcoíris",
+"de": "Regenbogen",
+"it": "Arcobaleno",
+"pt": "Arco-íris"
+}
+},
+{
+"q": "Q33741",
+"th": "na",
+"tier": "m",
+"t": {
+"en": "Lightning",
+"fr": "Foudre",
+"es": "Rayo",
+"de": "Blitz",
+"it": "Fulmine",
+"pt": "Raio (meteorologia)"
+}
+},
+{
+"q": "Q8081",
+"th": "na",
+"tier": "m",
+"t": {
+"en": "Tornado",
+"fr": "Tornade",
+"es": "Tornado",
+"de": "Tornado",
+"it": "Tromba d'aria",
+"pt": "Tornado"
+}
+},
+{
+"q": "Q7944",
+"th": "na",
+"tier": "m",
+"t": {
+"en": "Earthquake",
+"fr": "Séisme",
+"es": "Terremoto",
+"de": "Erdbeben",
+"it": "Terremoto",
+"pt": "Sismo"
+}
+},
+{
+"q": "Q35666",
+"th": "na",
+"tier": "m",
+"t": {
+"en": "Glacier",
+"fr": "Glacier",
+"es": "Glaciar",
+"de": "Gletscher",
+"it": "Ghiacciaio",
+"pt": "Geleira"
+}
+},
+{
+"q": "Q3783",
+"th": "na",
+"tier": "m",
+"t": {
+"en": "Amazon River",
+"fr": "Amazone (fleuve)",
+"es": "Río Amazonas",
+"de": "Amazonas",
+"it": "Rio delle Amazzoni",
+"pt": "Rio Amazonas"
+}
+},
+{
+"q": "Q513",
+"th": "na",
+"tier": "m",
+"t": {
+"en": "Mount Everest",
+"fr": "Everest",
+"es": "Monte Everest",
+"de": "Mount Everest",
+"it": "Everest",
+"pt": "Monte Evereste"
+}
+},
+{
+"q": "Q6583",
+"th": "na",
+"tier": "m",
+"t": {
+"en": "Sahara",
+"fr": "Sahara",
+"es": "Sahara",
+"de": "Sahara",
+"it": "Deserto del Sahara",
+"pt": "Deserto do Saara"
+}
+},
+{
+"q": "Q3392",
+"th": "na",
+"tier": "m",
+"t": {
+"en": "Nile",
+"fr": "Nil",
+"es": "Nilo",
+"de": "Nil",
+"it": "Nilo",
+"pt": "Rio Nilo"
+}
+},
+{
+"q": "Q177567",
+"th": "na",
+"tier": "m",
+"t": {
+"en": "Amazon rainforest",
+"fr": "Forêt amazonienne",
+"es": "Selva amazónica",
+"de": "Amazonas-Regenwald",
+"pt": "Amazônia"
+}
+},
+{
+"q": "Q8074",
+"th": "na",
+"tier": "m",
+"t": {
+"en": "Cloud",
+"fr": "Nuage",
+"es": "Nube",
+"de": "Wolke",
+"it": "Nuvola",
+"pt": "Nuvem"
+}
+},
+{
+"q": "Q8094",
+"th": "na",
+"tier": "m",
+"t": {
+"en": "Wind",
+"fr": "Vent",
+"es": "Viento",
+"de": "Wind",
+"it": "Vento",
+"pt": "Vento"
+}
+},
+{
+"q": "Q11292",
+"th": "na",
+"tier": "m",
+"t": {
+"en": "Coral reef",
+"fr": "Récif corallien",
+"es": "Arrecife de coral",
+"de": "Korallenriff",
+"it": "Barriera corallina",
+"pt": "Recife de coral"
+}
+},
+{
+"q": "Q34038",
+"th": "na",
+"tier": "m",
+"t": {
+"en": "Waterfall",
+"fr": "Chute d'eau",
+"es": "Cascada",
+"de": "Wasserfall",
+"it": "Cascata"
+}
+},
+{
+"q": "Q35509",
+"th": "na",
+"tier": "m",
+"t": {
+"en": "Cave",
+"fr": "Grotte",
+"es": "Cueva",
+"de": "Höhle",
+"it": "Grotta",
+"pt": "Caverna"
+}
+},
+{
+"q": "Q23397",
+"th": "na",
+"tier": "m",
+"t": {
+"en": "Lake",
+"fr": "Lac",
+"es": "Lago",
+"de": "See",
+"it": "Lago",
+"pt": "Lago"
+}
+},
+{
+"q": "Q47568",
+"th": "na",
+"tier": "m",
+"t": {
+"en": "Iceberg",
+"fr": "Iceberg",
+"es": "Iceberg",
+"de": "Eisberg",
+"it": "Iceberg",
+"pt": "Iceberg"
+}
+},
+{
+"q": "Q34687",
+"th": "na",
+"tier": "m",
+"t": {
+"en": "Rose",
+"fr": "Rosier",
+"es": "Rosa",
+"de": "Rosen",
+"it": "Rosa (botanica)",
+"pt": "Rosa"
+}
+},
+{
+"q": "Q12004",
+"th": "na",
+"tier": "m",
+"t": {
+"en": "Oak",
+"fr": "Chêne",
+"de": "Eichen",
+"it": "Quercus",
+"pt": "Carvalho"
+}
+},
+{
+"q": "Q643352",
+"th": "na",
+"tier": "m",
+"t": {
+"en": "Grass",
+"fr": "Herbe",
+"de": "Gras"
+}
+},
+{
+"q": "Q83093",
+"th": "na",
+"tier": "m",
+"t": {
+"en": "Mushroom",
+"fr": "Champignon",
+"es": "Seta",
+"de": "Fruchtkörper",
+"it": "Fungo epigeo",
+"pt": "Cogumelo"
+}
+},
+{
+"q": "Q40609",
+"th": "na",
+"tier": "h",
+"t": {
+"en": "Aurora",
+"fr": "Aurore polaire",
+"es": "Aurora polar",
+"de": "Polarlicht",
+"it": "Aurora polare",
+"pt": "Aurora polar"
+}
+},
+{
+"q": "Q83471",
+"th": "na",
+"tier": "h",
+"t": {
+"en": "Geyser",
+"fr": "Geyser",
+"es": "Géiser",
+"de": "Geysir",
+"pt": "Gêiser"
+}
+},
+{
+"q": "Q177197",
+"th": "na",
+"tier": "h",
+"t": {
+"en": "Stalactite",
+"fr": "Stalactite"
+}
+},
+{
+"q": "Q40614",
+"th": "na",
+"tier": "h",
+"t": {
+"en": "Fossil",
+"fr": "Fossile",
+"es": "Fósil",
+"de": "Fossil",
+"it": "Fossile",
+"pt": "Fóssil"
+}
+},
+{
+"q": "Q34221",
+"th": "na",
+"tier": "h",
+"t": {
+"en": "Niagara Falls",
+"fr": "Chutes du Niagara",
+"es": "Cataratas del Niágara",
+"de": "Niagarafälle",
+"it": "Cascate del Niagara",
+"pt": "Cataratas do Niágara"
+}
+},
+{
+"q": "Q39231",
+"th": "na",
+"tier": "h",
+"t": {
+"en": "Mount Fuji",
+"fr": "Mont Fuji",
+"es": "Monte Fuji",
+"de": "Fuji (Vulkan)",
+"it": "Fuji (monte)",
+"pt": "Monte Fuji"
+}
+},
+{
+"q": "Q118841",
+"th": "na",
+"tier": "h",
+"t": {
+"en": "Grand Canyon",
+"fr": "Grand Canyon",
+"es": "Gran Cañón",
+"de": "Grand Canyon",
+"it": "Grand Canyon",
+"pt": "Grand Canyon"
+}
+},
+{
+"q": "Q7343",
+"th": "na",
+"tier": "h",
+"t": {
+"en": "Great Barrier Reef",
+"fr": "Grande Barrière de corail",
+"es": "Gran Barrera de Coral",
+"de": "Great Barrier Reef",
+"it": "Grande barriera corallina",
+"pt": "Grande Barreira de Coral"
+}
+},
+{
+"q": "Q23883",
+"th": "na",
+"tier": "h",
+"t": {
+"en": "Dead Sea",
+"fr": "Mer Morte",
+"es": "Mar Muerto",
+"de": "Totes Meer",
+"it": "Mar Morto",
+"pt": "Mar Morto"
+}
+},
+{
+"q": "Q510",
+"th": "na",
+"tier": "h",
+"t": {
+"en": "Mariana Trench",
+"fr": "Fosse des Mariannes",
+"es": "Fosa de las Marianas",
+"de": "Marianengraben",
+"it": "Fossa delle Marianne",
+"pt": "Fossa das Marianas"
+}
+},
+{
+"q": "Q155825",
+"th": "na",
+"tier": "h",
+"t": {
+"en": "Venus flytrap",
+"fr": "Dionée attrape-mouche",
+"es": "Dionaea muscipula",
+"de": "Venusfliegenfalle",
+"it": "Dionaea muscipula",
+"pt": "Dioneia"
+}
+},
+{
+"q": "Q171497",
+"th": "na",
+"tier": "h",
+"t": {
+"en": "Common sunflower",
+"fr": "Tournesol",
+"es": "Helianthus annuus",
+"de": "Sonnenblume",
+"it": "Helianthus annuus",
+"pt": "Girassol"
+}
+},
+{
+"q": "Q93201",
+"th": "na",
+"tier": "h",
+"t": {
+"en": "Tulip",
+"fr": "Tulipe",
+"es": "Tulipa",
+"de": "Tulpen",
+"it": "Tulipa"
+}
+},
+{
+"q": "Q14560",
+"th": "na",
+"tier": "h",
+"t": {
+"en": "Cactus",
+"fr": "Cactaceae",
+"es": "Cactaceae",
+"de": "Kakteengewächse",
+"it": "Cactaceae",
+"pt": "Cactáceas"
+}
+},
+{
+"q": "Q670887",
+"th": "na",
+"tier": "h",
+"t": {
+"en": "Bamboo",
+"fr": "Bambusoideae",
+"es": "Bambusoideae",
+"de": "Bambus",
+"it": "Bambusoideae",
+"pt": "Bambusoídeas"
+}
+},
+{
+"q": "Q157991",
+"th": "na",
+"tier": "h",
+"t": {
+"en": "Adansonia",
+"fr": "Adansonia",
+"es": "Adansonia",
+"de": "Affenbrotbäume",
+"it": "Adansonia",
+"pt": "Baobá"
+}
+},
+{
+"q": "Q149851",
+"th": "na",
+"tier": "h",
+"t": {
+"en": "Sequoiadendron giganteum",
+"fr": "Séquoia géant",
+"es": "Sequoiadendron giganteum",
+"de": "Riesenmammutbaum",
+"it": "Sequoiadendron giganteum",
+"pt": "Sequoiadendron giganteum"
+}
+},
+{
+"q": "Q16528",
+"th": "na",
+"tier": "h",
+"t": {
+"en": "Nelumbo nucifera",
+"fr": "Nelumbo nucifera",
+"es": "Nelumbo nucifera",
+"de": "Indische Lotosblume",
+"it": "Nelumbo nucifera"
+}
+},
+{
+"q": "Q45776",
+"th": "na",
+"tier": "h",
+"t": {
+"en": "Fjord",
+"fr": "Fjord",
+"es": "Fiordo",
+"de": "Fjord",
+"it": "Fiordo"
+}
+},
+{
+"q": "Q37602",
+"th": "na",
+"tier": "h",
+"t": {
+"en": "Hail",
+"fr": "Grêle",
+"es": "Granizo",
+"de": "Hagel",
+"it": "Grandine",
+"pt": "Granizo"
+}
+},
+{
+"q": "Q37477",
+"th": "na",
+"tier": "h",
+"t": {
+"en": "Fog",
+"fr": "Brouillard",
+"es": "Niebla",
+"de": "Nebel",
+"it": "Nebbia"
+}
+},
+{
+"q": "Q42967",
+"th": "na",
+"tier": "h",
+"t": {
+"en": "Monsoon",
+"fr": "Mousson",
+"es": "Monzón",
+"de": "Monsun",
+"it": "Monsone",
+"pt": "Monção"
+}
+},
+{
+"q": "Q25391",
+"th": "na",
+"tier": "h",
+"t": {
+"en": "Dune",
+"fr": "Dune",
+"es": "Duna",
+"de": "Düne",
+"it": "Duna",
+"pt": "Duna"
+}
+},
+{
+"q": "Q525",
+"th": "sp",
+"tier": "e",
+"t": {
+"en": "Sun",
+"fr": "Soleil",
+"es": "Sol",
+"de": "Sonne",
+"it": "Sole",
+"pt": "Sol"
+}
+},
+{
+"q": "Q405",
+"th": "sp",
+"tier": "e",
+"t": {
+"en": "Moon",
+"fr": "Lune",
+"es": "Luna",
+"de": "Mond",
+"it": "Luna",
+"pt": "Lua"
+}
+},
+{
+"q": "Q2",
+"th": "sp",
+"tier": "e",
+"t": {
+"en": "Earth",
+"fr": "Terre",
+"es": "Tierra",
+"de": "Erde",
+"it": "Terra",
+"pt": "Terra"
+}
+},
+{
+"q": "Q523",
+"th": "sp",
+"tier": "e",
+"t": {
+"en": "Star",
+"fr": "Étoile",
+"es": "Estrella",
+"de": "Stern",
+"it": "Stella",
+"pt": "Estrela"
+}
+},
+{
+"q": "Q634",
+"th": "sp",
+"tier": "e",
+"t": {
+"en": "Planet",
+"fr": "Planète",
+"es": "Planeta",
+"de": "Planet",
+"it": "Pianeta",
+"pt": "Planeta"
+}
+},
+{
+"q": "Q544",
+"th": "sp",
+"tier": "e",
+"t": {
+"en": "Solar System",
+"fr": "Système solaire",
+"es": "Sistema solar",
+"de": "Sonnensystem",
+"it": "Sistema solare",
+"pt": "Sistema Solar"
+}
+},
+{
+"q": "Q1",
+"th": "sp",
+"tier": "e",
+"t": {
+"en": "Universe",
+"fr": "Univers",
+"es": "Universo",
+"de": "Universum",
+"it": "Universo",
+"pt": "Universo"
+}
+},
+{
+"q": "Q318",
+"th": "sp",
+"tier": "e",
+"t": {
+"en": "Galaxy",
+"fr": "Galaxie",
+"es": "Galaxia",
+"de": "Galaxie",
+"it": "Galassia",
+"pt": "Galáxia"
+}
+},
+{
+"q": "Q111",
+"th": "sp",
+"tier": "m",
+"t": {
+"en": "Mars",
+"fr": "Mars (planète)",
+"es": "Marte (planeta)",
+"de": "Mars (Planet)",
+"it": "Marte (astronomia)",
+"pt": "Marte (planeta)"
+}
+},
+{
+"q": "Q319",
+"th": "sp",
+"tier": "m",
+"t": {
+"en": "Jupiter",
+"fr": "Jupiter (planète)",
+"es": "Júpiter (planeta)",
+"de": "Jupiter (Planet)",
+"it": "Giove (astronomia)",
+"pt": "Júpiter (planeta)"
+}
+},
+{
+"q": "Q193",
+"th": "sp",
+"tier": "m",
+"t": {
+"en": "Saturn",
+"fr": "Saturne (planète)",
+"es": "Saturno (planeta)",
+"de": "Saturn (Planet)",
+"it": "Saturno (astronomia)",
+"pt": "Saturno (planeta)"
+}
+},
+{
+"q": "Q313",
+"th": "sp",
+"tier": "m",
+"t": {
+"en": "Venus",
+"fr": "Vénus (planète)",
+"es": "Venus (planeta)",
+"de": "Venus (Planet)",
+"it": "Venere (astronomia)",
+"pt": "Vénus (planeta)"
+}
+},
+{
+"q": "Q308",
+"th": "sp",
+"tier": "m",
+"t": {
+"en": "Mercury (planet)",
+"fr": "Mercure (planète)",
+"es": "Mercurio (planeta)",
+"de": "Merkur (Planet)",
+"it": "Mercurio (astronomia)",
+"pt": "Mercúrio (planeta)"
+}
+},
+{
+"q": "Q332",
+"th": "sp",
+"tier": "m",
+"t": {
+"en": "Neptune",
+"fr": "Neptune (planète)",
+"es": "Neptuno (planeta)",
+"de": "Neptun (Planet)",
+"it": "Nettuno (astronomia)",
+"pt": "Netuno"
+}
+},
+{
+"q": "Q324",
+"th": "sp",
+"tier": "m",
+"t": {
+"en": "Uranus",
+"fr": "Uranus (planète)",
+"es": "Urano (planeta)",
+"de": "Uranus (Planet)",
+"it": "Urano (astronomia)",
+"pt": "Urano (planeta)"
+}
+},
+{
+"q": "Q589",
+"th": "sp",
+"tier": "m",
+"t": {
+"en": "Black hole",
+"fr": "Trou noir",
+"es": "Agujero negro",
+"de": "Schwarzes Loch",
+"it": "Buco nero",
+"pt": "Buraco negro"
+}
+},
+{
+"q": "Q321",
+"th": "sp",
+"tier": "m",
+"t": {
+"en": "Milky Way",
+"fr": "Voie lactée",
+"es": "Vía Láctea",
+"de": "Milchstraße",
+"it": "Via Lattea",
+"pt": "Via Láctea"
+}
+},
+{
+"q": "Q3559",
+"th": "sp",
+"tier": "m",
+"t": {
+"en": "Comet",
+"fr": "Comète",
+"es": "Cometa",
+"de": "Komet",
+"it": "Cometa",
+"pt": "Cometa"
+}
+},
+{
+"q": "Q3863",
+"th": "sp",
+"tier": "m",
+"t": {
+"en": "Asteroid",
+"fr": "Astéroïde",
+"es": "Asteroide",
+"de": "Asteroid",
+"it": "Asteroide",
+"pt": "Asteroide"
+}
+},
+{
+"q": "Q11631",
+"th": "sp",
+"tier": "m",
+"t": {
+"en": "Astronaut",
+"fr": "Astronaute",
+"es": "Astronauta",
+"de": "Raumfahrer",
+"it": "Astronauta",
+"pt": "Astronauta"
+}
+},
+{
+"q": "Q25271",
+"th": "sp",
+"tier": "m",
+"t": {
+"en": "International Space Station",
+"fr": "Station spatiale internationale",
+"es": "Estación Espacial Internacional",
+"de": "Internationale Raumstation",
+"it": "Stazione spaziale internazionale",
+"pt": "Estação Espacial Internacional"
+}
+},
+{
+"q": "Q43653",
+"th": "sp",
+"tier": "m",
+"t": {
+"en": "Apollo 11",
+"fr": "Apollo 11",
+"es": "Apolo 11",
+"de": "Apollo 11",
+"it": "Apollo 11",
+"pt": "Apollo 11"
+}
+},
+{
+"q": "Q4213",
+"th": "sp",
+"tier": "m",
+"t": {
+"en": "Telescope",
+"fr": "Télescope",
+"es": "Telescopio",
+"de": "Teleskop",
+"it": "Telescopio",
+"pt": "Telescópio"
+}
+},
+{
+"q": "Q26540",
+"th": "sp",
+"tier": "m",
+"t": {
+"en": "Satellite",
+"fr": "Satellite artificiel",
+"es": "Satélite artificial",
+"de": "Satellit (Raumfahrt)",
+"it": "Satellite artificiale",
+"pt": "Satélite artificial"
+}
+},
+{
+"q": "Q323",
+"th": "sp",
+"tier": "m",
+"t": {
+"en": "Big Bang",
+"fr": "Big Bang",
+"es": "Big Bang",
+"de": "Urknall",
+"it": "Big Bang",
+"pt": "Big Bang"
+}
+},
+{
+"q": "Q3887",
+"th": "sp",
+"tier": "m",
+"t": {
+"en": "Solar eclipse",
+"fr": "Éclipse solaire",
+"es": "Eclipse solar",
+"de": "Sonnenfinsternis",
+"it": "Eclissi solare",
+"pt": "Eclipse solar"
+}
+},
+{
+"q": "Q8928",
+"th": "sp",
+"tier": "m",
+"t": {
+"en": "Constellation",
+"fr": "Constellation",
+"es": "Constelación",
+"de": "Sternbild",
+"it": "Costellazione",
+"pt": "Constelação"
+}
+},
+{
+"q": "Q23054",
+"th": "sp",
+"tier": "h",
+"t": {
+"en": "Halley's Comet",
+"fr": "Comète de Halley",
+"es": "Cometa Halley",
+"de": "Halleyscher Komet",
+"it": "Cometa di Halley",
+"pt": "Cometa Halley"
+}
+},
+{
+"q": "Q339",
+"th": "sp",
+"tier": "h",
+"t": {
+"en": "Pluto",
+"fr": "Pluton (planète naine)",
+"es": "Plutón (planeta enano)",
+"de": "Pluto",
+"it": "Plutone (astronomia)",
+"pt": "Plutão"
+}
+},
+{
+"q": "Q2513",
+"th": "sp",
+"tier": "h",
+"t": {
+"en": "Hubble Space Telescope",
+"fr": "Hubble (télescope spatial)",
+"es": "Telescopio espacial Hubble",
+"de": "Hubble-Weltraumteleskop",
+"it": "Telescopio spaziale Hubble",
+"pt": "Telescópio espacial Hubble"
+}
+},
+{
+"q": "Q60186",
+"th": "sp",
+"tier": "h",
+"t": {
+"en": "Meteorite",
+"fr": "Météorite",
+"es": "Meteorito",
+"de": "Meteorit",
+"it": "Meteorite",
+"pt": "Meteorito"
+}
+},
+{
+"q": "Q3937",
+"th": "sp",
+"tier": "h",
+"t": {
+"en": "Supernova",
+"fr": "Supernova",
+"es": "Supernova",
+"de": "Supernova",
+"it": "Supernova",
+"pt": "Supernova"
+}
+},
+{
+"q": "Q42372",
+"th": "sp",
+"tier": "h",
+"t": {
+"en": "Nebula",
+"fr": "Nébuleuse",
+"es": "Nebulosa",
+"de": "Nebel (Astronomie)",
+"it": "Nebulosa",
+"pt": "Nebulosa"
+}
+},
+{
+"q": "Q44559",
+"th": "sp",
+"tier": "h",
+"t": {
+"en": "Exoplanet",
+"fr": "Exoplanète",
+"es": "Planeta extrasolar",
+"de": "Exoplanet",
+"it": "Pianeta extrasolare",
+"pt": "Exoplaneta"
+}
+},
+{
+"q": "Q48806",
+"th": "sp",
+"tier": "h",
+"t": {
+"en": "Space Shuttle",
+"fr": "Navette spatiale américaine",
+"es": "Transbordador STS",
+"de": "Space Shuttle",
+"it": "Space Shuttle",
+"pt": "Ônibus espacial"
+}
+},
+{
+"q": "Q80811",
+"th": "sp",
+"tier": "h",
+"t": {
+"en": "Sputnik 1",
+"fr": "Spoutnik 1",
+"es": "Sputnik 1",
+"de": "Sputnik 1",
+"it": "Sputnik 1",
+"pt": "Sputnik-1"
+}
+},
+{
+"q": "Q48469",
+"th": "sp",
+"tier": "h",
+"t": {
+"en": "Voyager 1",
+"fr": "Voyager 1",
+"es": "Voyager 1",
+"de": "Voyager 1",
+"it": "Voyager 1",
+"pt": "Voyager 1"
+}
+},
+{
+"q": "Q2469",
+"th": "sp",
+"tier": "h",
+"t": {
+"en": "Andromeda Galaxy",
+"fr": "Galaxie d'Andromède",
+"es": "Galaxia de Andrómeda",
+"de": "Andromedagalaxie",
+"it": "Galassia di Andromeda",
+"pt": "Galáxia de Andrômeda"
+}
+},
+{
+"q": "Q520",
+"th": "sp",
+"tier": "h",
+"t": {
+"en": "Olympus Mons",
+"fr": "Olympus Mons",
+"es": "Olympus Mons",
+"de": "Olympus Mons",
+"it": "Olympus Mons",
+"pt": "Monte Olimpo (Marte)"
+}
+},
+{
+"q": "Q194",
+"th": "sp",
+"tier": "h",
+"t": {
+"en": "Rings of Saturn",
+"fr": "Anneaux de Saturne",
+"es": "Anillos de Saturno",
+"de": "Ringe des Saturn",
+"it": "Anelli di Saturno",
+"pt": "Anéis de Saturno"
+}
+},
+{
+"q": "Q3143",
+"th": "sp",
+"tier": "h",
+"t": {
+"en": "Europa (moon)",
+"fr": "Europe (lune)",
+"es": "Europa (satélite)",
+"de": "Europa (Mond)",
+"it": "Europa (astronomia)",
+"pt": "Europa (satélite)"
+}
+},
+{
+"q": "Q2565",
+"th": "sp",
+"tier": "h",
+"t": {
+"en": "Titan (moon)",
+"fr": "Titan (lune)",
+"es": "Titán (satélite)",
+"de": "Titan (Mond)",
+"it": "Titano (astronomia)",
+"pt": "Titã (satélite)"
+}
+},
+{
+"q": "Q186447",
+"th": "sp",
+"tier": "h",
+"t": {
+"en": "James Webb Space Telescope",
+"fr": "James Webb (télescope spatial)",
+"es": "Telescopio espacial James Webb",
+"de": "James-Webb-Weltraumteleskop",
+"it": "Telescopio spaziale James Webb",
+"pt": "Telescópio Espacial James Webb"
+}
+},
+{
+"q": "Q10460",
+"th": "sp",
+"tier": "h",
+"t": {
+"en": "Big Dipper",
+"es": "El Carro (asterismo)",
+"de": "Großer Bär",
+"it": "Grande Carro"
+}
+},
+{
+"q": "Q336",
+"th": "sc",
+"tier": "e",
+"t": {
+"en": "Science",
+"fr": "Science",
+"es": "Ciencia",
+"de": "Wissenschaft",
+"it": "Scienza",
+"pt": "Ciência"
+}
+},
+{
+"q": "Q395",
+"th": "sc",
+"tier": "e",
+"t": {
+"en": "Mathematics",
+"fr": "Mathématiques",
+"es": "Matemáticas",
+"de": "Mathematik",
+"it": "Matematica",
+"pt": "Matemática"
+}
+},
+{
+"q": "Q413",
+"th": "sc",
+"tier": "e",
+"t": {
+"en": "Physics",
+"fr": "Physique",
+"es": "Física",
+"de": "Physik",
+"it": "Fisica",
+"pt": "Física"
+}
+},
+{
+"q": "Q2329",
+"th": "sc",
+"tier": "e",
+"t": {
+"en": "Chemistry",
+"fr": "Chimie",
+"es": "Química",
+"de": "Chemie",
+"it": "Chimica",
+"pt": "Química"
+}
+},
+{
+"q": "Q420",
+"th": "sc",
+"tier": "e",
+"t": {
+"en": "Biology",
+"fr": "Biologie",
+"es": "Biología",
+"de": "Biologie",
+"it": "Biologia",
+"pt": "Biologia"
+}
+},
+{
+"q": "Q68",
+"th": "sc",
+"tier": "e",
+"t": {
+"en": "Computer",
+"fr": "Ordinateur",
+"es": "Computadora",
+"de": "Computer",
+"it": "Computer",
+"pt": "Computador"
+}
+},
+{
+"q": "Q75",
+"th": "sc",
+"tier": "e",
+"t": {
+"en": "Internet",
+"fr": "Internet",
+"es": "Internet",
+"de": "Internet",
+"it": "Internet",
+"pt": "Internet"
+}
+},
+{
+"q": "Q12725",
+"th": "sc",
+"tier": "e",
+"t": {
+"en": "Electricity",
+"fr": "Électricité",
+"es": "Electricidad",
+"de": "Elektrizität",
+"it": "Elettricità",
+"pt": "Eletricidade"
+}
+},
+{
+"q": "Q9128",
+"th": "sc",
+"tier": "e",
+"t": {
+"en": "Light",
+"fr": "Lumière",
+"es": "Luz",
+"de": "Licht",
+"it": "Luce",
+"pt": "Luz"
+}
+},
+{
+"q": "Q11379",
+"th": "sc",
+"tier": "e",
+"t": {
+"en": "Energy",
+"fr": "Énergie (physique)",
+"es": "Energía",
+"de": "Energie",
+"it": "Energia",
+"pt": "Energia"
+}
+},
+{
+"q": "Q11016",
+"th": "sc",
+"tier": "e",
+"t": {
+"en": "Technology",
+"fr": "Technologie",
+"es": "Tecnología",
+"de": "Technologie",
+"it": "Tecnologia",
+"pt": "Tecnologia"
+}
+},
+{
+"q": "Q7430",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "DNA",
+"fr": "Acide désoxyribonucléique",
+"es": "Ácido desoxirribonucleico",
+"de": "Desoxyribonukleinsäure",
+"it": "DNA",
+"pt": "Ácido desoxirribonucleico"
+}
+},
+{
+"q": "Q11982",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Photosynthesis",
+"fr": "Photosynthèse",
+"es": "Fotosíntesis",
+"de": "Photosynthese",
+"it": "Fotosintesi clorofilliana",
+"pt": "Fotossíntese"
+}
+},
+{
+"q": "Q9121",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Atom",
+"fr": "Atome",
+"es": "Átomo",
+"de": "Atom",
+"it": "Atomo",
+"pt": "Átomo"
+}
+},
+{
+"q": "Q11412",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Gravity",
+"fr": "Gravitation",
+"es": "Gravedad",
+"de": "Gravitation",
+"it": "Interazione gravitazionale",
+"pt": "Gravidade"
+}
+},
+{
+"q": "Q3294789",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Magnetism",
+"fr": "Magnétisme",
+"es": "Magnetismo",
+"de": "Magnetismus",
+"it": "Magnetismo",
+"pt": "Magnetismo"
+}
+},
+{
+"q": "Q11012",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Robot",
+"fr": "Robot",
+"es": "Robot",
+"de": "Roboter",
+"it": "Robot",
+"pt": "Robô"
+}
+},
+{
+"q": "Q22645",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Smartphone",
+"fr": "Smartphone",
+"es": "Teléfono inteligente",
+"de": "Smartphone",
+"it": "Smartphone",
+"pt": "Smartphone"
+}
+},
+{
+"q": "Q7889",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Video game",
+"fr": "Jeu vidéo",
+"es": "Videojuego",
+"de": "Computerspiel",
+"it": "Videogioco",
+"pt": "Jogo eletrônico"
+}
+},
+{
+"q": "Q11035",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Telephone",
+"fr": "Téléphone",
+"es": "Teléfono",
+"de": "Telefon",
+"it": "Telefono",
+"pt": "Telefone"
+}
+},
+{
+"q": "Q872",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Radio",
+"fr": "Radiocommunication",
+"es": "Radiocomunicación",
+"de": "Funktechnik",
+"it": "Radio (elettronica)",
+"pt": "Rádio"
+}
+},
+{
+"q": "Q289",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Television",
+"fr": "Télévision",
+"es": "Televisión",
+"de": "Fernsehen",
+"it": "Televisione",
+"pt": "Televisão"
+}
+},
+{
+"q": "Q144334",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Printing press",
+"fr": "Presse typographique",
+"es": "Imprenta",
+"de": "Druckpresse",
+"it": "Torchio tipografico",
+"pt": "Prensa móvel"
+}
+},
+{
+"q": "Q446",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Wheel",
+"fr": "Roue",
+"es": "Rueda",
+"de": "Rad",
+"it": "Ruota",
+"pt": "Roda"
+}
+},
+{
+"q": "Q34735",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Compass",
+"fr": "Boussole",
+"es": "Brújula",
+"de": "Kompass",
+"it": "Bussola",
+"pt": "Bússola"
+}
+},
+{
+"q": "Q196538",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Microscope",
+"fr": "Microscope",
+"es": "Microscopio",
+"it": "Microscopio",
+"pt": "Microscópio"
+}
+},
+{
+"q": "Q10693",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Periodic table",
+"fr": "Tableau périodique des éléments",
+"es": "Tabla periódica de los elementos",
+"de": "Periodensystem",
+"it": "Tavola periodica degli elementi",
+"pt": "Tabela periódica"
+}
+},
+{
+"q": "Q629",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Oxygen",
+"fr": "Oxygène",
+"es": "Oxígeno",
+"de": "Sauerstoff",
+"it": "Ossigeno",
+"pt": "Oxigénio"
+}
+},
+{
+"q": "Q623",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Carbon",
+"fr": "Carbone",
+"es": "Carbono",
+"de": "Kohlenstoff",
+"it": "Carbonio",
+"pt": "Carbono"
+}
+},
+{
+"q": "Q897",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Gold",
+"fr": "Or",
+"es": "Oro",
+"de": "Gold",
+"it": "Oro",
+"pt": "Ouro"
+}
+},
+{
+"q": "Q677",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Iron",
+"fr": "Fer",
+"es": "Hierro",
+"de": "Eisen",
+"it": "Ferro",
+"pt": "Ferro"
+}
+},
+{
+"q": "Q12760",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Steam engine",
+"fr": "Machine à vapeur",
+"es": "Máquina de vapor",
+"de": "Dampfmaschine",
+"it": "Motore a vapore",
+"pt": "Motor a vapor"
+}
+},
+{
+"q": "Q47616",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Incandescent light bulb",
+"fr": "Lampe à incandescence",
+"es": "Lámpara incandescente",
+"de": "Glühlampe",
+"it": "Lampada a incandescenza",
+"pt": "Lâmpada incandescente"
+}
+},
+{
+"q": "Q267298",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Electric battery",
+"fr": "Pile électrique",
+"es": "Batería (electricidad)",
+"de": "Batterie (Elektrotechnik)",
+"it": "Pila (elettrotecnica)",
+"pt": "Bateria (eletricidade)"
+}
+},
+{
+"q": "Q38867",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Laser",
+"fr": "Laser",
+"es": "Láser",
+"de": "Laser",
+"it": "Laser",
+"pt": "Laser"
+}
+},
+{
+"q": "Q31087",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Calculator",
+"fr": "Calculatrice",
+"es": "Calculadora",
+"de": "Taschenrechner",
+"it": "Calcolatrice",
+"pt": "Calculadora"
+}
+},
+{
+"q": "Q15328",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Camera",
+"fr": "Caméra",
+"es": "Cámara fotográfica",
+"pt": "Câmera"
+}
+},
+{
+"q": "Q376",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Clock",
+"fr": "Horloge",
+"es": "Reloj",
+"de": "Uhr",
+"it": "Orologio",
+"pt": "Relógio"
+}
+},
+{
+"q": "Q646",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Thermometer",
+"fr": "Thermomètre",
+"es": "Termómetro",
+"de": "Thermometer",
+"it": "Termometro",
+"pt": "Termômetro"
+}
+},
+{
+"q": "Q5283",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Diamond",
+"fr": "Diamant",
+"es": "Diamante",
+"de": "Diamant",
+"it": "Diamante",
+"pt": "Diamante"
+}
+},
+{
+"q": "Q35197",
+"th": "sc",
+"tier": "m",
+"t": {
+"en": "Mirror",
+"fr": "Miroir",
+"es": "Espejo",
+"de": "Spiegel",
+"it": "Specchio",
+"pt": "Espelho"
+}
+},
+{
+"q": "Q79897",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "Morse code",
+"fr": "Code Morse international",
+"es": "Código morse",
+"de": "Morsecode",
+"it": "Codice Morse",
+"pt": "Código Morse"
+}
+},
+{
+"q": "Q79894",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "Braille",
+"fr": "Braille",
+"es": "Braille",
+"de": "Brailleschrift",
+"it": "Braille",
+"pt": "Braille"
+}
+},
+{
+"q": "Q856",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "Barcode",
+"fr": "Code-barres",
+"es": "Código de barras",
+"de": "Strichcode",
+"it": "Codice a barre",
+"pt": "Código de barras"
+}
+},
+{
+"q": "Q12203",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "QR code",
+"fr": "Code QR",
+"es": "Código QR",
+"de": "QR-Code",
+"it": "Codice QR",
+"pt": "Código QR"
+}
+},
+{
+"q": "Q1049294",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "Emoji",
+"fr": "Émoji",
+"es": "Emoji",
+"de": "Emoji",
+"it": "Emoji",
+"pt": "Emoji"
+}
+},
+{
+"q": "Q15411420",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "Velcro",
+"fr": "Fermeture autoagrippante",
+"es": "Cierre de gancho y bucle",
+"de": "Klettverschluss",
+"it": "Chiusura a strappo"
+}
+},
+{
+"q": "Q101761",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "Zipper",
+"fr": "Fermeture éclair",
+"es": "Cremallera (indumentaria)",
+"de": "Reißverschluss",
+"it": "Cerniera lampo"
+}
+},
+{
+"q": "Q12806",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "Abacus",
+"fr": "Abaque (calcul)",
+"es": "Ábaco",
+"de": "Abakus (Rechenhilfsmittel)",
+"it": "Abaco",
+"pt": "Ábaco"
+}
+},
+{
+"q": "Q80793",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "Sundial",
+"fr": "Cadran solaire",
+"es": "Reloj de sol",
+"de": "Sonnenuhr",
+"it": "Meridiana",
+"pt": "Relógio de sol"
+}
+},
+{
+"q": "Q180049",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "Kaleidoscope",
+"fr": "Kaléidoscope",
+"de": "Kaleidoskop"
+}
+},
+{
+"q": "Q47043",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "Rubik's Cube",
+"fr": "Rubik's Cube",
+"es": "Cubo de Rubik",
+"de": "Zauberwürfel",
+"it": "Cubo di Rubik",
+"pt": "Cubo de Rubik"
+}
+},
+{
+"q": "Q527628",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "Holography",
+"fr": "Holographie",
+"es": "Holografía",
+"de": "Holografie",
+"it": "Olografia",
+"pt": "Holografia"
+}
+},
+{
+"q": "Q217941",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "Solar panel",
+"fr": "Capteur solaire photovoltaïque",
+"es": "Panel fotovoltaico",
+"de": "Solarmodul",
+"it": "Pannello fotovoltaico",
+"pt": "Painel solar fotovoltaico"
+}
+},
+{
+"q": "Q49833",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "Wind turbine",
+"fr": "Éolienne",
+"es": "Aeroturbina",
+"de": "Windkraftanlage",
+"it": "Turbina eolica",
+"pt": "Aerogerador"
+}
+},
+{
+"q": "Q229367",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "3D printing",
+"fr": "Impression 3D",
+"es": "Impresión 3D",
+"de": "3D-Druck",
+"it": "Stampa 3D",
+"pt": "Impressão 3D"
+}
+},
+{
+"q": "Q167",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "Pi",
+"fr": "Pi",
+"es": "Número π",
+"de": "Kreiszahl",
+"it": "Pi greco",
+"pt": "Pi"
+}
+},
+{
+"q": "Q23835349",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "Fibonacci sequence",
+"fr": "Suite de Fibonacci",
+"es": "Sucesión de Fibonacci",
+"de": "Fibonacci-Folge",
+"it": "Successione di Fibonacci",
+"pt": "Sequência de Fibonacci"
+}
+},
+{
+"q": "Q49008",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "Prime number",
+"fr": "Nombre premier",
+"es": "Número primo",
+"de": "Primzahl",
+"it": "Numero primo",
+"pt": "Número primo"
+}
+},
+{
+"q": "Q160047",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "Maglev",
+"fr": "Train à sustentation magnétique",
+"es": "Tren de levitación magnética",
+"de": "Magnetschwebebahn",
+"it": "Treno a levitazione magnetica",
+"pt": "Maglev"
+}
+},
+{
+"q": "Q12190",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "Penicillin",
+"fr": "Pénicilline",
+"es": "Penicilina",
+"de": "Penicilline",
+"it": "Penicillina",
+"pt": "Penicilina"
+}
+},
+{
+"q": "Q560",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "Helium",
+"fr": "Hélium",
+"es": "Helio",
+"de": "Helium",
+"it": "Elio",
+"pt": "Hélio"
+}
+},
+{
+"q": "Q43533",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "Crystal",
+"fr": "Cristal",
+"es": "Cristal",
+"de": "Kristall",
+"it": "Cristallo",
+"pt": "Cristal"
+}
+},
+{
+"q": "Q20702",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "Pendulum",
+"fr": "Pendule (physique)",
+"es": "Péndulo",
+"de": "Pendel",
+"it": "Pendolo",
+"pt": "Pêndulo"
+}
+},
+{
+"q": "Q40164",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "Lever",
+"fr": "Levier (mécanique)",
+"es": "Palanca",
+"de": "Hebel (Physik)",
+"it": "Leva (fisica)"
+}
+},
+{
+"q": "Q48378",
+"th": "sc",
+"tier": "h",
+"t": {
+"en": "Pulley",
+"fr": "Poulie",
+"es": "Polea"
+}
+},
+{
+"q": "Q7802",
+"th": "fo",
+"tier": "e",
+"t": {
+"en": "Bread",
+"fr": "Pain",
+"es": "Pan",
+"de": "Brot",
+"it": "Pane",
+"pt": "Pão"
+}
+},
+{
+"q": "Q5090",
+"th": "fo",
+"tier": "e",
+"t": {
+"en": "Rice",
+"fr": "Riz",
+"es": "Arroz",
+"de": "Reis",
+"it": "Riso (alimento)",
+"pt": "Arroz"
+}
+},
+{
+"q": "Q8495",
+"th": "fo",
+"tier": "e",
+"t": {
+"en": "Milk",
+"fr": "Lait",
+"es": "Leche",
+"de": "Milch",
+"it": "Latte",
+"pt": "Leite"
+}
+},
+{
+"q": "Q3314483",
+"th": "fo",
+"tier": "e",
+"t": {
+"en": "Fruit",
+"fr": "Fruit (alimentation)",
+"es": "Fruta",
+"de": "Obst",
+"it": "Frutta"
+}
+},
+{
+"q": "Q11004",
+"th": "fo",
+"tier": "e",
+"t": {
+"en": "Vegetable",
+"fr": "Légume",
+"es": "Verdura",
+"de": "Gemüse"
+}
+},
+{
+"q": "Q195",
+"th": "fo",
+"tier": "e",
+"t": {
+"en": "Chocolate",
+"fr": "Chocolat",
+"es": "Chocolate",
+"de": "Schokolade",
+"it": "Cioccolato",
+"pt": "Chocolate"
+}
+},
+{
+"q": "Q10943",
+"th": "fo",
+"tier": "e",
+"t": {
+"en": "Cheese",
+"fr": "Fromage",
+"es": "Queso",
+"de": "Käse",
+"it": "Formaggio",
+"pt": "Queijo"
+}
+},
+{
+"q": "Q89",
+"th": "fo",
+"tier": "e",
+"t": {
+"en": "Apple",
+"fr": "Pomme",
+"es": "Manzana",
+"de": "Kulturapfel",
+"it": "Mela",
+"pt": "Maçã"
+}
+},
+{
+"q": "Q11002",
+"th": "fo",
+"tier": "e",
+"t": {
+"en": "Sugar",
+"fr": "Sucre",
+"es": "Azúcar",
+"de": "Zucker",
+"pt": "Açúcar"
+}
+},
+{
+"q": "Q6097",
+"th": "fo",
+"tier": "e",
+"t": {
+"en": "Tea",
+"fr": "Thé",
+"es": "Té",
+"de": "Tee",
+"it": "Tè",
+"pt": "Chá"
+}
+},
+{
+"q": "Q8486",
+"th": "fo",
+"tier": "e",
+"t": {
+"en": "Coffee",
+"fr": "Café",
+"es": "Café",
+"de": "Kaffee",
+"it": "Caffè",
+"pt": "Café"
+},
+"s": {
+"pt": [
+"Categoria:Drogas"
+]
+}
+},
+{
+"q": "Q177",
+"th": "fo",
+"tier": "m",
+"t": {
+"en": "Pizza",
+"fr": "Pizza",
+"es": "Pizza",
+"de": "Pizza",
+"it": "Pizza",
+"pt": "Pizza"
+}
+},
+{
+"q": "Q178",
+"th": "fo",
+"tier": "m",
+"t": {
+"en": "Pasta",
+"fr": "Pâtes alimentaires",
+"es": "Pasta",
+"de": "Pasta",
+"it": "Pasta"
+}
+},
+{
+"q": "Q503",
+"th": "fo",
+"tier": "m",
+"t": {
+"en": "Banana",
+"fr": "Banane",
+"es": "Banana",
+"de": "Bananen",
+"it": "Banana",
+"pt": "Banana"
+}
+},
+{
+"q": "Q13191",
+"th": "fo",
+"tier": "m",
+"t": {
+"en": "Orange (fruit)",
+"fr": "Orange (fruit)",
+"es": "Naranja (fruta)",
+"de": "Orange (Frucht)",
+"it": "Citrus × sinensis",
+"pt": "Laranja"
+}
+},
+{
+"q": "Q13158",
+"th": "fo",
+"tier": "m",
+"t": {
+"en": "Strawberry",
+"es": "Fragaria × ananassa",
+"de": "Gartenerdbeere",
+"it": "Fragaria × ananassa",
+"pt": "Morango"
+}
+},
+{
+"q": "Q10998",
+"th": "fo",
+"tier": "m",
+"t": {
+"en": "Potato",
+"fr": "Pomme de terre",
+"es": "Solanum tuberosum",
+"de": "Kartoffel",
+"it": "Solanum tuberosum",
+"pt": "Batata"
+}
+},
+{
+"q": "Q23501",
+"th": "fo",
+"tier": "m",
+"t": {
+"en": "Tomato",
+"fr": "Tomate",
+"es": "Solanum lycopersicum",
+"de": "Tomate",
+"it": "Solanum lycopersicum",
+"pt": "Tomate"
+}
+},
+{
+"q": "Q11575",
+"th": "fo",
+"tier": "m",
+"t": {
+"en": "Maize",
+"fr": "Maïs",
+"es": "Zea mays",
+"de": "Mais",
+"it": "Zea mays",
+"pt": "Milho"
+}
+},
+{
+"q": "Q10987",
+"th": "fo",
+"tier": "m",
+"t": {
+"en": "Honey",
+"fr": "Miel",
+"es": "Miel",
+"de": "Honig",
+"it": "Miele",
+"pt": "Mel"
+}
+},
+{
+"q": "Q13233",
+"th": "fo",
+"tier": "m",
+"t": {
+"en": "Ice cream",
+"fr": "Crème glacée",
+"es": "Helado",
+"de": "Speiseeis",
+"it": "Gelato",
+"pt": "Sorvete"
+}
+},
+{
+"q": "Q13276",
+"th": "fo",
+"tier": "m",
+"t": {
+"en": "Cake",
+"es": "Pastel",
+"pt": "Bolo"
+}
+},
+{
+"q": "Q11254",
+"th": "fo",
+"tier": "m",
+"t": {
+"en": "Salt",
+"fr": "Sel alimentaire",
+"es": "Sal común",
+"de": "Speisesalz",
+"it": "Sale da cucina",
+"pt": "Sal de cozinha"
+}
+},
+{
+"q": "Q93165",
+"th": "fo",
+"tier": "m",
+"t": {
+"en": "Olive oil",
+"fr": "Huile d'olive",
+"es": "Aceite de oliva",
+"de": "Olivenöl",
+"it": "Olio di oliva",
+"pt": "Azeite"
+}
+},
+{
+"q": "Q34172",
+"th": "fo",
+"tier": "m",
+"t": {
+"en": "Butter",
+"fr": "Beurre",
+"es": "Mantequilla",
+"de": "Butter",
+"it": "Burro",
+"pt": "Manteiga"
+}
+},
+{
+"q": "Q44541",
+"th": "fo",
+"tier": "m",
+"t": {
+"en": "Pancake",
+"fr": "Pancake",
+"es": "Panqueque",
+"de": "Pfannkuchen",
+"it": "Pancake"
+}
+},
+{
+"q": "Q6663",
+"th": "fo",
+"tier": "m",
+"t": {
+"en": "Hamburger",
+"fr": "Hamburger",
+"es": "Hamburguesa",
+"de": "Hamburger",
+"it": "Hamburger (panino)",
+"pt": "Hambúrguer"
+}
+},
+{
+"q": "Q28803",
+"th": "fo",
+"tier": "m",
+"t": {
+"en": "Sandwich",
+"fr": "Sandwich",
+"es": "Sándwich",
+"de": "Sandwich",
+"it": "Sandwich",
+"pt": "Sanduíche"
+}
+},
+{
+"q": "Q41415",
+"th": "fo",
+"tier": "m",
+"t": {
+"en": "Soup",
+"fr": "Soupe",
+"es": "Sopa",
+"de": "Suppe"
+}
+},
+{
+"q": "Q10978",
+"th": "fo",
+"tier": "m",
+"t": {
+"en": "Grape",
+"fr": "Raisin",
+"es": "Uva",
+"de": "Weintraube",
+"it": "Uva",
+"pt": "Uva"
+}
+},
+{
+"q": "Q500",
+"th": "fo",
+"tier": "m",
+"t": {
+"en": "Lemon",
+"fr": "Citronnier",
+"es": "Citrus × limon",
+"de": "Zitrone",
+"it": "Citrus × limon",
+"pt": "Limão"
+}
+},
+{
+"q": "Q81",
+"th": "fo",
+"tier": "m",
+"t": {
+"en": "Carrot",
+"fr": "Carotte",
+"es": "Daucus carota subsp. sativus",
+"de": "Karotte",
+"it": "Daucus carota",
+"pt": "Cenoura"
+}
+},
+{
+"q": "Q15645384",
+"th": "fo",
+"tier": "m",
+"t": {
+"en": "Wheat",
+"fr": "Blé",
+"es": "Triticum",
+"de": "Weizen",
+"it": "Triticum",
+"pt": "Trigo"
+}
+},
+{
+"q": "Q46383",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Sushi",
+"fr": "Sushi",
+"es": "Sushi",
+"de": "Sushi",
+"it": "Sushi",
+"pt": "Sushi"
+}
+},
+{
+"q": "Q207832",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Croissant",
+"fr": "Croissant (viennoiserie)",
+"es": "Cruasán",
+"de": "Croissant",
+"it": "Croissant"
+}
+},
+{
+"q": "Q165112",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Popcorn",
+"fr": "Pop-corn",
+"es": "Palomitas de maíz",
+"de": "Popcorn",
+"it": "Popcorn",
+"pt": "Pipoca"
+}
+},
+{
+"q": "Q375",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Waffle",
+"fr": "Gaufre",
+"es": "Gofre",
+"de": "Waffel"
+}
+},
+{
+"q": "Q160525",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Pretzel",
+"fr": "Bretzel",
+"de": "Brezel",
+"it": "Brezel"
+}
+},
+{
+"q": "Q402563",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Maple syrup",
+"fr": "Sirop d'érable",
+"es": "Jarabe de arce",
+"de": "Ahornsirup",
+"it": "Sciroppo d'acero",
+"pt": "Xarope de ácer"
+}
+},
+{
+"q": "Q13241",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Vanilla",
+"fr": "Vanille",
+"es": "Vanilla planifolia",
+"de": "Vanille (Gewürz)",
+"pt": "Baunilha"
+}
+},
+{
+"q": "Q28165",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Cinnamon",
+"fr": "Cannelle",
+"es": "Canela",
+"de": "Zimt",
+"it": "Cinnamomum verum"
+}
+},
+{
+"q": "Q37153",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Avocado",
+"fr": "Avocatier",
+"es": "Persea americana",
+"de": "Avocado",
+"it": "Persea americana",
+"pt": "Persea americana"
+}
+},
+{
+"q": "Q1493",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Pineapple",
+"fr": "Ananas",
+"es": "Ananas comosus",
+"de": "Ananas",
+"it": "Ananas comosus",
+"pt": "Ananás"
+}
+},
+{
+"q": "Q3342808",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Coconut",
+"fr": "Noix de coco",
+"es": "Coco"
+}
+},
+{
+"q": "Q37383",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Peanut",
+"fr": "Arachide",
+"es": "Arachis hypogaea",
+"de": "Erdnuss",
+"it": "Arachis hypogaea",
+"pt": "Amendoim"
+}
+},
+{
+"q": "Q208172",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Baguette",
+"fr": "Baguette (pain)",
+"es": "Baguette",
+"de": "Baguette"
+}
+},
+{
+"q": "Q212121",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Paella",
+"fr": "Paella",
+"es": "Paella",
+"de": "Paella",
+"it": "Paella",
+"pt": "Paelha"
+}
+},
+{
+"q": "Q191655",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Taco",
+"fr": "Taco",
+"es": "Taco"
+}
+},
+{
+"q": "Q234646",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Ramen",
+"fr": "Rāmen",
+"es": "Ramen",
+"de": "Ramen",
+"it": "Ramen"
+}
+},
+{
+"q": "Q141898",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Kimchi",
+"fr": "Kimchi",
+"es": "Kimchi",
+"de": "Kimchi",
+"it": "Kimchi",
+"pt": "Kimchi"
+}
+},
+{
+"q": "Q169",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Mango",
+"fr": "Mangue",
+"es": "Mango (fruta)",
+"de": "Mango",
+"pt": "Manga (fruta)"
+}
+},
+{
+"q": "Q13194",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Kiwifruit",
+"fr": "Kiwi",
+"es": "Kiwi",
+"de": "Kiwifrucht",
+"it": "Kiwi (frutto)",
+"pt": "Actinidia deliciosa"
+}
+},
+{
+"q": "Q13188",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Pomegranate",
+"fr": "Grenadier commun",
+"es": "Punica granatum",
+"de": "Granatapfel",
+"it": "Punica granatum",
+"pt": "Romã"
+}
+},
+{
+"q": "Q25434",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Saffron",
+"fr": "Safran (épice)",
+"es": "Crocus sativus",
+"it": "Zafferano (spezia)",
+"pt": "Crocus sativus"
+}
+},
+{
+"q": "Q272198",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Marshmallow",
+"fr": "Guimauve (confiserie)",
+"es": "Malvavisco",
+"de": "Marshmallow",
+"it": "Marshmallow"
+}
+},
+{
+"q": "Q12200",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Crêpe",
+"fr": "Crêpe",
+"es": "Crepe",
+"de": "Crêpe",
+"it": "Crespella"
+}
+},
+{
+"q": "Q12478",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Macaron",
+"fr": "Macaron",
+"es": "Macarrón (galleta)",
+"de": "Macaron",
+"it": "Macaron"
+}
+},
+{
+"q": "Q1362405",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Gelato",
+"es": "Gelato",
+"it": "Gelato"
+}
+},
+{
+"q": "Q1854639",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Dumpling",
+"es": "Dumpling"
+}
+},
+{
+"q": "Q20026",
+"th": "fo",
+"tier": "h",
+"t": {
+"en": "Spaghetti",
+"fr": "Spaghetti",
+"es": "Espagueti",
+"de": "Spaghetti",
+"it": "Spaghetti",
+"pt": "Espaguete"
+}
+},
+{
+"q": "Q638",
+"th": "ar",
+"tier": "e",
+"t": {
+"en": "Music",
+"fr": "Musique",
+"es": "Música",
+"de": "Musik",
+"it": "Musica",
+"pt": "Música"
+}
+},
+{
+"q": "Q11629",
+"th": "ar",
+"tier": "e",
+"t": {
+"en": "Painting",
+"fr": "Peinture (art)",
+"es": "Pintura",
+"de": "Malerei",
+"it": "Pittura",
+"pt": "Pintura"
+}
+},
+{
+"q": "Q571",
+"th": "ar",
+"tier": "e",
+"t": {
+"en": "Book",
+"fr": "Livre",
+"es": "Libro",
+"de": "Buch",
+"it": "Libro",
+"pt": "Livro"
+}
+},
+{
+"q": "Q11424",
+"th": "ar",
+"tier": "e",
+"t": {
+"en": "Film",
+"fr": "Film (cinéma)",
+"es": "Película",
+"it": "Film",
+"pt": "Filme"
+}
+},
+{
+"q": "Q11639",
+"th": "ar",
+"tier": "e",
+"t": {
+"en": "Dance",
+"fr": "Danse",
+"es": "Danza",
+"de": "Tanz",
+"it": "Danza",
+"pt": "Dança"
+}
+},
+{
+"q": "Q735",
+"th": "ar",
+"tier": "e",
+"t": {
+"en": "Art",
+"fr": "Art",
+"es": "Arte",
+"de": "Kunst",
+"it": "Arte",
+"pt": "Arte"
+}
+},
+{
+"q": "Q11635",
+"th": "ar",
+"tier": "e",
+"t": {
+"en": "Theatre",
+"fr": "Théâtre",
+"es": "Teatro",
+"de": "Theater",
+"it": "Teatro",
+"pt": "Teatro"
+}
+},
+{
+"q": "Q482",
+"th": "ar",
+"tier": "e",
+"t": {
+"en": "Poetry",
+"fr": "Poésie",
+"es": "Poesía",
+"de": "Poesie",
+"it": "Poesia",
+"pt": "Poesia"
+}
+},
+{
+"q": "Q5994",
+"th": "ar",
+"tier": "m",
+"t": {
+"en": "Piano",
+"fr": "Piano",
+"es": "Piano",
+"de": "Klavier",
+"it": "Pianoforte",
+"pt": "Piano"
+}
+},
+{
+"q": "Q6607",
+"th": "ar",
+"tier": "m",
+"t": {
+"en": "Guitar",
+"fr": "Guitare",
+"es": "Guitarra",
+"de": "Gitarre",
+"it": "Chitarra",
+"pt": "Guitarra"
+}
+},
+{
+"q": "Q8355",
+"th": "ar",
+"tier": "m",
+"t": {
+"en": "Violin",
+"fr": "Violon",
+"es": "Violín",
+"de": "Violine",
+"it": "Violino",
+"pt": "Violino"
+}
+},
+{
+"q": "Q11404",
+"th": "ar",
+"tier": "m",
+"t": {
+"en": "Drum",
+"fr": "Tambour (instrument)",
+"es": "Tambor",
+"de": "Trommel",
+"it": "Tamburo",
+"pt": "Tambor"
+}
+},
+{
+"q": "Q42998",
+"th": "ar",
+"tier": "m",
+"t": {
+"en": "Orchestra",
+"fr": "Orchestre",
+"es": "Orquesta",
+"de": "Orchester",
+"it": "Orchestra",
+"pt": "Orquestra"
+}
+},
+{
+"q": "Q1344",
+"th": "ar",
+"tier": "m",
+"t": {
+"en": "Opera",
+"fr": "Opéra",
+"es": "Ópera",
+"de": "Oper",
+"it": "Opera lirica",
+"pt": "Ópera"
+}
+},
+{
+"q": "Q41425",
+"th": "ar",
+"tier": "m",
+"t": {
+"en": "Ballet",
+"fr": "Ballet",
+"es": "Ballet",
+"de": "Ballett",
+"it": "Balletto",
+"pt": "Balé"
+}
+},
+{
+"q": "Q11634",
+"th": "ar",
+"tier": "m",
+"t": {
+"en": "Sculpture",
+"fr": "Sculpture",
+"es": "Escultura",
+"de": "Bildhauerkunst",
+"it": "Scultura",
+"pt": "Escultura"
+}
+},
+{
+"q": "Q11633",
+"th": "ar",
+"tier": "m",
+"t": {
+"en": "Photography",
+"fr": "Photographie",
+"es": "Fotografía",
+"de": "Fotografie",
+"it": "Fotografia",
+"pt": "Fotografia"
+}
+},
+{
+"q": "Q1004",
+"th": "ar",
+"tier": "m",
+"t": {
+"en": "Comics",
+"fr": "Bande dessinée",
+"es": "Historieta",
+"de": "Comic",
+"it": "Fumetto",
+"pt": "Banda desenhada"
+}
+},
+{
+"q": "Q11425",
+"th": "ar",
+"tier": "m",
+"t": {
+"en": "Animation",
+"fr": "Animation (audiovisuel)",
+"es": "Animación",
+"de": "Animation",
+"it": "Animazione",
+"pt": "Animação"
+}
+},
+{
+"q": "Q11399",
+"th": "ar",
+"tier": "m",
+"t": {
+"en": "Rock music",
+"fr": "Rock",
+"es": "Rock",
+"de": "Rockmusik",
+"it": "Rock",
+"pt": "Rock"
+}
+},
+{
+"q": "Q8341",
+"th": "ar",
+"tier": "m",
+"t": {
+"en": "Jazz",
+"fr": "Jazz",
+"es": "Jazz",
+"de": "Jazz",
+"it": "Jazz",
+"pt": "Jazz"
+}
+},
+{
+"q": "Q12418",
+"th": "ar",
+"tier": "m",
+"t": {
+"en": "Mona Lisa",
+"fr": "La Joconde",
+"es": "La Gioconda",
+"de": "Mona Lisa",
+"it": "Gioconda",
+"pt": "Mona Lisa"
+}
+},
+{
+"q": "Q45585",
+"th": "ar",
+"tier": "m",
+"t": {
+"en": "The Starry Night",
+"fr": "La Nuit étoilée (1889)",
+"es": "La noche estrellada",
+"de": "Sternennacht",
+"it": "Notte stellata",
+"pt": "A Noite Estrelada"
+}
+},
+{
+"q": "Q8337",
+"th": "ar",
+"tier": "m",
+"t": {
+"en": "Harry Potter",
+"fr": "Harry Potter",
+"es": "Harry Potter",
+"de": "Harry Potter",
+"it": "Harry Potter",
+"pt": "Harry Potter"
+}
+},
+{
+"q": "Q8261",
+"th": "ar",
+"tier": "m",
+"t": {
+"en": "Novel",
+"fr": "Roman (littérature)",
+"es": "Novela",
+"de": "Roman",
+"it": "Romanzo",
+"pt": "Romance"
+}
+},
+{
+"q": "Q699",
+"th": "ar",
+"tier": "m",
+"t": {
+"en": "Fairy tale",
+"fr": "Conte merveilleux",
+"es": "Cuento de hadas",
+"de": "Märchen",
+"it": "Fiaba",
+"pt": "Conto de fadas"
+}
+},
+{
+"q": "Q47928",
+"th": "ar",
+"tier": "m",
+"t": {
+"en": "Circus",
+"fr": "Cirque",
+"es": "Circo",
+"de": "Zirkus",
+"it": "Circo",
+"pt": "Circo"
+}
+},
+{
+"q": "Q11642",
+"th": "ar",
+"tier": "m",
+"t": {
+"en": "Pottery",
+"fr": "Poterie",
+"es": "Alfarería",
+"de": "Töpferei",
+"it": "Ceramica",
+"pt": "Olaria"
+}
+},
+{
+"q": "Q41567",
+"th": "ar",
+"tier": "m",
+"t": {
+"en": "Hamlet",
+"fr": "Hamlet",
+"es": "Hamlet",
+"de": "Hamlet",
+"it": "Amleto",
+"pt": "Hamlet"
+},
+"s": {
+"en": [
+"Category:Fiction about suicide"
+]
+}
+},
+{
+"q": "Q8347",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "Bagpipes",
+"fr": "Cornemuse",
+"es": "Gaita",
+"de": "Sackpfeife",
+"pt": "Gaita de fole"
+}
+},
+{
+"q": "Q189388",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "Didgeridoo",
+"fr": "Didjeridoo",
+"es": "Didyeridú",
+"de": "Didgeridoo",
+"it": "Didgeridoo"
+}
+},
+{
+"q": "Q9798",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "Saxophone",
+"fr": "Saxophone",
+"es": "Saxofón",
+"de": "Saxophon",
+"it": "Sassofono",
+"pt": "Saxofone"
+}
+},
+{
+"q": "Q47369",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "Harp",
+"fr": "Harpe",
+"es": "Arpa",
+"de": "Harfe",
+"it": "Arpa",
+"pt": "Harpa"
+}
+},
+{
+"q": "Q79838",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "Accordion",
+"fr": "Accordéon",
+"es": "Acordeón",
+"de": "Akkordeon",
+"it": "Fisarmonica",
+"pt": "Acordeão"
+}
+},
+{
+"q": "Q61285",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "Ukulele",
+"fr": "Ukulélé",
+"es": "Ukelele",
+"de": "Ukulele",
+"it": "Ukulele",
+"pt": "Ukulele"
+}
+},
+{
+"q": "Q165666",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "Xylophone",
+"fr": "Xylophone",
+"es": "Xilófono",
+"de": "Xylophon",
+"it": "Xilofono"
+}
+},
+{
+"q": "Q133067",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "Mosaic",
+"fr": "Mosaïque",
+"es": "Mosaico",
+"de": "Mosaik",
+"it": "Mosaico",
+"pt": "Mosaico"
+}
+},
+{
+"q": "Q1473346",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "Stained glass",
+"fr": "Vitrail",
+"es": "Vitral",
+"it": "Vetrata",
+"pt": "Vitral"
+}
+},
+{
+"q": "Q37707",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "Haiku",
+"fr": "Haïku",
+"es": "Haiku",
+"de": "Haiku",
+"it": "Haiku",
+"pt": "Haiku"
+}
+},
+{
+"q": "Q12681",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "Calligraphy",
+"fr": "Calligraphie",
+"es": "Caligrafía",
+"de": "Kalligrafie",
+"it": "Calligrafia",
+"pt": "Caligrafia"
+}
+},
+{
+"q": "Q588750",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "Puppetry",
+"fr": "Théâtre de marionnettes",
+"es": "Teatro de títeres",
+"de": "Puppentheater",
+"it": "Teatro di figura",
+"pt": "Teatro de fantoches"
+}
+},
+{
+"q": "Q40415",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "Impressionism",
+"fr": "Impressionnisme",
+"es": "Impresionismo",
+"de": "Impressionismus",
+"it": "Impressionismo",
+"pt": "Impressionismo"
+}
+},
+{
+"q": "Q25338",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "The Little Prince",
+"fr": "Le Petit Prince",
+"es": "El principito",
+"de": "Der kleine Prinz",
+"it": "Il piccolo principe",
+"pt": "Le Petit Prince"
+}
+},
+{
+"q": "Q480",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "Don Quixote",
+"fr": "Don Quichotte",
+"es": "Don Quijote de la Mancha",
+"de": "Don Quijote",
+"it": "Don Chisciotte della Mancia",
+"pt": "Dom Quixote"
+}
+},
+{
+"q": "Q180736",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "Les Misérables",
+"fr": "Les Misérables",
+"es": "Los miserables",
+"de": "Die Elenden",
+"it": "I miserabili",
+"pt": "Os Miseráveis"
+},
+"s": {
+"en": [
+"Category:Fiction about suicide"
+]
+}
+},
+{
+"q": "Q193705",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "The Nutcracker",
+"fr": "Casse-Noisette",
+"es": "El cascanueces",
+"de": "Der Nussknacker",
+"it": "Lo schiaccianoci"
+}
+},
+{
+"q": "Q199786",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "Swan Lake",
+"fr": "Le Lac des cygnes",
+"es": "El lago de los cisnes",
+"de": "Schwanensee",
+"it": "Il lago dei cigni",
+"pt": "O Lago dos Cisnes"
+},
+"s": {
+"en": [
+"Category:Ballets about suicide"
+]
+}
+},
+{
+"q": "Q12016",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "The Four Seasons (Vivaldi)",
+"fr": "Les Quatre Saisons",
+"es": "Las cuatro estaciones",
+"de": "Die vier Jahreszeiten",
+"it": "Le quattro stagioni"
+}
+},
+{
+"q": "Q83357",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "Origami",
+"fr": "Origami",
+"es": "Origami",
+"de": "Origami",
+"it": "Origami",
+"pt": "Origâmi"
+}
+},
+{
+"q": "Q6502703",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "Pinocchio",
+"fr": "Pinocchio",
+"es": "Pinocho",
+"de": "Pinocchio",
+"it": "Pinocchio",
+"pt": "Pinóquio"
+}
+},
+{
+"q": "Q92640",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "Alice's Adventures in Wonderland",
+"fr": "Les Aventures d'Alice au pays des merveilles",
+"es": "Las aventuras de Alicia en el país de las maravillas",
+"de": "Alice im Wunderland",
+"it": "Le avventure di Alice nel Paese delle Meraviglie",
+"pt": "Alice no País das Maravilhas"
+}
+},
+{
+"q": "Q11841",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "Cinderella",
+"fr": "Cendrillon",
+"es": "La Cenicienta",
+"de": "Aschenputtel",
+"it": "Cenerentola",
+"pt": "Cinderela"
+}
+},
+{
+"q": "Q744536",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "The Adventures of Tintin",
+"fr": "Les Aventures de Tintin",
+"es": "Las aventuras de Tintín",
+"de": "Tim und Struppi",
+"it": "Le avventure di Tintin",
+"pt": "As Aventuras de Tintim"
+}
+},
+{
+"q": "Q42490",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "Asterix",
+"fr": "Astérix",
+"es": "Astérix el Galo",
+"de": "Asterix",
+"it": "Asterix",
+"pt": "Asterix"
+}
+},
+{
+"q": "Q11934",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "Mickey Mouse",
+"fr": "Mickey Mouse",
+"es": "Mickey Mouse",
+"de": "Micky Maus",
+"it": "Topolino",
+"pt": "Mickey Mouse"
+}
+},
+{
+"q": "Q864",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "Pokémon",
+"fr": "Pokémon",
+"es": "Pokémon",
+"de": "Pokémon",
+"it": "Pokémon",
+"pt": "Pokémon"
+}
+},
+{
+"q": "Q4802838",
+"th": "ar",
+"tier": "h",
+"t": {
+"en": "Super Mario",
+"fr": "Super Mario",
+"es": "Super Mario",
+"de": "Super Mario",
+"it": "Super Mario",
+"pt": "Super Mario"
+}
+},
+{
+"q": "Q11768",
+"th": "hi",
+"tier": "e",
+"t": {
+"en": "Ancient Egypt",
+"fr": "Égypte antique",
+"es": "Antiguo Egipto",
+"de": "Altes Ägypten",
+"it": "Antico Egitto",
+"pt": "Antigo Egito"
+}
+},
+{
+"q": "Q2277",
+"th": "hi",
+"tier": "e",
+"t": {
+"en": "Roman Empire",
+"fr": "Empire romain",
+"es": "Imperio romano",
+"de": "Römische Kaiserzeit",
+"it": "Impero romano",
+"pt": "Império Romano"
+}
+},
+{
+"q": "Q11772",
+"th": "hi",
+"tier": "e",
+"t": {
+"en": "Ancient Greece",
+"fr": "Grèce antique",
+"es": "Antigua Grecia",
+"de": "Antikes Griechenland",
+"it": "Antica Grecia",
+"pt": "Grécia Antiga"
+}
+},
+{
+"q": "Q12554",
+"th": "hi",
+"tier": "e",
+"t": {
+"en": "Middle Ages",
+"fr": "Moyen Âge",
+"es": "Edad Media",
+"de": "Mittelalter",
+"it": "Medioevo",
+"pt": "Idade Média"
+}
+},
+{
+"q": "Q4692",
+"th": "hi",
+"tier": "e",
+"t": {
+"en": "Renaissance",
+"fr": "Renaissance",
+"es": "Renacimiento",
+"de": "Renaissance",
+"it": "Rinascimento",
+"pt": "Renascimento"
+}
+},
+{
+"q": "Q2269",
+"th": "hi",
+"tier": "e",
+"t": {
+"en": "Industrial Revolution",
+"fr": "Révolution industrielle",
+"es": "Revolución Industrial",
+"de": "Industrielle Revolution",
+"it": "Rivoluzione industriale",
+"pt": "Revolução Industrial"
+}
+},
+{
+"q": "Q12567",
+"th": "hi",
+"tier": "m",
+"t": {
+"en": "Vikings",
+"fr": "Vikings",
+"es": "Vikingo",
+"de": "Wikinger",
+"it": "Vichinghi",
+"pt": "Vikings"
+}
+},
+{
+"q": "Q37110",
+"th": "hi",
+"tier": "m",
+"t": {
+"en": "Pharaoh",
+"fr": "Pharaon",
+"es": "Faraón",
+"de": "Pharao",
+"it": "Faraone",
+"pt": "Faraó"
+}
+},
+{
+"q": "Q102083",
+"th": "hi",
+"tier": "m",
+"t": {
+"en": "Knight",
+"fr": "Chevalier (chevalerie)",
+"es": "Caballero",
+"de": "Ritter",
+"it": "Cavaliere",
+"pt": "Cavaleiro"
+}
+},
+{
+"q": "Q23413",
+"th": "hi",
+"tier": "m",
+"t": {
+"en": "Castle",
+"fr": "Château fort",
+"es": "Castillo",
+"de": "Burg",
+"it": "Castello",
+"pt": "Castelo"
+}
+},
+{
+"q": "Q38142",
+"th": "hi",
+"tier": "m",
+"t": {
+"en": "Samurai",
+"fr": "Samouraï",
+"es": "Samurái",
+"de": "Samurai",
+"it": "Samurai",
+"pt": "Samurai"
+}
+},
+{
+"q": "Q2608489",
+"th": "hi",
+"tier": "m",
+"t": {
+"en": "Aztec Empire",
+"fr": "Empire aztèque",
+"es": "Imperio azteca",
+"de": "Aztekenreich",
+"it": "Impero azteco"
+}
+},
+{
+"q": "Q28573",
+"th": "hi",
+"tier": "m",
+"t": {
+"en": "Inca Empire",
+"fr": "Empire inca",
+"es": "Imperio incaico",
+"de": "Inkareich",
+"it": "Impero inca",
+"pt": "Império Inca"
+}
+},
+{
+"q": "Q28567",
+"th": "hi",
+"tier": "m",
+"t": {
+"en": "Maya civilization",
+"fr": "Civilisation maya",
+"es": "Cultura maya",
+"de": "Maya-Zivilisation",
+"it": "Maya",
+"pt": "Civilização maia"
+}
+},
+{
+"q": "Q12544",
+"th": "hi",
+"tier": "m",
+"t": {
+"en": "Byzantine Empire",
+"fr": "Empire byzantin",
+"es": "Imperio bizantino",
+"de": "Byzantinisches Reich",
+"it": "Impero bizantino",
+"pt": "Império Bizantino"
+}
+},
+{
+"q": "Q11759",
+"th": "hi",
+"tier": "m",
+"t": {
+"en": "Stone Age",
+"fr": "Âge de la pierre",
+"es": "Edad de Piedra",
+"de": "Steinzeit",
+"it": "Età della pietra",
+"pt": "Idade da Pedra"
+}
+},
+{
+"q": "Q11761",
+"th": "hi",
+"tier": "m",
+"t": {
+"en": "Bronze Age",
+"fr": "Âge du bronze",
+"es": "Edad del Bronce",
+"de": "Bronzezeit",
+"it": "Età del bronzo",
+"pt": "Idade do Bronze"
+}
+},
+{
+"q": "Q11767",
+"th": "hi",
+"tier": "m",
+"t": {
+"en": "Mesopotamia",
+"fr": "Mésopotamie",
+"es": "Mesopotamia",
+"de": "Mesopotamien",
+"it": "Mesopotamia",
+"pt": "Mesopotâmia"
+}
+},
+{
+"q": "Q36288",
+"th": "hi",
+"tier": "m",
+"t": {
+"en": "Silk Road",
+"fr": "Route de la soie",
+"es": "Ruta de la Seda",
+"de": "Seidenstraße",
+"it": "Via della seta",
+"pt": "Rota da Seda"
+}
+},
+{
+"q": "Q133641",
+"th": "hi",
+"tier": "m",
+"t": {
+"en": "Age of Discovery",
+"fr": "Grandes découvertes",
+"es": "Era de los Descubrimientos",
+"de": "Zeitalter der Entdeckungen",
+"it": "Età delle scoperte",
+"pt": "Era dos Descobrimentos"
+}
+},
+{
+"q": "Q8409",
+"th": "hi",
+"tier": "m",
+"t": {
+"en": "Alexander the Great",
+"fr": "Alexandre le Grand",
+"es": "Alejandro Magno",
+"de": "Alexander der Große",
+"it": "Alessandro Magno",
+"pt": "Alexandre, o Grande"
+}
+},
+{
+"q": "Q489772",
+"th": "hi",
+"tier": "m",
+"t": {
+"en": "Seven Wonders of the Ancient World",
+"fr": "Sept Merveilles du monde",
+"es": "Siete maravillas del mundo antiguo",
+"de": "Weltwunder",
+"it": "Sette meraviglie del mondo",
+"pt": "Sete maravilhas do mundo"
+}
+},
+{
+"q": "Q48584",
+"th": "hi",
+"tier": "h",
+"t": {
+"en": "Rosetta Stone",
+"fr": "Pierre de Rosette",
+"es": "Piedra de Rosetta",
+"de": "Stein von Rosette",
+"it": "Stele di Rosetta",
+"pt": "Pedra de Roseta"
+}
+},
+{
+"q": "Q12154",
+"th": "hi",
+"tier": "h",
+"t": {
+"en": "Tutankhamun",
+"fr": "Toutânkhamon",
+"es": "Tutankamón",
+"de": "Tutanchamun",
+"it": "Tutankhamon",
+"pt": "Tutancâmon"
+}
+},
+{
+"q": "Q47672",
+"th": "hi",
+"tier": "h",
+"t": {
+"en": "Terracotta Army",
+"fr": "Armée de terre cuite",
+"es": "Guerreros de terracota",
+"de": "Mausoleum Qin Shihuangdis",
+"it": "Esercito di terracotta",
+"pt": "Exército de terracota"
+}
+},
+{
+"q": "Q43332",
+"th": "hi",
+"tier": "h",
+"t": {
+"en": "Pompeii",
+"fr": "Pompéi",
+"es": "Pompeya",
+"de": "Pompeji",
+"it": "Pompei (città antica)",
+"pt": "Pompeia"
+}
+},
+{
+"q": "Q50193",
+"th": "hi",
+"tier": "h",
+"t": {
+"en": "Trojan Horse",
+"fr": "Cheval de Troie",
+"es": "Caballo de Troya",
+"de": "Trojanisches Pferd",
+"it": "Cavallo di Troia",
+"pt": "Cavalo de Troia"
+}
+},
+{
+"q": "Q41931",
+"th": "hi",
+"tier": "h",
+"t": {
+"en": "Hanging Gardens of Babylon",
+"fr": "Jardins suspendus de Babylone",
+"es": "Jardines Colgantes de Babilonia",
+"de": "Hängende Gärten der Semiramis",
+"it": "Giardini pensili di Babilonia",
+"pt": "Jardins Suspensos da Babilónia"
+}
+},
+{
+"q": "Q435",
+"th": "hi",
+"tier": "h",
+"t": {
+"en": "Library of Alexandria",
+"fr": "Bibliothèque d'Alexandrie",
+"es": "Biblioteca de Alejandría",
+"de": "Bibliothek von Alexandria",
+"it": "Biblioteca di Alessandria",
+"pt": "Biblioteca de Alexandria"
+}
+},
+{
+"q": "Q12519",
+"th": "hi",
+"tier": "h",
+"t": {
+"en": "Magna Carta",
+"fr": "Magna Carta",
+"es": "Carta Magna",
+"de": "Magna Carta",
+"it": "Magna Carta",
+"pt": "Magna Carta"
+}
+},
+{
+"q": "Q187483",
+"th": "hi",
+"tier": "h",
+"t": {
+"en": "Bayeux Tapestry",
+"fr": "Tapisserie de Bayeux",
+"es": "Tapiz de Bayeux",
+"de": "Teppich von Bayeux",
+"it": "Arazzo di Bayeux",
+"pt": "Tapeçaria de Bayeux"
+}
+},
+{
+"q": "Q43244",
+"th": "hi",
+"tier": "h",
+"t": {
+"en": "Lighthouse of Alexandria",
+"fr": "Phare d'Alexandrie",
+"es": "Faro de Alejandría",
+"de": "Pharos von Alexandria",
+"it": "Faro di Alessandria",
+"pt": "Farol de Alexandria"
+}
+},
+{
+"q": "Q41553",
+"th": "hi",
+"tier": "h",
+"t": {
+"en": "Colossus of Rhodes",
+"fr": "Colosse de Rhodes",
+"es": "Coloso de Rodas",
+"de": "Koloss von Rhodos",
+"it": "Colosso di Rodi",
+"pt": "Colosso de Rodes"
+}
+},
+{
+"q": "Q25173",
+"th": "hi",
+"tier": "h",
+"t": {
+"en": "Titanic",
+"fr": "Titanic",
+"es": "RMS Titanic",
+"de": "Titanic (Schiff)",
+"it": "RMS Titanic",
+"pt": "RMS Titanic"
+}
+},
+{
+"q": "Q187093",
+"th": "hi",
+"tier": "h",
+"t": {
+"en": "Mayflower",
+"fr": "Mayflower",
+"es": "Mayflower",
+"de": "Mayflower",
+"it": "Mayflower"
+}
+},
+{
+"q": "Q132659",
+"th": "hi",
+"tier": "h",
+"t": {
+"en": "Egyptian hieroglyphs",
+"fr": "Écriture hiéroglyphique égyptienne",
+"es": "Jeroglíficos egipcios",
+"de": "Ägyptische Hieroglyphen",
+"it": "Geroglifici egizi",
+"pt": "Hieróglifos egípcios"
+}
+},
+{
+"q": "Q401",
+"th": "hi",
+"tier": "h",
+"t": {
+"en": "Cuneiform",
+"fr": "Écriture cunéiforme",
+"es": "Escritura cuneiforme",
+"de": "Keilschrift",
+"it": "Scrittura cuneiforme",
+"pt": "Escrita cuneiforme"
+}
+},
+{
+"q": "Q93304",
+"th": "hi",
+"tier": "h",
+"t": {
+"en": "Code of Hammurabi",
+"fr": "Code de Hammurabi",
+"es": "Código de Hammurabi",
+"de": "Codex Hammurapi",
+"it": "Codice di Hammurabi",
+"pt": "Código de Hamurabi"
+}
+},
+{
+"q": "Q3044",
+"th": "hi",
+"tier": "h",
+"t": {
+"en": "Charlemagne",
+"fr": "Charlemagne",
+"es": "Carlomagno",
+"de": "Karl der Große",
+"it": "Carlo Magno",
+"pt": "Carlos Magno"
+}
+},
+{
+"q": "Q90",
+"th": "pl",
+"tier": "e",
+"t": {
+"en": "Paris",
+"fr": "Paris",
+"es": "París",
+"de": "Paris",
+"it": "Parigi",
+"pt": "Paris"
+}
+},
+{
+"q": "Q84",
+"th": "pl",
+"tier": "e",
+"t": {
+"en": "London",
+"fr": "Londres",
+"es": "Londres",
+"de": "London",
+"it": "Londra",
+"pt": "Londres"
+}
+},
+{
+"q": "Q220",
+"th": "pl",
+"tier": "e",
+"t": {
+"en": "Rome",
+"fr": "Rome",
+"es": "Roma",
+"de": "Rom",
+"it": "Roma",
+"pt": "Roma"
+}
+},
+{
+"q": "Q60",
+"th": "pl",
+"tier": "e",
+"t": {
+"en": "New York City",
+"fr": "New York",
+"es": "Nueva York",
+"de": "New York City",
+"it": "New York",
+"pt": "Nova Iorque"
+}
+},
+{
+"q": "Q1490",
+"th": "pl",
+"tier": "e",
+"t": {
+"en": "Tokyo",
+"fr": "Tokyo",
+"es": "Tokio",
+"de": "Präfektur Tokio",
+"it": "Tokyo",
+"pt": "Tóquio"
+}
+},
+{
+"q": "Q46",
+"th": "pl",
+"tier": "e",
+"t": {
+"en": "Europe",
+"fr": "Europe",
+"es": "Europa",
+"de": "Europa",
+"it": "Europa",
+"pt": "Europa"
+}
+},
+{
+"q": "Q15",
+"th": "pl",
+"tier": "e",
+"t": {
+"en": "Africa",
+"fr": "Afrique",
+"es": "África",
+"de": "Afrika",
+"it": "Africa",
+"pt": "África"
+}
+},
+{
+"q": "Q48",
+"th": "pl",
+"tier": "e",
+"t": {
+"en": "Asia",
+"fr": "Asie",
+"es": "Asia",
+"de": "Asien",
+"it": "Asia",
+"pt": "Ásia"
+}
+},
+{
+"q": "Q49",
+"th": "pl",
+"tier": "e",
+"t": {
+"en": "North America",
+"fr": "Amérique du Nord",
+"es": "América del Norte",
+"de": "Nordamerika",
+"it": "America del Nord",
+"pt": "América do Norte"
+}
+},
+{
+"q": "Q18",
+"th": "pl",
+"tier": "e",
+"t": {
+"en": "South America",
+"fr": "Amérique du Sud",
+"es": "América del Sur",
+"de": "Südamerika",
+"it": "America meridionale",
+"pt": "América do Sul"
+}
+},
+{
+"q": "Q51",
+"th": "pl",
+"tier": "e",
+"t": {
+"en": "Antarctica",
+"fr": "Antarctique",
+"es": "Antártida",
+"de": "Antarktika",
+"it": "Antartide",
+"pt": "Antártida"
+}
+},
+{
+"q": "Q25322",
+"th": "pl",
+"tier": "e",
+"t": {
+"en": "Arctic",
+"fr": "Arctique",
+"es": "Ártico",
+"de": "Arktis",
+"it": "Artide",
+"pt": "Ártico"
+}
+},
+{
+"q": "Q64",
+"th": "pl",
+"tier": "e",
+"t": {
+"en": "Berlin",
+"fr": "Berlin",
+"es": "Berlín",
+"de": "Berlin",
+"it": "Berlino",
+"pt": "Berlim"
+},
+"s": {
+"en": [
+"Category:Holocaust locations in Germany"
+]
+}
+},
+{
+"q": "Q2807",
+"th": "pl",
+"tier": "e",
+"t": {
+"en": "Madrid",
+"fr": "Madrid",
+"es": "Madrid",
+"de": "Madrid",
+"it": "Madrid",
+"pt": "Madrid"
+}
+},
+{
+"q": "Q597",
+"th": "pl",
+"tier": "e",
+"t": {
+"en": "Lisbon",
+"fr": "Lisbonne",
+"es": "Lisboa",
+"de": "Lissabon",
+"it": "Lisbona",
+"pt": "Lisboa"
+}
+},
+{
+"q": "Q243",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Eiffel Tower",
+"fr": "Tour Eiffel",
+"es": "Torre Eiffel",
+"de": "Eiffelturm",
+"it": "Torre Eiffel",
+"pt": "Torre Eiffel"
+}
+},
+{
+"q": "Q12501",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Great Wall of China",
+"fr": "Grande Muraille",
+"es": "Gran Muralla china",
+"de": "Chinesische Mauer",
+"it": "Grande muraglia cinese",
+"pt": "Grande Muralha da China"
+}
+},
+{
+"q": "Q9202",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Statue of Liberty",
+"fr": "Statue de la Liberté",
+"es": "Estatua de la Libertad",
+"de": "Freiheitsstatue",
+"it": "Statua della Libertà",
+"pt": "Estátua da Liberdade"
+}
+},
+{
+"q": "Q10285",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Colosseum",
+"fr": "Colisée",
+"es": "Coliseo",
+"de": "Kolosseum",
+"it": "Colosseo",
+"pt": "Coliseu"
+}
+},
+{
+"q": "Q12508",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Giza pyramid complex",
+"fr": "Pyramides de Gizeh",
+"es": "Necrópolis de Guiza",
+"de": "Pyramiden von Gizeh"
+}
+},
+{
+"q": "Q9141",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Taj Mahal",
+"fr": "Taj Mahal",
+"es": "Taj Mahal",
+"de": "Taj Mahal",
+"it": "Taj Mahal",
+"pt": "Taj Mahal"
+}
+},
+{
+"q": "Q41225",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Big Ben",
+"fr": "Big Ben",
+"es": "Big Ben",
+"de": "Big Ben",
+"it": "Big Ben",
+"pt": "Big Ben"
+}
+},
+{
+"q": "Q19675",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Louvre",
+"fr": "Musée du Louvre",
+"es": "Museo del Louvre",
+"de": "Louvre",
+"it": "Museo del Louvre",
+"pt": "Museu do Louvre"
+}
+},
+{
+"q": "Q641",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Venice",
+"fr": "Venise",
+"es": "Venecia",
+"de": "Venedig",
+"it": "Venezia",
+"pt": "Veneza"
+}
+},
+{
+"q": "Q39054",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Leaning Tower of Pisa",
+"fr": "Tour de Pise",
+"es": "Torre de Pisa",
+"de": "Schiefer Turm von Pisa",
+"it": "Torre di Pisa",
+"pt": "Torre de Pisa"
+}
+},
+{
+"q": "Q45178",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Sydney Opera House",
+"fr": "Opéra de Sydney",
+"es": "Ópera de Sídney",
+"de": "Sydney Opera House",
+"it": "Teatro dell'Opera di Sydney",
+"pt": "Ópera de Sydney"
+}
+},
+{
+"q": "Q44440",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Golden Gate Bridge",
+"fr": "Pont du Golden Gate",
+"es": "Puente Golden Gate",
+"de": "Golden Gate Bridge",
+"it": "Golden Gate Bridge",
+"pt": "Ponte Golden Gate"
+}
+},
+{
+"q": "Q676203",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Machu Picchu",
+"fr": "Machu Picchu",
+"es": "Machu Picchu",
+"de": "Machu Picchu",
+"it": "Machu Picchu",
+"pt": "Machu Picchu"
+}
+},
+{
+"q": "Q39671",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Stonehenge",
+"fr": "Stonehenge",
+"es": "Stonehenge",
+"de": "Stonehenge",
+"it": "Stonehenge",
+"pt": "Stonehenge"
+}
+},
+{
+"q": "Q131013",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Acropolis of Athens",
+"fr": "Acropole d'Athènes",
+"es": "Acrópolis de Atenas",
+"de": "Akropolis (Athen)",
+"it": "Acropoli di Atene",
+"pt": "Acrópole de Atenas"
+}
+},
+{
+"q": "Q10288",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Parthenon",
+"fr": "Parthénon",
+"es": "Partenón",
+"de": "Parthenon",
+"it": "Partenone",
+"pt": "Partenon"
+}
+},
+{
+"q": "Q2981",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Notre-Dame de Paris",
+"fr": "Cathédrale Notre-Dame de Paris",
+"es": "Catedral de Notre Dame de París",
+"de": "Kathedrale Notre-Dame de Paris",
+"it": "Cattedrale di Notre-Dame",
+"pt": "Catedral de Notre-Dame de Paris"
+}
+},
+{
+"q": "Q48435",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Sagrada Família",
+"fr": "Sagrada Família",
+"es": "Templo Expiatorio de la Sagrada Familia",
+"de": "Sagrada Família",
+"it": "Sagrada Família",
+"pt": "Templo Expiatório da Sagrada Família"
+}
+},
+{
+"q": "Q42182",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Buckingham Palace",
+"fr": "Palais de Buckingham",
+"es": "Palacio de Buckingham",
+"de": "Buckingham Palace",
+"it": "Buckingham Palace",
+"pt": "Palácio de Buckingham"
+}
+},
+{
+"q": "Q11259",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Times Square",
+"fr": "Times Square",
+"es": "Times Square",
+"de": "Times Square",
+"it": "Times Square",
+"pt": "Times Square"
+}
+},
+{
+"q": "Q34006",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Hollywood, Los Angeles",
+"fr": "Hollywood",
+"es": "Hollywood",
+"de": "Hollywood",
+"it": "Hollywood",
+"pt": "Hollywood"
+}
+},
+{
+"q": "Q8678",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Rio de Janeiro",
+"fr": "Rio de Janeiro",
+"es": "Río de Janeiro",
+"de": "Rio de Janeiro",
+"it": "Rio de Janeiro",
+"pt": "Rio de Janeiro"
+}
+},
+{
+"q": "Q727",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Amsterdam",
+"fr": "Amsterdam",
+"es": "Ámsterdam",
+"de": "Amsterdam",
+"it": "Amsterdam",
+"pt": "Amesterdão"
+},
+"s": {
+"fr": [
+"Catégorie:Lieu d'exécution de la Shoah aux Pays-Bas"
+]
+}
+},
+{
+"q": "Q1492",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Barcelona",
+"fr": "Barcelone",
+"es": "Barcelona",
+"de": "Barcelona",
+"it": "Barcellona",
+"pt": "Barcelona"
+}
+},
+{
+"q": "Q1741",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Vienna",
+"fr": "Vienne (Autriche)",
+"es": "Viena",
+"de": "Wien",
+"it": "Vienna",
+"pt": "Viena"
+}
+},
+{
+"q": "Q1085",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Prague",
+"fr": "Prague",
+"es": "Praga",
+"de": "Prag",
+"it": "Praga",
+"pt": "Praga"
+}
+},
+{
+"q": "Q406",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Istanbul",
+"fr": "Istanbul",
+"es": "Estambul",
+"de": "Istanbul",
+"it": "Istanbul",
+"pt": "Istambul"
+}
+},
+{
+"q": "Q85",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Cairo",
+"fr": "Le Caire",
+"es": "El Cairo",
+"de": "Kairo",
+"it": "Il Cairo",
+"pt": "Cairo"
+}
+},
+{
+"q": "Q956",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Beijing",
+"fr": "Pékin",
+"es": "Pekín",
+"de": "Peking",
+"it": "Pechino",
+"pt": "Pequim"
+}
+},
+{
+"q": "Q3130",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Sydney",
+"fr": "Sydney",
+"es": "Sídney",
+"de": "Sydney",
+"it": "Sydney",
+"pt": "Sydney"
+}
+},
+{
+"q": "Q1489",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Mexico City",
+"fr": "Mexico",
+"es": "Ciudad de México",
+"de": "Mexiko-Stadt",
+"it": "Città del Messico",
+"pt": "Cidade do México"
+}
+},
+{
+"q": "Q1486",
+"th": "pl",
+"tier": "m",
+"t": {
+"en": "Buenos Aires",
+"fr": "Buenos Aires",
+"es": "Buenos Aires",
+"de": "Buenos Aires",
+"it": "Buenos Aires",
+"pt": "Buenos Aires"
+}
+},
+{
+"q": "Q20350",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Moai",
+"fr": "Moaï",
+"es": "Moái",
+"de": "Moai",
+"it": "Moai",
+"pt": "Moai"
+}
+},
+{
+"q": "Q43473",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Angkor Wat",
+"fr": "Angkor Vat",
+"es": "Angkor Wat",
+"de": "Angkor Wat",
+"it": "Angkor Wat",
+"pt": "Angkor Wat"
+}
+},
+{
+"q": "Q5788",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Petra",
+"fr": "Pétra",
+"es": "Petra",
+"de": "Petra (Jordanien)",
+"it": "Petra (Giordania)",
+"pt": "Petra"
+}
+},
+{
+"q": "Q5859",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Chichen Itza",
+"fr": "Chichén Itzá",
+"es": "Chichén Itzá",
+"de": "Chichén Itzá",
+"it": "Chichén Itzá",
+"pt": "Chichén Itzá"
+}
+},
+{
+"q": "Q4152",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Neuschwanstein Castle",
+"fr": "Château de Neuschwanstein",
+"es": "Neuschwanstein",
+"de": "Schloss Neuschwanstein",
+"it": "Castello di Neuschwanstein",
+"pt": "Castelo de Neuschwanstein"
+}
+},
+{
+"q": "Q20892",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Mont-Saint-Michel",
+"fr": "Le Mont-Saint-Michel",
+"es": "Monte Saint-Michel (comuna)",
+"de": "Le Mont-Saint-Michel",
+"it": "Le Mont-Saint-Michel",
+"pt": "Monte Saint-Michel"
+}
+},
+{
+"q": "Q47476",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Alhambra",
+"fr": "Alhambra (Grenade)",
+"es": "Alhambra",
+"de": "Alhambra",
+"it": "Alhambra",
+"pt": "Alhambra"
+}
+},
+{
+"q": "Q2946",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Palace of Versailles",
+"fr": "Château de Versailles",
+"es": "Palacio de Versalles",
+"de": "Schloss Versailles",
+"it": "Reggia di Versailles",
+"pt": "Palácio de Versalhes"
+}
+},
+{
+"q": "Q83125",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Tower Bridge",
+"fr": "Tower Bridge",
+"es": "Puente de la Torre",
+"de": "Tower Bridge",
+"it": "Tower Bridge",
+"pt": "Ponte da Torre"
+}
+},
+{
+"q": "Q82425",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Brandenburg Gate",
+"fr": "Porte de Brandebourg",
+"es": "Puerta de Brandeburgo",
+"de": "Brandenburger Tor",
+"it": "Porta di Brandeburgo",
+"pt": "Portão de Brandemburgo"
+}
+},
+{
+"q": "Q64436",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Arc de Triomphe",
+"fr": "Arc de triomphe de l'Étoile",
+"es": "Arco de Triunfo de París",
+"de": "Arc de Triomphe de l’Étoile",
+"it": "Arco di Trionfo (Parigi)",
+"pt": "Arco do Triunfo (França)"
+}
+},
+{
+"q": "Q12495",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Burj Khalifa",
+"fr": "Burj Khalifa",
+"es": "Burj Khalifa",
+"de": "Burj Khalifa",
+"it": "Burj Khalifa",
+"pt": "Burj Khalifa"
+}
+},
+{
+"q": "Q9188",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Empire State Building",
+"fr": "Empire State Building",
+"es": "Empire State Building",
+"de": "Empire State Building",
+"it": "Empire State Building",
+"pt": "Empire State Building"
+}
+},
+{
+"q": "Q80290",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Forbidden City",
+"fr": "Cité interdite",
+"es": "Ciudad Prohibida",
+"de": "Verbotene Stadt",
+"it": "Città Proibita",
+"pt": "Cidade Proibida"
+}
+},
+{
+"q": "Q130958",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Great Sphinx of Giza",
+"fr": "Sphinx de Gizeh",
+"es": "Gran Esfinge de Guiza",
+"de": "Große Sphinx von Gizeh",
+"it": "Grande Sfinge di Giza",
+"pt": "Grande Esfinge de Gizé"
+}
+},
+{
+"q": "Q185382",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Trevi Fountain",
+"fr": "Fontaine de Trevi",
+"es": "Fontana di Trevi",
+"de": "Trevi-Brunnen",
+"it": "Fontana di Trevi",
+"pt": "Fontana di Trevi"
+}
+},
+{
+"q": "Q180901",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Atomium",
+"fr": "Atomium",
+"es": "Atomium",
+"de": "Atomium"
+}
+},
+{
+"q": "Q1374",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Matterhorn",
+"fr": "Cervin",
+"es": "Cervino",
+"de": "Matterhorn",
+"it": "Cervino",
+"pt": "Matterhorn"
+}
+},
+{
+"q": "Q583",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Mont Blanc",
+"fr": "Mont Blanc",
+"es": "Mont Blanc",
+"de": "Mont Blanc",
+"it": "Monte Bianco",
+"pt": "Monte Branco"
+}
+},
+{
+"q": "Q7296",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Mount Kilimanjaro",
+"fr": "Kilimandjaro",
+"es": "Kilimanjaro",
+"de": "Kilimandscharo",
+"it": "Kilimangiaro",
+"pt": "Quilimanjaro"
+}
+},
+{
+"q": "Q38095",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Galápagos Islands",
+"fr": "Îles Galápagos",
+"es": "Islas Galápagos",
+"de": "Galapagosinseln",
+"it": "Galápagos",
+"pt": "Galápagos"
+}
+},
+{
+"q": "Q33910",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Uluru",
+"fr": "Uluru/Ayers Rock",
+"es": "Uluru",
+"de": "Uluru",
+"it": "Uluṟu",
+"pt": "Uluru"
+}
+},
+{
+"q": "Q5513",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Lake Baikal",
+"fr": "Lac Baïkal",
+"es": "Lago Baikal",
+"de": "Baikalsee",
+"it": "Lago Bajkal",
+"pt": "Lago Baical"
+}
+},
+{
+"q": "Q43278",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Victoria Falls",
+"fr": "Chutes Victoria",
+"es": "Cataratas Victoria",
+"de": "Victoriafälle",
+"it": "Cascate Vittoria",
+"pt": "Cataratas de Vitória"
+}
+},
+{
+"q": "Q36332",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Iguazu Falls",
+"fr": "Chutes d'Iguazú",
+"es": "Cataratas del Iguazú",
+"de": "Iguazú-Wasserfälle",
+"pt": "Cataratas do Iguaçu"
+}
+},
+{
+"q": "Q351",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Yellowstone National Park",
+"fr": "Parc national de Yellowstone",
+"es": "Parque nacional de Yellowstone",
+"de": "Yellowstone-Nationalpark",
+"it": "Parco nazionale di Yellowstone",
+"pt": "Parque Nacional de Yellowstone"
+}
+},
+{
+"q": "Q14452",
+"th": "pl",
+"tier": "h",
+"t": {
+"en": "Easter Island",
+"fr": "Île de Pâques",
+"es": "Isla de Pascua",
+"de": "Osterinsel",
+"it": "Isola di Pasqua",
+"pt": "Ilha de Páscoa"
+}
+},
+{
+"q": "Q937",
+"th": "pe",
+"tier": "m",
+"t": {
+"en": "Albert Einstein",
+"fr": "Albert Einstein",
+"es": "Albert Einstein",
+"de": "Albert Einstein",
+"it": "Albert Einstein",
+"pt": "Albert Einstein"
+},
+"s": {
+"en": [
+"Category:Emigrants from Nazi Germany to the United States",
+"Category:Jewish emigrants from Nazi Germany to the United States"
+]
+}
+},
+{
+"q": "Q935",
+"th": "pe",
+"tier": "m",
+"t": {
+"en": "Isaac Newton",
+"fr": "Isaac Newton",
+"es": "Isaac Newton",
+"de": "Isaac Newton",
+"it": "Isaac Newton",
+"pt": "Isaac Newton"
+}
+},
+{
+"q": "Q7186",
+"th": "pe",
+"tier": "m",
+"t": {
+"en": "Marie Curie",
+"fr": "Marie Curie",
+"es": "Marie Curie",
+"de": "Marie Curie",
+"it": "Marie Curie",
+"pt": "Marie Curie"
+},
+"s": {
+"en": [
+"Category:Inventors killed by their own invention"
+]
+}
+},
+{
+"q": "Q762",
+"th": "pe",
+"tier": "m",
+"t": {
+"en": "Leonardo da Vinci",
+"fr": "Léonard de Vinci",
+"es": "Leonardo da Vinci",
+"de": "Leonardo da Vinci",
+"it": "Leonardo da Vinci",
+"pt": "Leonardo da Vinci"
+}
+},
+{
+"q": "Q254",
+"th": "pe",
+"tier": "m",
+"t": {
+"en": "Wolfgang Amadeus Mozart",
+"fr": "Wolfgang Amadeus Mozart",
+"es": "Wolfgang Amadeus Mozart",
+"de": "Wolfgang Amadeus Mozart",
+"it": "Wolfgang Amadeus Mozart",
+"pt": "Wolfgang Amadeus Mozart"
+}
+},
+{
+"q": "Q255",
+"th": "pe",
+"tier": "m",
+"t": {
+"en": "Ludwig van Beethoven",
+"fr": "Ludwig van Beethoven",
+"es": "Ludwig van Beethoven",
+"de": "Ludwig van Beethoven",
+"it": "Ludwig van Beethoven",
+"pt": "Ludwig van Beethoven"
+}
+},
+{
+"q": "Q692",
+"th": "pe",
+"tier": "m",
+"t": {
+"en": "William Shakespeare",
+"fr": "William Shakespeare",
+"es": "William Shakespeare",
+"de": "William Shakespeare",
+"it": "William Shakespeare",
+"pt": "William Shakespeare"
+}
+},
+{
+"q": "Q1035",
+"th": "pe",
+"tier": "m",
+"t": {
+"en": "Charles Darwin",
+"fr": "Charles Darwin",
+"es": "Charles Darwin",
+"de": "Charles Darwin",
+"it": "Charles Darwin",
+"pt": "Charles Darwin"
+}
+},
+{
+"q": "Q307",
+"th": "pe",
+"tier": "m",
+"t": {
+"en": "Galileo Galilei",
+"fr": "Galilée (savant)",
+"es": "Galileo Galilei",
+"de": "Galileo Galilei",
+"it": "Galileo Galilei",
+"pt": "Galileu Galilei"
+}
+},
+{
+"q": "Q5582",
+"th": "pe",
+"tier": "m",
+"t": {
+"en": "Vincent van Gogh",
+"fr": "Vincent van Gogh",
+"es": "Vincent van Gogh",
+"de": "Vincent van Gogh",
+"it": "Vincent van Gogh",
+"pt": "Vincent van Gogh"
+},
+"s": {
+"en": [
+"Category:1890 suicides",
+"Category:Artists who died by suicide",
+"Category:Male suicides",
+"Category:Suicides by firearm in France"
+],
+"fr": [
+"Catégorie:Peintre suicidé",
+"Catégorie:Suicide par arme à feu en France"
+],
+"es": [
+"Categoría:Artistas que cometieron suicidio",
+"Categoría:Suicidas de los Países Bajos"
+],
+"it": [
+"Categoria:Suicidi per arma da fuoco"
+],
+"pt": [
+"Categoria:Suicidas dos Países Baixos"
+]
+}
+},
+{
+"q": "Q5593",
+"th": "pe",
+"tier": "m",
+"t": {
+"en": "Pablo Picasso",
+"fr": "Pablo Picasso",
+"es": "Pablo Picasso",
+"de": "Pablo Picasso",
+"it": "Pablo Picasso",
+"pt": "Pablo Picasso"
+}
+},
+{
+"q": "Q635",
+"th": "pe",
+"tier": "m",
+"t": {
+"en": "Cleopatra",
+"fr": "Cléopâtre VII",
+"es": "Cleopatra",
+"de": "Kleopatra VII.",
+"it": "Cleopatra",
+"pt": "Cleópatra"
+},
+"s": {
+"en": [
+"Category:Ancient suicides",
+"Category:Female suicides",
+"Category:Suicides by poison",
+"Category:Suicides in Egypt"
+],
+"fr": [
+"Catégorie:Suicide par empoisonnement en Égypte"
+],
+"es": [
+"Categoría:Políticos que cometieron suicidio",
+"Categoría:Suicidas de Egipto",
+"Categoría:Suicidas en la Antigüedad",
+"Categoría:Suicidas por envenenamiento",
+"Categoría:Suicidios femeninos"
+],
+"it": [
+"Categoria:Suicidi per avvelenamento"
+],
+"pt": [
+"Categoria:Monarcas suicidas",
+"Categoria:Suicidas do Egito"
+]
+}
+},
+{
+"q": "Q1048",
+"th": "pe",
+"tier": "m",
+"t": {
+"en": "Julius Caesar",
+"fr": "Jules César",
+"es": "Julio César",
+"de": "Gaius Iulius Caesar",
+"it": "Gaio Giulio Cesare",
+"pt": "Júlio César"
+},
+"s": {
+"en": [
+"Category:Ancient assassinated people",
+"Category:Assassinated ancient Roman politicians",
+"Category:Assassinated heads of state in Europe",
+"Category:Assassinated military personnel"
+],
+"fr": [
+"Catégorie:Assassinat par arme blanche",
+"Catégorie:Mort assassiné en Italie",
+"Catégorie:Personnalité politique romaine assassinée",
+"Catégorie:Écrivain assassiné"
+],
+"es": [
+"Categoría:Escritores asesinados",
+"Categoría:Políticos asesinados de la Antigua Roma"
+],
+"it": [
+"Categoria:Capi di Stato assassinati"
+],
+"pt": [
+"Categoria:Políticos assassinados",
+"Categoria:Romanos antigos assassinados"
+]
+}
+},
+{
+"q": "Q5592",
+"th": "pe",
+"tier": "m",
+"t": {
+"en": "Michelangelo",
+"fr": "Michel-Ange",
+"es": "Miguel Ángel",
+"de": "Michelangelo",
+"it": "Michelangelo Buonarroti",
+"pt": "Michelangelo"
+},
+"s": {
+"es": [
+"Categoría:Pintores de desnudos de Italia"
+]
+}
+},
+{
+"q": "Q7322",
+"th": "pe",
+"tier": "m",
+"t": {
+"en": "Christopher Columbus",
+"fr": "Christophe Colomb",
+"es": "Cristóbal Colón",
+"de": "Christoph Kolumbus",
+"it": "Cristoforo Colombo",
+"pt": "Cristóvão Colombo"
+},
+"s": {
+"en": [
+"Category:Perpetrators of Indigenous genocides in North America"
+]
+}
+},
+{
+"q": "Q5588",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Frida Kahlo",
+"fr": "Frida Kahlo",
+"es": "Frida Kahlo",
+"de": "Frida Kahlo",
+"it": "Frida Kahlo",
+"pt": "Frida Kahlo"
+}
+},
+{
+"q": "Q9036",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Nikola Tesla",
+"fr": "Nikola Tesla",
+"es": "Nikola Tesla",
+"de": "Nikola Tesla",
+"it": "Nikola Tesla",
+"pt": "Nikola Tesla"
+}
+},
+{
+"q": "Q8743",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Thomas Edison",
+"fr": "Thomas Edison",
+"es": "Thomas Alva Edison",
+"de": "Thomas Alva Edison",
+"it": "Thomas Edison",
+"pt": "Thomas Edison"
+}
+},
+{
+"q": "Q7259",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Ada Lovelace",
+"fr": "Ada Lovelace",
+"es": "Ada Lovelace",
+"de": "Ada Lovelace",
+"it": "Ada Lovelace",
+"pt": "Ada Lovelace"
+}
+},
+{
+"q": "Q1615",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Neil Armstrong",
+"fr": "Neil Armstrong",
+"es": "Neil Armstrong",
+"de": "Neil Armstrong",
+"it": "Neil Armstrong",
+"pt": "Neil Armstrong"
+}
+},
+{
+"q": "Q7327",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Yuri Gagarin",
+"fr": "Youri Gagarine",
+"es": "Yuri Gagarin",
+"de": "Juri Alexejewitsch Gagarin",
+"it": "Jurij Gagarin",
+"pt": "Iuri Gagarin"
+},
+"s": {
+"en": [
+"Category:Aviators killed in aviation accidents or incidents"
+]
+}
+},
+{
+"q": "Q3355",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Amelia Earhart",
+"fr": "Amelia Earhart",
+"es": "Amelia Earhart",
+"de": "Amelia Earhart",
+"it": "Amelia Earhart",
+"pt": "Amelia Earhart"
+}
+},
+{
+"q": "Q33977",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Jules Verne",
+"fr": "Jules Verne",
+"es": "Julio Verne",
+"de": "Jules Verne",
+"it": "Jules Verne",
+"pt": "Júlio Verne"
+}
+},
+{
+"q": "Q535",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Victor Hugo",
+"fr": "Victor Hugo",
+"es": "Victor Hugo",
+"de": "Victor Hugo",
+"it": "Victor Hugo",
+"pt": "Victor Hugo"
+}
+},
+{
+"q": "Q5682",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Miguel de Cervantes",
+"fr": "Miguel de Cervantes",
+"es": "Miguel de Cervantes",
+"de": "Miguel de Cervantes",
+"it": "Miguel de Cervantes",
+"pt": "Miguel de Cervantes"
+}
+},
+{
+"q": "Q1067",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Dante Alighieri",
+"fr": "Dante Alighieri",
+"es": "Dante Alighieri",
+"de": "Dante Alighieri",
+"it": "Dante Alighieri",
+"pt": "Dante Alighieri"
+}
+},
+{
+"q": "Q1339",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Johann Sebastian Bach",
+"fr": "Jean-Sébastien Bach",
+"es": "Johann Sebastian Bach",
+"de": "Johann Sebastian Bach",
+"it": "Johann Sebastian Bach",
+"pt": "Johann Sebastian Bach"
+}
+},
+{
+"q": "Q296",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Claude Monet",
+"fr": "Claude Monet",
+"es": "Claude Monet",
+"de": "Claude Monet",
+"it": "Claude Monet",
+"pt": "Claude Monet"
+}
+},
+{
+"q": "Q6101",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Marco Polo",
+"fr": "Marco Polo",
+"es": "Marco Polo",
+"de": "Marco Polo",
+"it": "Marco Polo",
+"pt": "Marco Polo"
+}
+},
+{
+"q": "Q529",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Louis Pasteur",
+"fr": "Louis Pasteur",
+"es": "Louis Pasteur",
+"de": "Louis Pasteur",
+"it": "Louis Pasteur",
+"pt": "Louis Pasteur"
+}
+},
+{
+"q": "Q36322",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Jane Austen",
+"fr": "Jane Austen",
+"es": "Jane Austen",
+"de": "Jane Austen",
+"it": "Jane Austen",
+"pt": "Jane Austen"
+}
+},
+{
+"q": "Q5673",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Hans Christian Andersen",
+"fr": "Hans Christian Andersen",
+"es": "Hans Christian Andersen",
+"de": "Hans Christian Andersen",
+"it": "Hans Christian Andersen",
+"pt": "Hans Christian Andersen"
+}
+},
+{
+"q": "Q8704",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Walt Disney",
+"fr": "Walt Disney",
+"es": "Walt Disney",
+"de": "Walt Disney",
+"it": "Walt Disney",
+"pt": "Walt Disney"
+}
+},
+{
+"q": "Q882",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Charlie Chaplin",
+"fr": "Charlie Chaplin",
+"es": "Charles Chaplin",
+"de": "Charlie Chaplin",
+"it": "Charlie Chaplin",
+"pt": "Charlie Chaplin"
+}
+},
+{
+"q": "Q93182",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Louis Braille",
+"fr": "Louis Braille",
+"es": "Louis Braille",
+"de": "Louis Braille",
+"it": "Louis Braille",
+"pt": "Louis Braille"
+}
+},
+{
+"q": "Q20882",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Gustave Eiffel",
+"fr": "Gustave Eiffel",
+"es": "Gustave Eiffel",
+"de": "Gustave Eiffel",
+"it": "Gustave Eiffel",
+"pt": "Gustave Eiffel"
+}
+},
+{
+"q": "Q34286",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Alexander Graham Bell",
+"fr": "Alexander Graham Bell",
+"es": "Alexander Graham Bell",
+"de": "Alexander Graham Bell",
+"it": "Alexander Graham Bell",
+"pt": "Alexander Graham Bell"
+}
+},
+{
+"q": "Q35820",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Wright brothers",
+"fr": "Orville et Wilbur Wright",
+"es": "Hermanos Wright",
+"de": "Brüder Wright",
+"it": "Fratelli Wright",
+"pt": "Irmãos Wright"
+}
+},
+{
+"q": "Q17714",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Stephen Hawking",
+"fr": "Stephen Hawking",
+"es": "Stephen Hawking",
+"de": "Stephen Hawking",
+"it": "Stephen Hawking",
+"pt": "Stephen Hawking"
+}
+},
+{
+"q": "Q7474",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Rosalind Franklin",
+"fr": "Rosalind Franklin",
+"es": "Rosalind Franklin",
+"de": "Rosalind Franklin",
+"it": "Rosalind Franklin",
+"pt": "Rosalind Franklin"
+}
+},
+{
+"q": "Q8739",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Archimedes",
+"fr": "Archimède",
+"es": "Arquímedes",
+"de": "Archimedes",
+"it": "Archimede",
+"pt": "Arquimedes"
+},
+"s": {
+"en": [
+"Category:Ancient Greek murder victims"
+],
+"es": [
+"Categoría:Asesinatos en la Antigua Grecia",
+"Categoría:Científicos asesinados"
+],
+"pt": [
+"Categoria:Cientistas assassinados"
+]
+}
+},
+{
+"q": "Q10261",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Pythagoras",
+"fr": "Pythagore",
+"es": "Pitágoras",
+"de": "Pythagoras",
+"it": "Pitagora",
+"pt": "Pitágoras"
+}
+},
+{
+"q": "Q868",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Aristotle",
+"fr": "Aristote",
+"es": "Aristóteles",
+"de": "Aristoteles",
+"it": "Aristotele",
+"pt": "Aristóteles"
+}
+},
+{
+"q": "Q25328",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Antoni Gaudí",
+"fr": "Antoni Gaudí",
+"es": "Antoni Gaudí",
+"de": "Antoni Gaudí",
+"it": "Antoni Gaudí",
+"pt": "Antoni Gaudí"
+}
+},
+{
+"q": "Q8958",
+"th": "pe",
+"tier": "h",
+"t": {
+"en": "Johannes Gutenberg",
+"fr": "Johannes Gutenberg",
+"es": "Johannes Gutenberg",
+"de": "Johannes Gutenberg",
+"it": "Johannes Gutenberg",
+"pt": "Johannes Gutenberg"
+}
+},
+{
+"q": "Q2736",
+"th": "sg",
+"tier": "e",
+"t": {
+"en": "Association football",
+"fr": "Football",
+"es": "Fútbol",
+"de": "Fußball",
+"it": "Calcio (sport)",
+"pt": "Futebol"
+}
+},
+{
+"q": "Q5372",
+"th": "sg",
+"tier": "e",
+"t": {
+"en": "Basketball",
+"fr": "Basket-ball",
+"es": "Baloncesto",
+"de": "Basketball",
+"it": "Pallacanestro",
+"pt": "Basquetebol"
+}
+},
+{
+"q": "Q847",
+"th": "sg",
+"tier": "e",
+"t": {
+"en": "Tennis",
+"fr": "Tennis",
+"es": "Tenis",
+"de": "Tennis",
+"it": "Tennis",
+"pt": "Ténis"
+}
+},
+{
+"q": "Q5389",
+"th": "sg",
+"tier": "e",
+"t": {
+"en": "Olympic Games",
+"fr": "Jeux olympiques",
+"es": "Juegos Olímpicos",
+"de": "Olympische Spiele",
+"it": "Giochi olimpici",
+"pt": "Jogos Olímpicos"
+}
+},
+{
+"q": "Q349",
+"th": "sg",
+"tier": "e",
+"t": {
+"en": "Sport",
+"fr": "Sport",
+"es": "Deporte",
+"de": "Sport",
+"it": "Sport",
+"pt": "Desporto"
+}
+},
+{
+"q": "Q718",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "Chess",
+"fr": "Échecs",
+"es": "Ajedrez",
+"de": "Schach",
+"it": "Scacchi",
+"pt": "Xadrez"
+}
+},
+{
+"q": "Q6388",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "Swimming",
+"fr": "Natation",
+"es": "Natación",
+"de": "Schwimmen",
+"it": "Nuoto",
+"pt": "Natação"
+}
+},
+{
+"q": "Q53121",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "Cycling",
+"fr": "Cyclisme",
+"es": "Ciclismo",
+"de": "Fahrradfahren",
+"it": "Ciclismo",
+"pt": "Ciclismo"
+}
+},
+{
+"q": "Q1734",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "Volleyball",
+"fr": "Volley-ball",
+"es": "Voleibol",
+"de": "Volleyball",
+"it": "Pallavolo",
+"pt": "Voleibol"
+}
+},
+{
+"q": "Q5369",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "Baseball",
+"fr": "Baseball",
+"es": "Béisbol",
+"de": "Baseball",
+"it": "Baseball",
+"pt": "Basebol"
+}
+},
+{
+"q": "Q5849",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "Rugby union",
+"fr": "Rugby à XV",
+"es": "Rugby union",
+"de": "Rugby Union",
+"it": "Rugby a 15",
+"pt": "Rugby union"
+}
+},
+{
+"q": "Q5377",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "Golf",
+"fr": "Golf",
+"es": "Golf",
+"de": "Golf (Sport)",
+"it": "Golf",
+"pt": "Golfe"
+}
+},
+{
+"q": "Q41466",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "Ice hockey",
+"fr": "Hockey sur glace",
+"es": "Hockey sobre hielo",
+"de": "Eishockey",
+"it": "Hockey su ghiaccio",
+"pt": "Hóquei no gelo"
+}
+},
+{
+"q": "Q130949",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "Skiing",
+"fr": "Ski",
+"es": "Esquí",
+"de": "Skifahren",
+"it": "Sci"
+}
+},
+{
+"q": "Q159992",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "Surfing",
+"fr": "Surf",
+"es": "Surf",
+"de": "Wellenreiten",
+"it": "Surf",
+"pt": "Surfe"
+}
+},
+{
+"q": "Q842284",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "Skateboarding",
+"fr": "Skateboard",
+"es": "Monopatinaje",
+"de": "Skateboarding",
+"it": "Skateboard (sport)",
+"pt": "Skate"
+}
+},
+{
+"q": "Q43450",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "Gymnastics",
+"fr": "Gymnastique",
+"es": "Gimnasia",
+"de": "Turnen",
+"pt": "Ginástica"
+}
+},
+{
+"q": "Q3312129",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "Track and field",
+"fr": "Athlétisme",
+"es": "Atletismo"
+}
+},
+{
+"q": "Q40244",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "Marathon",
+"fr": "Marathon (sport)",
+"es": "Maratón",
+"de": "Marathonlauf",
+"it": "Maratona (atletica leggera)",
+"pt": "Maratona"
+}
+},
+{
+"q": "Q19317",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "FIFA World Cup",
+"fr": "Coupe du monde de football",
+"es": "Copa Mundial de Fútbol",
+"de": "Fußball-Weltmeisterschaft",
+"it": "Campionato mondiale di calcio",
+"pt": "Copa do Mundo FIFA"
+}
+},
+{
+"q": "Q33881",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "Tour de France",
+"fr": "Tour de France",
+"es": "Tour de Francia",
+"de": "Tour de France",
+"it": "Tour de France",
+"pt": "Tour de France"
+}
+},
+{
+"q": "Q1968",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "Formula One",
+"fr": "Formule 1",
+"es": "Fórmula 1",
+"de": "Formel 1",
+"it": "Formula 1",
+"pt": "Fórmula 1"
+}
+},
+{
+"q": "Q3930",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "Table tennis",
+"fr": "Tennis de table",
+"es": "Tenis de mesa",
+"de": "Tischtennis",
+"it": "Tennistavolo",
+"pt": "Tênis de mesa"
+}
+},
+{
+"q": "Q7291",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "Badminton",
+"fr": "Badminton",
+"es": "Bádminton",
+"de": "Badminton",
+"it": "Badminton",
+"pt": "Badmínton"
+}
+},
+{
+"q": "Q8418",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "Handball",
+"fr": "Handball",
+"es": "Balonmano",
+"de": "Handball",
+"it": "Pallamano",
+"pt": "Andebol"
+}
+},
+{
+"q": "Q11420",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "Judo",
+"fr": "Judo",
+"es": "Judo",
+"de": "Judo",
+"it": "Judo",
+"pt": "Judo"
+}
+},
+{
+"q": "Q131436",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "Board game",
+"fr": "Jeu de société",
+"es": "Juego de tablero",
+"de": "Brettspiel",
+"it": "Gioco da tavolo",
+"pt": "Jogo de tabuleiro"
+}
+},
+{
+"q": "Q47883",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "Playing card",
+"fr": "Carte à jouer",
+"es": "Baraja",
+"de": "Spielkarte",
+"it": "Carte da gioco",
+"pt": "Jogos de cartas"
+}
+},
+{
+"q": "Q181008",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "Jigsaw puzzle",
+"fr": "Puzzle",
+"es": "Rompecabezas",
+"de": "Puzzle",
+"it": "Puzzle",
+"pt": "Quebra-cabeça"
+}
+},
+{
+"q": "Q170484",
+"th": "sg",
+"tier": "m",
+"t": {
+"en": "Lego",
+"fr": "Lego",
+"es": "Lego (juguete)",
+"pt": "Lego"
+}
+},
+{
+"q": "Q44914",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Sudoku",
+"fr": "Sudoku",
+"es": "Sudoku",
+"de": "Sudoku",
+"it": "Sudoku",
+"pt": "Sudoku"
+}
+},
+{
+"q": "Q32907",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Dominoes",
+"fr": "Dominos (jeu)",
+"es": "Dominó",
+"de": "Domino",
+"it": "Domino",
+"pt": "Dominó"
+}
+},
+{
+"q": "Q83207",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Crossword",
+"fr": "Mots croisés",
+"es": "Crucigrama",
+"de": "Kreuzworträtsel",
+"it": "Parole crociate"
+}
+},
+{
+"q": "Q183621",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Yo-yo",
+"fr": "Yo-yo",
+"es": "Yo-yo",
+"de": "Jo-Jo",
+"it": "Yo-yo",
+"pt": "Ioiô"
+}
+},
+{
+"q": "Q42861",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Kite",
+"fr": "Cerf-volant",
+"es": "Cometa (juguete)",
+"de": "Drachen",
+"it": "Aquilone"
+}
+},
+{
+"q": "Q327911",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Trampoline",
+"fr": "Trampoline (appareil)",
+"es": "Cama elástica",
+"de": "Trampolin",
+"pt": "Cama elástica"
+}
+},
+{
+"q": "Q131689",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Frisbee",
+"fr": "Frisbee",
+"es": "Frisbee",
+"de": "Frisbee",
+"it": "Frisbee"
+}
+},
+{
+"q": "Q172809",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Tenpin bowling",
+"fr": "Bowling",
+"es": "Bowling",
+"de": "Bowling",
+"it": "Bowling",
+"pt": "Boliche"
+}
+},
+{
+"q": "Q136851",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Curling",
+"fr": "Curling",
+"es": "Curling",
+"de": "Curling",
+"it": "Curling",
+"pt": "Curling"
+}
+},
+{
+"q": "Q12100",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Fencing",
+"fr": "Escrime",
+"es": "Esgrima",
+"de": "Fechten",
+"it": "Scherma (sport)"
+}
+},
+{
+"q": "Q178131",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Snowboarding",
+"fr": "Snowboard",
+"es": "Snowboard",
+"it": "Snowboard",
+"pt": "Snowboard"
+}
+},
+{
+"q": "Q7707",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Water polo",
+"fr": "Water-polo",
+"es": "Waterpolo",
+"de": "Wasserball",
+"it": "Pallanuoto",
+"pt": "Polo aquático"
+}
+},
+{
+"q": "Q40561",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Sumo",
+"fr": "Sumo",
+"es": "Sumo",
+"de": "Sumō",
+"it": "Sumo",
+"pt": "Sumô"
+}
+},
+{
+"q": "Q5375",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Cricket",
+"fr": "Cricket",
+"es": "Críquet",
+"de": "Cricket",
+"it": "Cricket",
+"pt": "Críquete"
+}
+},
+{
+"q": "Q177275",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Bobsleigh",
+"fr": "Bobsleigh",
+"es": "Bobsleigh",
+"de": "Bobsport",
+"it": "Bob"
+}
+},
+{
+"q": "Q27981",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Hopscotch",
+"es": "Rayuela (juego)",
+"de": "Himmel und Hölle (Hüpfspiel)",
+"it": "Campana (gioco)",
+"pt": "Amarelinha"
+}
+},
+{
+"q": "Q171957",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Hide-and-seek",
+"es": "Escondite",
+"de": "Versteckspiel",
+"it": "Nascondino"
+}
+},
+{
+"q": "Q102843",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Tug of war",
+"fr": "Tir à la corde",
+"de": "Tauziehen"
+}
+},
+{
+"q": "Q200199",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Marble (toy)",
+"fr": "Jeu de billes",
+"es": "Canica",
+"de": "Murmelspiel",
+"it": "Biglia",
+"pt": "Berlinde"
+}
+},
+{
+"q": "Q71910",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Tetris",
+"fr": "Tetris",
+"es": "Tetris",
+"de": "Tetris",
+"it": "Tetris",
+"pt": "Tetris"
+}
+},
+{
+"q": "Q173626",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Pac-Man",
+"fr": "Pac-Man",
+"es": "Pac-Man",
+"de": "Pac-Man",
+"it": "Pac-Man",
+"pt": "Pac-Man"
+}
+},
+{
+"q": "Q49740",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Minecraft",
+"fr": "Minecraft",
+"es": "Minecraft",
+"de": "Minecraft",
+"it": "Minecraft",
+"pt": "Minecraft"
+}
+},
+{
+"q": "Q12263",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Mahjong",
+"fr": "Mah-jong",
+"es": "Mahjong",
+"de": "Mah-Jongg",
+"it": "Mah Jong",
+"pt": "Mahjong"
+}
+},
+{
+"q": "Q11413",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Go (game)",
+"fr": "Go (jeu)",
+"es": "Go",
+"de": "Go (Spiel)",
+"it": "Go (gioco)",
+"pt": "Go"
+}
+},
+{
+"q": "Q11411",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Backgammon",
+"fr": "Backgammon",
+"es": "Backgammon",
+"de": "Backgammon",
+"it": "Backgammon",
+"pt": "Gamão"
+}
+},
+{
+"q": "Q170436",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Scrabble",
+"fr": "Scrabble",
+"es": "Scrabble",
+"de": "Scrabble",
+"it": "Scrabble",
+"pt": "Scrabble"
+}
+},
+{
+"q": "Q194326",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Juggling",
+"fr": "Jonglerie",
+"es": "Malabarismo",
+"de": "Jonglieren"
+}
+},
+{
+"q": "Q223924",
+"th": "sg",
+"tier": "h",
+"t": {
+"en": "Unicycle",
+"fr": "Monocycle",
+"es": "Monociclo",
+"de": "Einrad",
+"it": "Monociclo"
+}
+},
+{
+"q": "Q3947",
+"th": "ev",
+"tier": "e",
+"t": {
+"en": "House",
+"fr": "Maison",
+"es": "Casa",
+"it": "Casa",
+"pt": "Casa"
+}
+},
+{
+"q": "Q3914",
+"th": "ev",
+"tier": "e",
+"t": {
+"en": "School",
+"fr": "École",
+"es": "Escuela",
+"de": "Schule",
+"it": "Scuola",
+"pt": "Escola"
+}
+},
+{
+"q": "Q11460",
+"th": "ev",
+"tier": "e",
+"t": {
+"en": "Clothing",
+"fr": "Vêtement",
+"es": "Ropa",
+"de": "Kleidung",
+"it": "Abbigliamento",
+"pt": "Roupa"
+}
+},
+{
+"q": "Q1368",
+"th": "ev",
+"tier": "e",
+"t": {
+"en": "Money",
+"fr": "Monnaie",
+"es": "Dinero",
+"de": "Geld",
+"it": "Denaro",
+"pt": "Dinheiro"
+}
+},
+{
+"q": "Q11422",
+"th": "ev",
+"tier": "e",
+"t": {
+"en": "Toy",
+"fr": "Jouet",
+"es": "Juguete",
+"de": "Spielzeug",
+"it": "Giocattolo",
+"pt": "Brinquedo"
+}
+},
+{
+"q": "Q11472",
+"th": "ev",
+"tier": "e",
+"t": {
+"en": "Paper",
+"fr": "Papier",
+"es": "Papel",
+"de": "Papier",
+"it": "Carta",
+"pt": "Papel"
+}
+},
+{
+"q": "Q11469",
+"th": "ev",
+"tier": "e",
+"t": {
+"en": "Glass",
+"fr": "Verre",
+"es": "Vidrio",
+"de": "Glas",
+"it": "Vetro",
+"pt": "Vidro"
+}
+},
+{
+"q": "Q287",
+"th": "ev",
+"tier": "e",
+"t": {
+"en": "Wood",
+"fr": "Bois",
+"es": "Madera",
+"de": "Holz",
+"it": "Legno",
+"pt": "Madeira"
+}
+},
+{
+"q": "Q1075",
+"th": "ev",
+"tier": "e",
+"t": {
+"en": "Color",
+"fr": "Couleur",
+"es": "Color",
+"de": "Farbe",
+"it": "Colore",
+"pt": "Cor"
+}
+},
+{
+"q": "Q315",
+"th": "ev",
+"tier": "e",
+"t": {
+"en": "Language",
+"fr": "Langage",
+"es": "Lenguaje",
+"de": "Sprache",
+"it": "Linguaggio",
+"pt": "Linguagem"
+}
+},
+{
+"q": "Q9779",
+"th": "ev",
+"tier": "e",
+"t": {
+"en": "Alphabet",
+"fr": "Alphabet",
+"es": "Alfabeto",
+"de": "Alphabet",
+"it": "Alfabeto",
+"pt": "Alfabeto"
+}
+},
+{
+"q": "Q11563",
+"th": "ev",
+"tier": "e",
+"t": {
+"en": "Number",
+"fr": "Nombre",
+"es": "Número",
+"de": "Zahl",
+"it": "Numero",
+"pt": "Número"
+}
+},
+{
+"q": "Q14674",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Pencil",
+"fr": "Crayon",
+"es": "Lápiz",
+"de": "Bleistift",
+"it": "Matita",
+"pt": "Lápis"
+}
+},
+{
+"q": "Q41607",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Umbrella",
+"fr": "Parapluie",
+"es": "Paraguas",
+"de": "Regenschirm",
+"it": "Ombrello"
+}
+},
+{
+"q": "Q15026",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Chair",
+"fr": "Chaise",
+"es": "Silla",
+"de": "Stuhl (Möbel)",
+"it": "Sedia"
+}
+},
+{
+"q": "Q14748",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Table (furniture)",
+"fr": "Table",
+"es": "Mesa",
+"de": "Tisch",
+"it": "Tavolo",
+"pt": "Mesa"
+}
+},
+{
+"q": "Q36794",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Door",
+"fr": "Porte (architecture)",
+"es": "Puerta",
+"de": "Tür",
+"it": "Porta",
+"pt": "Porta"
+}
+},
+{
+"q": "Q35473",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Window",
+"fr": "Fenêtre",
+"es": "Ventana",
+"de": "Fenster",
+"it": "Finestra",
+"pt": "Janela"
+}
+},
+{
+"q": "Q42177",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Bed",
+"fr": "Lit (mobilier)",
+"es": "Cama",
+"de": "Bett",
+"it": "Letto",
+"pt": "Cama"
+}
+},
+{
+"q": "Q22676",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Shoe",
+"fr": "Chaussure",
+"es": "Zapato",
+"de": "Schuh",
+"it": "Scarpa",
+"pt": "Sapato"
+}
+},
+{
+"q": "Q80151",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Hat",
+"fr": "Chapeau",
+"es": "Sombrero",
+"de": "Hut",
+"it": "Copricapo",
+"pt": "Chapéu"
+}
+},
+{
+"q": "Q37501",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Glasses",
+"fr": "Lunettes",
+"es": "Gafas",
+"de": "Brille",
+"it": "Occhiale",
+"pt": "Óculos"
+}
+},
+{
+"q": "Q178794",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Watch",
+"fr": "Montre (horlogerie)",
+"es": "Reloj (complemento)"
+}
+},
+{
+"q": "Q228039",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Lock and key",
+"fr": "Serrure",
+"es": "Cerradura",
+"de": "Schloss (Technik)",
+"it": "Serratura",
+"pt": "Fechadura (dispositivo)"
+}
+},
+{
+"q": "Q12888135",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Candle",
+"fr": "Bougie",
+"es": "Vela (iluminación)",
+"de": "Kerze",
+"it": "Candela (illuminazione)",
+"pt": "Vela"
+}
+},
+{
+"q": "Q34396",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Soap",
+"fr": "Savon",
+"es": "Jabón",
+"de": "Seife",
+"it": "Sapone",
+"pt": "Sabão"
+}
+},
+{
+"q": "Q134205",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Toothbrush",
+"fr": "Brosse à dents",
+"es": "Cepillo de dientes",
+"de": "Zahnbürste",
+"it": "Spazzolino da denti",
+"pt": "Escova de dentes"
+}
+},
+{
+"q": "Q40847",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Scissors",
+"es": "Tijera",
+"de": "Schere",
+"it": "Forbici",
+"pt": "Tesoura"
+}
+},
+{
+"q": "Q18545",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Ball",
+"es": "Pelota",
+"de": "Ball",
+"it": "Palla (sport)"
+}
+},
+{
+"q": "Q168658",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Doll",
+"fr": "Poupée",
+"es": "Muñeca",
+"de": "Puppe",
+"it": "Bambola",
+"pt": "Boneca"
+}
+},
+{
+"q": "Q213477",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Teddy bear",
+"fr": "Ours en peluche",
+"de": "Teddybär",
+"it": "Orsacchiotto"
+}
+},
+{
+"q": "Q9706",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Balloon"
+}
+},
+{
+"q": "Q5843",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Backpack",
+"fr": "Sac à dos",
+"es": "Mochila",
+"de": "Rucksack"
+}
+},
+{
+"q": "Q11032",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Newspaper",
+"fr": "Journal",
+"es": "Periódico",
+"de": "Zeitung",
+"it": "Giornale",
+"pt": "Jornal"
+}
+},
+{
+"q": "Q37930",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Postage stamp",
+"fr": "Timbre postal",
+"es": "Sello postal",
+"de": "Briefmarke",
+"it": "Francobollo",
+"pt": "Selo postal"
+}
+},
+{
+"q": "Q41207",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Coin",
+"fr": "Pièce de monnaie",
+"es": "Moneda",
+"de": "Münze",
+"it": "Moneta"
+}
+},
+{
+"q": "Q47433",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Banknote",
+"fr": "Billet de banque",
+"es": "Papel moneda",
+"de": "Banknote",
+"it": "Banconota",
+"pt": "Papel-moeda"
+}
+},
+{
+"q": "Q12132",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Calendar",
+"fr": "Calendrier",
+"es": "Calendario",
+"de": "Kalender",
+"it": "Calendario",
+"pt": "Calendário"
+}
+},
+{
+"q": "Q4006",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Map",
+"fr": "Carte géographique",
+"es": "Mapa",
+"de": "Karte (Kartografie)",
+"it": "Mappa",
+"pt": "Mapa"
+}
+},
+{
+"q": "Q14660",
+"th": "ev",
+"tier": "m",
+"t": {
+"en": "Flag",
+"fr": "Drapeau",
+"es": "Bandera",
+"de": "Flagge",
+"it": "Bandiera",
+"pt": "Bandeira"
+}
+},
+{
+"q": "Q8353",
+"th": "ev",
+"tier": "h",
+"t": {
+"en": "Paper clip",
+"fr": "Trombone (papeterie)",
+"de": "Büroklammer"
+}
+},
+{
+"q": "Q39715",
+"th": "ev",
+"tier": "h",
+"t": {
+"en": "Lighthouse",
+"fr": "Phare",
+"es": "Faro",
+"de": "Leuchtturm",
+"it": "Faro",
+"pt": "Farol"
+}
+},
+{
+"q": "Q101805",
+"th": "ev",
+"tier": "h",
+"t": {
+"en": "Igloo",
+"fr": "Igloo",
+"es": "Iglú",
+"de": "Iglu",
+"pt": "Iglu"
+}
+},
+{
+"q": "Q38720",
+"th": "ev",
+"tier": "h",
+"t": {
+"en": "Windmill",
+"fr": "Moulin à vent",
+"es": "Molino de viento",
+"de": "Windmühle",
+"it": "Mulino a vento",
+"pt": "Moinho de vento"
+}
+},
+{
+"q": "Q5784194",
+"th": "ev",
+"tier": "h",
+"t": {
+"en": "Tree house",
+"de": "Baumhaus",
+"it": "Casa sull'albero"
+}
+},
+{
+"q": "Q262046",
+"th": "ev",
+"tier": "h",
+"t": {
+"en": "Snow globe",
+"fr": "Boule à neige",
+"de": "Schneekugel"
+}
+},
+{
+"q": "Q179904",
+"th": "ev",
+"tier": "h",
+"t": {
+"en": "Hourglass",
+"fr": "Sablier",
+"es": "Reloj de arena",
+"de": "Sanduhr",
+"it": "Clessidra"
+}
+},
+{
+"q": "Q245005",
+"th": "ev",
+"tier": "h",
+"t": {
+"en": "Teapot",
+"fr": "Théière",
+"de": "Teekanne",
+"it": "Teiera",
+"pt": "Bule"
+}
+},
+{
+"q": "Q81895",
+"th": "ev",
+"tier": "h",
+"t": {
+"en": "Spoon",
+"fr": "Cuillère",
+"es": "Cuchara",
+"de": "Essbesteck"
+}
+},
+{
+"q": "Q81980",
+"th": "ev",
+"tier": "h",
+"t": {
+"en": "Chopsticks",
+"fr": "Baguettes (couverts asiatiques)",
+"es": "Palillos",
+"de": "Essstäbchen",
+"it": "Bacchette (gastronomia)"
+}
+},
+{
+"q": "Q851478",
+"th": "ev",
+"tier": "h",
+"t": {
+"en": "Rubber duck",
+"fr": "Canard en plastique",
+"es": "Patito de goma",
+"de": "Quietscheentchen",
+"it": "Paperella di gomma"
+}
+},
+{
+"q": "Q489157",
+"th": "ev",
+"tier": "h",
+"t": {
+"en": "Stapler",
+"fr": "Agrafeuse",
+"es": "Grapadora",
+"de": "Heftklammer",
+"it": "Spillatrice"
+}
+},
+{
+"q": "Q171888",
+"th": "ev",
+"tier": "h",
+"t": {
+"en": "Eraser",
+"fr": "Gomme à effacer",
+"es": "Goma de borrar",
+"de": "Radiergummi",
+"it": "Gomma per cancellare"
+}
+},
+{
+"q": "Q69158",
+"th": "ev",
+"tier": "h",
+"t": {
+"en": "Crayon",
+"es": "Crayón",
+"pt": "Giz de cera"
+}
+},
+{
+"q": "Q221994",
+"th": "ev",
+"tier": "h",
+"t": {
+"en": "Piggy bank",
+"es": "Hucha",
+"de": "Spardose"
+}
+},
+{
+"q": "Q524738",
+"th": "ev",
+"tier": "h",
+"t": {
+"en": "Weather vane",
+"fr": "Girouette",
+"es": "Veleta",
+"de": "Windrichtungsgeber"
+}
+},
+{
+"q": "Q155518",
+"th": "ev",
+"tier": "h",
+"t": {
+"en": "Cuckoo clock",
+"es": "Reloj de cuco",
+"de": "Kuckucksuhr",
+"it": "Orologio a cucù",
+"pt": "Relógio cuco"
+}
+},
+{
+"q": "Q1365218",
+"th": "ev",
+"tier": "h",
+"t": {
+"en": "Music box",
+"fr": "Boîte à musique",
+"es": "Caja de música",
+"de": "Spieldose",
+"it": "Carillon"
+}
+},
+{
+"q": "Q23664",
+"th": "ev",
+"tier": "h",
+"t": {
+"en": "Vacuum flask",
+"es": "Termo",
+"de": "Isolierkanne",
+"pt": "Garrafa térmica"
+}
+},
+{
+"q": "Q160464",
+"th": "ev",
+"tier": "h",
+"t": {
+"en": "Button",
+"fr": "Bouton (couture)",
+"es": "Botón (indumentaria)",
+"de": "Knopf",
+"it": "Bottone"
+}
+},
+{
+"q": "Q43663",
+"th": "ev",
+"tier": "h",
+"t": {
+"en": "Sock",
+"fr": "Chaussette",
+"es": "Calcetín",
+"de": "Strumpf"
+}
+},
+{
+"q": "Q191022",
+"th": "ev",
+"tier": "h",
+"t": {
+"en": "Scarf",
+"es": "Bufanda",
+"de": "Schal"
+}
+},
+{
+"q": "Q131704",
+"th": "ev",
+"tier": "h",
+"t": {
+"en": "Sandal",
+"fr": "Sandale",
+"de": "Sandale",
+"it": "Sandalo"
+}
+},
+{
+"q": "Q1420",
+"th": "tr",
+"tier": "e",
+"t": {
+"en": "Car",
+"fr": "Automobile",
+"es": "Automóvil",
+"de": "Automobil",
+"it": "Autovettura",
+"pt": "Automóvel"
+}
+},
+{
+"q": "Q870",
+"th": "tr",
+"tier": "e",
+"t": {
+"en": "Train",
+"fr": "Train",
+"es": "Tren",
+"de": "Zug (Schienenverkehr)",
+"it": "Treno",
+"pt": "Trem"
+}
+},
+{
+"q": "Q11446",
+"th": "tr",
+"tier": "e",
+"t": {
+"en": "Ship",
+"fr": "Navire",
+"es": "Barco",
+"de": "Schiff",
+"it": "Nave",
+"pt": "Navio"
+}
+},
+{
+"q": "Q197",
+"th": "tr",
+"tier": "e",
+"t": {
+"en": "Airplane",
+"fr": "Avion",
+"es": "Avión",
+"de": "Flugzeug",
+"it": "Aeroplano",
+"pt": "Avião"
+}
+},
+{
+"q": "Q11442",
+"th": "tr",
+"tier": "e",
+"t": {
+"en": "Bicycle",
+"fr": "Vélo",
+"es": "Bicicleta",
+"de": "Fahrrad",
+"it": "Bicicletta",
+"pt": "Bicicleta"
+}
+},
+{
+"q": "Q35872",
+"th": "tr",
+"tier": "e",
+"t": {
+"en": "Boat",
+"fr": "Bateau",
+"es": "Bote",
+"de": "Boot",
+"pt": "Barco"
+}
+},
+{
+"q": "Q5638",
+"th": "tr",
+"tier": "e",
+"t": {
+"en": "Bus",
+"fr": "Autobus",
+"es": "Autobús",
+"de": "Omnibus",
+"it": "Autobus",
+"pt": "Ônibus"
+}
+},
+{
+"q": "Q43193",
+"th": "tr",
+"tier": "e",
+"t": {
+"en": "Truck",
+"fr": "Camion",
+"es": "Camión",
+"de": "Lastkraftwagen",
+"it": "Autocarro"
+}
+},
+{
+"q": "Q41291",
+"th": "tr",
+"tier": "m",
+"t": {
+"en": "Rocket",
+"fr": "Fusée (astronautique)",
+"es": "Cohete",
+"de": "Rakete",
+"it": "Razzo",
+"pt": "Foguete espacial"
+}
+},
+{
+"q": "Q34486",
+"th": "tr",
+"tier": "m",
+"t": {
+"en": "Helicopter",
+"fr": "Hélicoptère",
+"es": "Helicóptero",
+"de": "Hubschrauber",
+"it": "Elicottero",
+"pt": "Helicóptero"
+}
+},
+{
+"q": "Q2811",
+"th": "tr",
+"tier": "m",
+"t": {
+"en": "Submarine",
+"fr": "Sous-marin",
+"es": "Submarino",
+"de": "U-Boot",
+"it": "Sottomarino",
+"pt": "Submarino"
+}
+},
+{
+"q": "Q34493",
+"th": "tr",
+"tier": "m",
+"t": {
+"en": "Motorcycle",
+"fr": "Moto",
+"es": "Motocicleta",
+"de": "Motorrad",
+"it": "Motocicletta",
+"pt": "Motocicleta"
+}
+},
+{
+"q": "Q3407658",
+"th": "tr",
+"tier": "m",
+"t": {
+"en": "Tram",
+"fr": "Tramway",
+"es": "Tranvía",
+"de": "Straßenbahn",
+"it": "Tram",
+"pt": "Elétrico"
+}
+},
+{
+"q": "Q5503",
+"th": "tr",
+"tier": "m",
+"t": {
+"en": "Rapid transit",
+"fr": "Métro",
+"es": "Metro (sistema de transporte)",
+"de": "U-Bahn",
+"it": "Metropolitana",
+"pt": "Metropolitano"
+}
+},
+{
+"q": "Q82650",
+"th": "tr",
+"tier": "m",
+"t": {
+"en": "Taxi",
+"fr": "Taxi",
+"es": "Taxi",
+"de": "Taxi",
+"it": "Taxi",
+"pt": "Táxi"
+}
+},
+{
+"q": "Q39495",
+"th": "tr",
+"tier": "m",
+"t": {
+"en": "Tractor",
+"fr": "Tracteur agricole",
+"es": "Tractor",
+"de": "Traktor",
+"it": "Trattore agricolo",
+"pt": "Trator"
+}
+},
+{
+"q": "Q170483",
+"th": "tr",
+"tier": "m",
+"t": {
+"en": "Sailing ship",
+"fr": "Voilier",
+"es": "Embarcación de vela",
+"de": "Segelschiff"
+}
+},
+{
+"q": "Q12280",
+"th": "tr",
+"tier": "m",
+"t": {
+"en": "Bridge",
+"fr": "Pont",
+"es": "Puente",
+"de": "Brücke",
+"it": "Ponte",
+"pt": "Ponte"
+}
+},
+{
+"q": "Q34442",
+"th": "tr",
+"tier": "m",
+"t": {
+"en": "Road",
+"fr": "Route",
+"es": "Carretera",
+"de": "Straße",
+"it": "Strada"
+}
+},
+{
+"q": "Q1248784",
+"th": "tr",
+"tier": "m",
+"t": {
+"en": "Airport",
+"fr": "Aéroport",
+"es": "Aeropuerto",
+"de": "Flughafen",
+"it": "Aeroporto",
+"pt": "Aeroporto"
+}
+},
+{
+"q": "Q12284",
+"th": "tr",
+"tier": "m",
+"t": {
+"en": "Canal",
+"fr": "Canal (voie d'eau)",
+"es": "Canal (ingeniería)",
+"de": "Kanal (Wasserbau)",
+"pt": "Canal (hidráulica)"
+}
+},
+{
+"q": "Q44782",
+"th": "tr",
+"tier": "m",
+"t": {
+"en": "Port",
+"fr": "Port",
+"es": "Puerto",
+"de": "Hafen",
+"it": "Porto",
+"pt": "Porto (transporte)"
+}
+},
+{
+"q": "Q1551574",
+"th": "tr",
+"tier": "h",
+"t": {
+"en": "Hot air balloon",
+"fr": "Montgolfière",
+"es": "Globo de aire caliente",
+"de": "Heißluftballon",
+"it": "Mongolfiera",
+"pt": "Balão de ar quente"
+}
+},
+{
+"q": "Q133585",
+"th": "tr",
+"tier": "h",
+"t": {
+"en": "Airship",
+"fr": "Ballon dirigeable",
+"es": "Dirigible",
+"de": "Luftschiff",
+"it": "Dirigibile",
+"pt": "Dirigível"
+}
+},
+{
+"q": "Q185757",
+"th": "tr",
+"tier": "h",
+"t": {
+"en": "Hovercraft",
+"fr": "Aéroglisseur",
+"es": "Aerodeslizador",
+"de": "Luftkissenfahrzeug",
+"it": "Hovercraft",
+"pt": "Hovercraft"
+}
+},
+{
+"q": "Q182916",
+"th": "tr",
+"tier": "h",
+"t": {
+"en": "Gondola",
+"fr": "Gondole",
+"de": "Gondel (Bootstyp)",
+"it": "Gondola"
+}
+},
+{
+"q": "Q5609555",
+"th": "tr",
+"tier": "h",
+"t": {
+"en": "Cable car (railway)",
+"es": "Tranvía con tracción por cable",
+"de": "Kabelstraßenbahn"
+}
+},
+{
+"q": "Q182634",
+"th": "tr",
+"tier": "h",
+"t": {
+"en": "Rickshaw",
+"fr": "Rickshaw",
+"de": "Rikscha",
+"pt": "Riquixá"
+}
+},
+{
+"q": "Q171043",
+"th": "tr",
+"tier": "h",
+"t": {
+"en": "Steam locomotive",
+"fr": "Locomotive à vapeur",
+"es": "Locomotora de vapor",
+"de": "Dampflokomotive",
+"it": "Locomotiva a vapore",
+"pt": "Locomotiva a vapor"
+}
+},
+{
+"q": "Q129337",
+"th": "tr",
+"tier": "h",
+"t": {
+"en": "TGV",
+"fr": "TGV",
+"es": "TGV",
+"de": "TGV",
+"it": "TGV",
+"pt": "Train à Grande Vitesse"
+}
+},
+{
+"q": "Q164338",
+"th": "tr",
+"tier": "h",
+"t": {
+"en": "Shinkansen",
+"fr": "Shinkansen",
+"es": "Shinkansen",
+"de": "Shinkansen",
+"it": "Shinkansen",
+"pt": "Shinkansen"
+}
+},
+{
+"q": "Q6505",
+"th": "tr",
+"tier": "h",
+"t": {
+"en": "Concorde",
+"fr": "Concorde (avion)",
+"es": "Concorde",
+"de": "Concorde",
+"it": "Concorde",
+"pt": "Concorde"
+}
+},
+{
+"q": "Q179246",
+"th": "tr",
+"tier": "h",
+"t": {
+"en": "Kayak",
+"fr": "Kayak",
+"es": "Kayak",
+"de": "Kajak",
+"it": "Kayak"
+}
+},
+{
+"q": "Q171529",
+"th": "tr",
+"tier": "h",
+"t": {
+"en": "Canoe",
+"es": "Canoa",
+"de": "Kanu",
+"it": "Canoa"
+}
+},
+{
+"q": "Q181388",
+"th": "tr",
+"tier": "h",
+"t": {
+"en": "Sled",
+"fr": "Traîneau",
+"es": "Trineo",
+"de": "Schlitten",
+"it": "Slitta"
+}
+},
+{
+"q": "Q187934",
+"th": "tr",
+"tier": "h",
+"t": {
+"en": "Monorail",
+"fr": "Monorail",
+"es": "Monorriel",
+"de": "Einschienenbahn",
+"it": "Monorotaia",
+"pt": "Monocarril"
+}
+},
+{
+"q": "Q142031",
+"th": "tr",
+"tier": "h",
+"t": {
+"en": "Funicular",
+"fr": "Funiculaire",
+"es": "Funicular",
+"de": "Standseilbahn",
+"it": "Funicolare",
+"pt": "Funicular"
+}
+},
+{
+"q": "Q7350",
+"th": "tr",
+"tier": "h",
+"t": {
+"en": "Panama Canal",
+"fr": "Canal de Panama",
+"es": "Canal de Panamá",
+"de": "Panamakanal",
+"it": "Canale di Panama",
+"pt": "Canal do Panamá"
+}
+},
+{
+"q": "Q899",
+"th": "tr",
+"tier": "h",
+"t": {
+"en": "Suez Canal",
+"fr": "Canal de Suez",
+"es": "Canal de Suez",
+"de": "Suezkanal",
+"it": "Canale di Suez",
+"pt": "Canal de Suez"
+}
+},
+{
+"q": "Q10257",
+"th": "tr",
+"tier": "h",
+"t": {
+"en": "Channel Tunnel",
+"fr": "Tunnel sous la Manche",
+"es": "Eurotúnel",
+"de": "Eurotunnel",
+"it": "Tunnel della Manica",
+"pt": "Eurotúnel"
+}
+}
+],
+"countries": [
+"Q16",
+"Q17",
+"Q20",
+"Q27",
+"Q28",
+"Q29",
+"Q30",
+"Q31",
+"Q32",
+"Q33",
+"Q34",
+"Q35",
+"Q36",
+"Q37",
+"Q38",
+"Q39",
+"Q40",
+"Q41",
+"Q43",
+"Q45",
+"Q55",
+"Q77",
+"Q79",
+"Q96",
+"Q114",
+"Q115",
+"Q117",
+"Q142",
+"Q145",
+"Q148",
+"Q155",
+"Q159",
+"Q183",
+"Q184",
+"Q189",
+"Q191",
+"Q211",
+"Q212",
+"Q213",
+"Q214",
+"Q215",
+"Q217",
+"Q218",
+"Q219",
+"Q221",
+"Q222",
+"Q224",
+"Q225",
+"Q227",
+"Q228",
+"Q229",
+"Q230",
+"Q232",
+"Q233",
+"Q235",
+"Q236",
+"Q237",
+"Q238",
+"Q241",
+"Q242",
+"Q244",
+"Q252",
+"Q258",
+"Q262",
+"Q265",
+"Q298",
+"Q334",
+"Q347",
+"Q398",
+"Q399",
+"Q403",
+"Q408",
+"Q414",
+"Q419",
+"Q423",
+"Q424",
+"Q574",
+"Q657",
+"Q664",
+"Q668",
+"Q672",
+"Q678",
+"Q683",
+"Q685",
+"Q686",
+"Q691",
+"Q695",
+"Q697",
+"Q702",
+"Q709",
+"Q710",
+"Q711",
+"Q712",
+"Q717",
+"Q730",
+"Q733",
+"Q734",
+"Q736",
+"Q739",
+"Q750",
+"Q754",
+"Q757",
+"Q760",
+"Q763",
+"Q766",
+"Q769",
+"Q774",
+"Q778",
+"Q781",
+"Q783",
+"Q784",
+"Q786",
+"Q790",
+"Q792",
+"Q794",
+"Q796",
+"Q800",
+"Q801",
+"Q804",
+"Q805",
+"Q810",
+"Q811",
+"Q813",
+"Q817",
+"Q819",
+"Q822",
+"Q826",
+"Q833",
+"Q836",
+"Q837",
+"Q842",
+"Q843",
+"Q846",
+"Q851",
+"Q854",
+"Q858",
+"Q863",
+"Q865",
+"Q869",
+"Q874",
+"Q878",
+"Q881",
+"Q884",
+"Q889",
+"Q902",
+"Q912",
+"Q916",
+"Q917",
+"Q921",
+"Q924",
+"Q928",
+"Q929",
+"Q945",
+"Q948",
+"Q953",
+"Q954",
+"Q958",
+"Q962",
+"Q963",
+"Q965",
+"Q967",
+"Q970",
+"Q971",
+"Q974",
+"Q977",
+"Q983",
+"Q986",
+"Q1000",
+"Q1005",
+"Q1006",
+"Q1007",
+"Q1008",
+"Q1009",
+"Q1011",
+"Q1013",
+"Q1014",
+"Q1016",
+"Q1019",
+"Q1020",
+"Q1025",
+"Q1027",
+"Q1028",
+"Q1029",
+"Q1030",
+"Q1032",
+"Q1033",
+"Q1036",
+"Q1037",
+"Q1039",
+"Q1041",
+"Q1042",
+"Q1044",
+"Q1045",
+"Q1049",
+"Q1050",
+"Q1246",
+"Q21203",
+"Q23681",
+"Q25279",
+"Q26273",
+"Q26988",
+"Q29999",
+"Q34020",
+"Q34754",
+"Q188736",
+"Q219060",
+"Q756617",
+"Q141591957",
+"Q142195195"
+],
+"ctitles": {
+"en": [
+"Afghanistan",
+"Albania",
+"Algeria",
+"Andorra",
+"Angola",
+"Antigua and Barbuda",
+"Argentina",
+"Armenia",
+"Aruba",
+"Australia",
+"Austria",
+"Azerbaijan",
+"Bahrain",
+"Bangladesh",
+"Barbados",
+"Belarus",
+"Belgium",
+"Belize",
+"Benin",
+"Bhutan",
+"Bolivia",
+"Bosnia (region)",
+"Bosnia and Herzegovina",
+"Botswana",
+"Brazil",
+"Brunei",
+"Bulgaria",
+"Burkina Faso",
+"Burundi",
+"Cambodia",
+"Cameroon",
+"Canada",
+"Cape Verde",
+"Central African Republic",
+"Chad",
+"Chile",
+"China",
+"Colombia",
+"Comoros",
+"Cook Islands",
+"Costa Rica",
+"Croatia",
+"Cuba",
+"Curaçao",
+"Cyprus",
+"Czech Republic",
+"Danish Realm",
+"Democratic Republic of the Congo",
+"Denmark",
+"Djibouti",
+"Dominica",
+"Dominican Republic",
+"Ecuador",
+"Egypt",
+"El Salvador",
+"Equatorial Guinea",
+"Eritrea",
+"Estonia",
+"Eswatini",
+"Ethiopia",
+"Federated States of Micronesia",
+"Fiji",
+"Finland",
+"France",
+"Gabon",
+"Georgia (country)",
+"Germany",
+"Ghana",
+"Greece",
+"Grenada",
+"Guatemala",
+"Guinea",
+"Guinea-Bissau",
+"Guyana",
+"Haiti",
+"Honduras",
+"Hungary",
+"Iceland",
+"India",
+"Indonesia",
+"Iran",
+"Iraq",
+"Israel",
+"Italy",
+"Ivory Coast",
+"Jamaica",
+"Japan",
+"Jordan",
+"Kazakhstan",
+"Kenya",
+"Kingdom of the Netherlands",
+"Kiribati",
+"Kosovo",
+"Kuwait",
+"Kyrgyzstan",
+"Laos",
+"Latvia",
+"Lebanon",
+"Lesotho",
+"Liberia",
+"Libya",
+"Liechtenstein",
+"Lithuania",
+"Luxembourg",
+"Madagascar",
+"Malawi",
+"Malaysia",
+"Maldives",
+"Mali",
+"Malta",
+"Marshall Islands",
+"Mauritania",
+"Mauritius",
+"Mexico",
+"Moldova",
+"Monaco",
+"Mongolia",
+"Montenegro",
+"Morocco",
+"Mozambique",
+"Myanmar",
+"Namibia",
+"Nauru",
+"Nepal",
+"Netherlands",
+"New Zealand",
+"Nicaragua",
+"Niger",
+"Nigeria",
+"Niue",
+"North Korea",
+"North Macedonia",
+"Northern Cyprus",
+"Norway",
+"Oman",
+"Pakistan",
+"Palau",
+"Palestine",
+"Panama",
+"Papua New Guinea",
+"Paraguay",
+"Peru",
+"Philippines",
+"Poland",
+"Portugal",
+"Qatar",
+"Republic of Ireland",
+"Republic of the Congo",
+"Romania",
+"Russia",
+"Rwanda",
+"Saint Kitts and Nevis",
+"Saint Lucia",
+"Saint Vincent and the Grenadines",
+"Samoa",
+"San Marino",
+"Saudi Arabia",
+"Senegal",
+"Serbia",
+"Seychelles",
+"Sierra Leone",
+"Singapore",
+"Sint Maarten",
+"Slovakia",
+"Slovenia",
+"Solomon Islands",
+"Somalia",
+"Somaliland",
+"South Africa",
+"South Korea",
+"South Sudan",
+"Spain",
+"Sri Lanka",
+"Sudan",
+"Suriname",
+"Sweden",
+"Switzerland",
+"Syria",
+"São Tomé and Príncipe",
+"Taiwan",
+"Tajikistan",
+"Tamil Eelam (1984–2009)",
+"Tanzania",
+"Thailand",
+"The Bahamas",
+"The Gambia",
+"Timor-Leste",
+"Togo",
+"Tonga",
+"Trinidad and Tobago",
+"Tunisia",
+"Turkey",
+"Turkmenistan",
+"Tuvalu",
+"Uganda",
+"Ukraine",
+"United Arab Emirates",
+"United Kingdom",
+"United States",
+"Uruguay",
+"Uzbekistan",
+"Vanuatu",
+"Vatican City",
+"Venezuela",
+"Vietnam",
+"Yemen",
+"Zambia",
+"Zimbabwe"
+],
+"fr": [
+"Afghanistan",
+"Afrique du Sud",
+"Albanie",
+"Algérie",
+"Allemagne",
+"Andorre",
+"Angola",
+"Antigua-et-Barbuda",
+"Arabie saoudite",
+"Argentine",
+"Arménie",
+"Aruba",
+"Australie",
+"Autriche",
+"Azerbaïdjan",
+"Bahamas",
+"Bahreïn",
+"Bangladesh",
+"Barbade",
+"Belgique",
+"Belize",
+"Bhoutan",
+"Birmanie",
+"Biélorussie",
+"Bolivie",
+"Bosnie (région)",
+"Bosnie-Herzégovine",
+"Botswana",
+"Brunei",
+"Brésil",
+"Bulgarie",
+"Burkina Faso",
+"Burundi",
+"Bénin",
+"Cambodge",
+"Cameroun",
+"Canada",
+"Cap-Vert",
+"Chili",
+"Chine",
+"Chypre (pays)",
+"Chypre du Nord",
+"Colombie",
+"Comores (pays)",
+"Corée du Nord",
+"Corée du Sud",
+"Costa Rica",
+"Croatie",
+"Cuba",
+"Curaçao",
+"Côte d'Ivoire",
+"Danemark",
+"Danemark (pays constitutif)",
+"Djibouti",
+"Dominique (pays)",
+"Espagne",
+"Estonie",
+"Eswatini",
+"Fidji",
+"Finlande",
+"France",
+"Gabon",
+"Gambie",
+"Ghana",
+"Grenade (pays)",
+"Grèce",
+"Guatemala",
+"Guinée",
+"Guinée équatoriale",
+"Guinée-Bissau",
+"Guyana",
+"Géorgie (pays)",
+"Haïti",
+"Honduras",
+"Hongrie",
+"Inde",
+"Indonésie",
+"Irak",
+"Iran",
+"Irlande (pays)",
+"Islande",
+"Israël",
+"Italie",
+"Jamaïque",
+"Japon",
+"Jordanie",
+"Kazakhstan",
+"Kenya",
+"Kirghizistan",
+"Kiribati",
+"Kosovo",
+"Koweït",
+"Laos",
+"Lesotho",
+"Lettonie",
+"Liban",
+"Liberia",
+"Libye",
+"Liechtenstein",
+"Lituanie",
+"Luxembourg",
+"Macédoine du Nord",
+"Madagascar",
+"Malaisie",
+"Malawi",
+"Maldives",
+"Mali",
+"Malte",
+"Maroc",
+"Maurice (pays)",
+"Mauritanie",
+"Mexique",
+"Moldavie",
+"Monaco",
+"Mongolie",
+"Monténégro",
+"Mozambique",
+"Namibie",
+"Nauru",
+"Nicaragua",
+"Niger",
+"Nigeria",
+"Niue",
+"Norvège",
+"Nouvelle-Zélande",
+"Népal",
+"Oman",
+"Ouganda",
+"Ouzbékistan",
+"Pakistan",
+"Palaos",
+"Palestine (État)",
+"Panama",
+"Papouasie-Nouvelle-Guinée",
+"Paraguay",
+"Pays-Bas",
+"Pays-Bas (pays constitutif)",
+"Philippines",
+"Pologne",
+"Portugal",
+"Pérou",
+"Qatar",
+"Roumanie",
+"Royaume-Uni",
+"Russie",
+"Rwanda",
+"République centrafricaine",
+"République dominicaine",
+"République du Congo",
+"République démocratique du Congo",
+"Saint-Christophe-et-Niévès",
+"Saint-Marin",
+"Saint-Martin (royaume des Pays-Bas)",
+"Saint-Vincent-et-les-Grenadines",
+"Sainte-Lucie",
+"Salvador",
+"Samoa",
+"Sao Tomé-et-Principe",
+"Serbie",
+"Seychelles",
+"Sierra Leone",
+"Singapour",
+"Slovaquie",
+"Slovénie",
+"Somalie",
+"Somaliland",
+"Soudan",
+"Soudan du Sud",
+"Sri Lanka",
+"Suisse",
+"Suriname",
+"Suède",
+"Syrie",
+"Sénégal",
+"Tadjikistan",
+"Tanzanie",
+"Taïwan",
+"Tchad",
+"Tchéquie",
+"Thaïlande",
+"Timor oriental",
+"Togo",
+"Tonga",
+"Trinité-et-Tobago",
+"Tunisie",
+"Turkménistan",
+"Turquie",
+"Tuvalu",
+"Ukraine",
+"Uruguay",
+"Vanuatu",
+"Vatican",
+"Venezuela",
+"Vietnam",
+"Yémen",
+"Zambie",
+"Zimbabwe",
+"Égypte",
+"Émirats arabes unis",
+"Équateur (pays)",
+"Érythrée",
+"États fédérés de Micronésie",
+"États-Unis",
+"Éthiopie",
+"Îles Cook",
+"Îles Marshall",
+"Îles Salomon"
+],
+"es": [
+"Afganistán",
+"Albania",
+"Alemania",
+"Andorra",
+"Angola",
+"Antigua y Barbuda",
+"Arabia Saudita",
+"Argelia",
+"Argentina",
+"Armenia",
+"Aruba",
+"Australia",
+"Austria",
+"Azerbaiyán",
+"Bahamas",
+"Bangladés",
+"Barbados",
+"Baréin",
+"Belice",
+"Benín",
+"Bielorrusia",
+"Birmania",
+"Bolivia",
+"Bosnia (región)",
+"Bosnia y Herzegovina",
+"Botsuana",
+"Brasil",
+"Brunéi",
+"Bulgaria",
+"Burkina Faso",
+"Burundi",
+"Bután",
+"Bélgica",
+"Cabo Verde",
+"Camboya",
+"Camerún",
+"Canadá",
+"Catar",
+"Chad",
+"Chile",
+"Chipre",
+"Chipre del Norte",
+"Ciudad del Vaticano",
+"Colombia",
+"Comoras",
+"Corea del Norte",
+"Corea del Sur",
+"Costa Rica",
+"Costa de Marfil",
+"Croacia",
+"Cuba",
+"Curazao",
+"Dinamarca",
+"Dominica",
+"Ecuador",
+"Egipto",
+"El Salvador",
+"Emiratos Árabes Unidos",
+"Eritrea",
+"Eslovaquia",
+"Eslovenia",
+"España",
+"Estados Federados de Micronesia",
+"Estados Unidos",
+"Estonia",
+"Etiopía",
+"Filipinas",
+"Finlandia",
+"Fiyi",
+"Francia",
+"Gabón",
+"Gambia",
+"Georgia",
+"Ghana",
+"Granada (país)",
+"Grecia",
+"Guatemala",
+"Guinea",
+"Guinea Ecuatorial",
+"Guinea-Bisáu",
+"Guyana",
+"Haití",
+"Honduras",
+"Hungría",
+"India",
+"Indonesia",
+"Irak",
+"Irlanda",
+"Irán",
+"Islandia",
+"Islas Cook",
+"Islas Marshall",
+"Islas Salomón",
+"Israel",
+"Italia",
+"Jamaica",
+"Japón",
+"Jordania",
+"Kazajistán",
+"Kenia",
+"Kirguistán",
+"Kiribati",
+"Kosovo",
+"Kuwait",
+"Laos",
+"Lesoto",
+"Letonia",
+"Liberia",
+"Libia",
+"Liechtenstein",
+"Lituania",
+"Luxemburgo",
+"Líbano",
+"Macedonia del Norte",
+"Madagascar",
+"Malasia",
+"Malaui",
+"Maldivas",
+"Mali",
+"Malta",
+"Marruecos",
+"Mauricio",
+"Mauritania",
+"Moldavia",
+"Mongolia",
+"Montenegro",
+"Mozambique",
+"México",
+"Mónaco",
+"Namibia",
+"Nauru",
+"Nepal",
+"Nicaragua",
+"Nigeria",
+"Niue",
+"Noruega",
+"Nueva Zelanda",
+"Níger",
+"Omán",
+"Pakistán",
+"Palaos",
+"Palestina",
+"Panamá",
+"Papúa Nueva Guinea",
+"Paraguay",
+"Países Bajos",
+"Perú",
+"Polonia",
+"Portugal",
+"Reino Unido",
+"Reino de Dinamarca",
+"Reino de los Países Bajos",
+"República Centroafricana",
+"República Checa",
+"República Democrática del Congo",
+"República Dominicana",
+"República Popular China",
+"República de China",
+"República del Congo",
+"Ruanda",
+"Rumania",
+"Rusia",
+"Samoa",
+"San Cristóbal y Nieves",
+"San Marino",
+"San Martín (Países Bajos)",
+"San Vicente y las Granadinas",
+"Santa Lucía",
+"Santo Tomé y Príncipe",
+"Senegal",
+"Serbia",
+"Seychelles",
+"Sierra Leona",
+"Singapur",
+"Siria",
+"Somalia",
+"Somalilandia",
+"Sri Lanka",
+"Suazilandia",
+"Sudáfrica",
+"Sudán",
+"Sudán del Sur",
+"Suecia",
+"Suiza",
+"Surinam",
+"Tailandia",
+"Tanzania",
+"Tayikistán",
+"Timor Oriental",
+"Togo",
+"Tonga",
+"Trinidad y Tobago",
+"Turkmenistán",
+"Turquía",
+"Tuvalu",
+"Túnez",
+"Ucrania",
+"Uganda",
+"Uruguay",
+"Uzbekistán",
+"Vanuatu",
+"Venezuela",
+"Vietnam",
+"Yemen",
+"Yibuti",
+"Zambia",
+"Zimbabue"
+],
+"de": [
+"Afghanistan",
+"Albanien",
+"Algerien",
+"Andorra",
+"Angola",
+"Antigua und Barbuda",
+"Argentinien",
+"Armenien",
+"Aruba",
+"Aserbaidschan",
+"Australien",
+"Bahamas",
+"Bahrain",
+"Bangladesch",
+"Barbados",
+"Belarus",
+"Belgien",
+"Belize",
+"Benin",
+"Bhutan",
+"Bolivien",
+"Bosnien",
+"Bosnien und Herzegowina",
+"Botswana",
+"Brasilien",
+"Brunei",
+"Bulgarien",
+"Burkina Faso",
+"Burundi",
+"Chile",
+"Cookinseln",
+"Costa Rica",
+"Curaçao",
+"Demokratische Republik Kongo",
+"Deutschland",
+"Dominica",
+"Dominikanische Republik",
+"Dschibuti",
+"Dänemark",
+"Ecuador",
+"El Salvador",
+"Elfenbeinküste",
+"Eritrea",
+"Estland",
+"Eswatini",
+"Fidschi",
+"Finnland",
+"Frankreich",
+"Föderierte Staaten von Mikronesien",
+"Gabun",
+"Gambia",
+"Georgien",
+"Ghana",
+"Grenada",
+"Griechenland",
+"Guatemala",
+"Guinea",
+"Guinea-Bissau",
+"Guyana",
+"Haiti",
+"Honduras",
+"Indien",
+"Indonesien",
+"Irak",
+"Iran",
+"Irland",
+"Island",
+"Israel",
+"Italien",
+"Jamaika",
+"Japan",
+"Jemen",
+"Jordanien",
+"Kambodscha",
+"Kamerun",
+"Kanada",
+"Kap Verde",
+"Kasachstan",
+"Katar",
+"Kenia",
+"Kirgisistan",
+"Kiribati",
+"Kolumbien",
+"Komoren",
+"Kosovo",
+"Kroatien",
+"Kuba",
+"Kuwait",
+"Königreich Dänemark",
+"Königreich der Niederlande",
+"Laos",
+"Lesotho",
+"Lettland",
+"Libanon",
+"Liberia",
+"Libyen",
+"Liechtenstein",
+"Litauen",
+"Luxemburg",
+"Madagaskar",
+"Malawi",
+"Malaysia",
+"Malediven",
+"Mali",
+"Malta",
+"Marokko",
+"Marshallinseln",
+"Mauretanien",
+"Mauritius",
+"Mexiko",
+"Monaco",
+"Mongolei",
+"Montenegro",
+"Mosambik",
+"Myanmar",
+"Namibia",
+"Nauru",
+"Nepal",
+"Neuseeland",
+"Nicaragua",
+"Niederlande",
+"Niger",
+"Nigeria",
+"Niue",
+"Nordkorea",
+"Nordmazedonien",
+"Norwegen",
+"Oman",
+"Osttimor",
+"Pakistan",
+"Palau",
+"Palästina (Staat)",
+"Panama",
+"Papua-Neuguinea",
+"Paraguay",
+"Peru",
+"Philippinen",
+"Polen",
+"Portugal",
+"Republik China (Taiwan)",
+"Republik Kongo",
+"Republik Moldau",
+"Republik Zypern",
+"Ruanda",
+"Rumänien",
+"Russland",
+"Salomonen",
+"Sambia",
+"Samoa",
+"San Marino",
+"Saudi-Arabien",
+"Schweden",
+"Schweiz",
+"Senegal",
+"Serbien",
+"Seychellen",
+"Sierra Leone",
+"Simbabwe",
+"Singapur",
+"Sint Maarten",
+"Slowakei",
+"Slowenien",
+"Somalia",
+"Somaliland",
+"Spanien",
+"Sri Lanka",
+"St. Kitts und Nevis",
+"St. Lucia",
+"St. Vincent und die Grenadinen",
+"Sudan",
+"Suriname",
+"Syrien",
+"São Tomé und Príncipe",
+"Südafrika",
+"Südkorea",
+"Südsudan",
+"Tadschikistan",
+"Tansania",
+"Thailand",
+"Togo",
+"Tonga",
+"Trinidad und Tobago",
+"Tschad",
+"Tschechien",
+"Tunesien",
+"Turkmenistan",
+"Tuvalu",
+"Türkei",
+"Türkische Republik Nordzypern",
+"Uganda",
+"Ukraine",
+"Ungarn",
+"Uruguay",
+"Usbekistan",
+"Vanuatu",
+"Vatikanstadt",
+"Venezuela",
+"Vereinigte Arabische Emirate",
+"Vereinigte Staaten",
+"Vereinigtes Königreich",
+"Vietnam",
+"Volksrepublik China",
+"Zentralafrikanische Republik",
+"Ägypten",
+"Äquatorialguinea",
+"Äthiopien",
+"Österreich"
+],
+"it": [
+"Afghanistan",
+"Albania",
+"Algeria",
+"Andorra",
+"Angola",
+"Antigua e Barbuda",
+"Arabia Saudita",
+"Argentina",
+"Armenia",
+"Aruba",
+"Australia",
+"Austria",
+"Azerbaigian",
+"Bahamas",
+"Bahrein",
+"Bangladesh",
+"Barbados",
+"Belgio",
+"Belize",
+"Benin",
+"Bhutan",
+"Bielorussia",
+"Birmania",
+"Bolivia",
+"Bosnia",
+"Bosnia ed Erzegovina",
+"Botswana",
+"Brasile",
+"Brunei",
+"Bulgaria",
+"Burkina Faso",
+"Burundi",
+"Cambogia",
+"Camerun",
+"Canada",
+"Capo Verde",
+"Ciad",
+"Cile",
+"Cina",
+"Cipro",
+"Cipro del Nord",
+"Città del Vaticano",
+"Colombia",
+"Comore",
+"Corea del Nord",
+"Corea del Sud",
+"Costa Rica",
+"Costa d'Avorio",
+"Croazia",
+"Cuba",
+"Curaçao",
+"Danimarca",
+"Dominica",
+"ESwatini",
+"Ecuador",
+"Egitto",
+"El Salvador",
+"Emirati Arabi Uniti",
+"Eritrea",
+"Estonia",
+"Etiopia",
+"Figi",
+"Filippine",
+"Finlandia",
+"Francia",
+"Gabon",
+"Gambia",
+"Georgia",
+"Germania",
+"Ghana",
+"Giamaica",
+"Giappone",
+"Gibuti",
+"Giordania",
+"Grecia",
+"Grenada",
+"Guatemala",
+"Guinea",
+"Guinea Equatoriale",
+"Guinea-Bissau",
+"Guyana",
+"Haiti",
+"Honduras",
+"India",
+"Indonesia",
+"Iran",
+"Iraq",
+"Irlanda",
+"Islanda",
+"Isole Cook",
+"Isole Marshall",
+"Isole Salomone",
+"Israele",
+"Italia",
+"Kazakistan",
+"Kenya",
+"Kirghizistan",
+"Kiribati",
+"Kosovo",
+"Kuwait",
+"Laos",
+"Lesotho",
+"Lettonia",
+"Libano",
+"Liberia",
+"Libia",
+"Liechtenstein",
+"Lituania",
+"Lussemburgo",
+"Macedonia del Nord",
+"Madagascar",
+"Malawi",
+"Malaysia",
+"Maldive",
+"Mali",
+"Malta",
+"Marocco",
+"Mauritania",
+"Mauritius",
+"Messico",
+"Moldavia",
+"Mongolia",
+"Montenegro",
+"Mozambico",
+"Namibia",
+"Nauru",
+"Nepal",
+"Nicaragua",
+"Niger",
+"Nigeria",
+"Niue",
+"Norvegia",
+"Nuova Zelanda",
+"Oman",
+"Paesi Bassi",
+"Pakistan",
+"Palau (stato)",
+"Panama",
+"Papua Nuova Guinea",
+"Paraguay",
+"Perù",
+"Polonia",
+"Portogallo",
+"Principato di Monaco",
+"Qatar",
+"Regno Unito",
+"Regno dei Paesi Bassi",
+"Regno di Danimarca",
+"Repubblica Ceca",
+"Repubblica Centrafricana",
+"Repubblica Democratica del Congo",
+"Repubblica Dominicana",
+"Repubblica del Congo",
+"Romania",
+"Ruanda",
+"Russia",
+"Saint Kitts e Nevis",
+"Saint Lucia",
+"Saint Vincent e Grenadine",
+"Samoa",
+"San Marino",
+"Senegal",
+"Serbia",
+"Seychelles",
+"Sierra Leone",
+"Singapore",
+"Sint Maarten",
+"Siria",
+"Slovacchia",
+"Slovenia",
+"Somalia",
+"Somaliland",
+"Spagna",
+"Sri Lanka",
+"Stati Federati di Micronesia",
+"Stati Uniti d'America",
+"Stato di Palestina",
+"Sudafrica",
+"Sudan",
+"Sudan del Sud",
+"Suriname",
+"Svezia",
+"Svizzera",
+"São Tomé e Príncipe",
+"Tagikistan",
+"Taiwan",
+"Tanzania",
+"Thailandia",
+"Timor Est",
+"Togo",
+"Tonga",
+"Trinidad e Tobago",
+"Tunisia",
+"Turchia",
+"Turkmenistan",
+"Tuvalu",
+"Ucraina",
+"Uganda",
+"Ungheria",
+"Uruguay",
+"Uzbekistan",
+"Vanuatu",
+"Venezuela",
+"Vietnam",
+"Yemen",
+"Zambia",
+"Zimbabwe"
+],
+"pt": [
+"Afeganistão",
+"Albânia",
+"Alemanha",
+"Andorra",
+"Angola",
+"Antígua e Barbuda",
+"Argentina",
+"Argélia",
+"Arménia",
+"Aruba",
+"Arábia Saudita",
+"Austrália",
+"Azerbaijão",
+"Bahamas",
+"Bahrein",
+"Bangladesh",
+"Barbados",
+"Belize",
+"Benim",
+"Bielorrússia",
+"Bolívia",
+"Botswana",
+"Brasil",
+"Brunei",
+"Bulgária",
+"Burquina Fasso",
+"Burundi",
+"Butão",
+"Bélgica",
+"Bósnia (região)",
+"Bósnia e Herzegovina",
+"Cabo Verde",
+"Camarões",
+"Camboja",
+"Canadá",
+"Catar",
+"Cazaquistão",
+"Chade",
+"Chile",
+"China",
+"Chipre",
+"Chéquia",
+"Colômbia",
+"Comores",
+"Coreia do Norte",
+"Coreia do Sul",
+"Costa Rica",
+"Costa do Marfim",
+"Croácia",
+"Cuba",
+"Curaçau",
+"Dinamarca",
+"Djibuti",
+"Dominica",
+"Egito",
+"El Salvador",
+"Emirados Árabes Unidos",
+"Equador",
+"Eritreia",
+"Eslováquia",
+"Eslovénia",
+"Espanha",
+"Essuatíni",
+"Estado da Palestina",
+"Estados Federados da Micronésia",
+"Estados Unidos",
+"Estónia",
+"Etiópia",
+"Fiji",
+"Filipinas",
+"Finlândia",
+"França",
+"Gabão",
+"Gana",
+"Geórgia",
+"Granada (país)",
+"Grécia",
+"Guatemala",
+"Guiana",
+"Guiné",
+"Guiné Equatorial",
+"Guiné-Bissau",
+"Gâmbia",
+"Haiti",
+"Honduras",
+"Hungria",
+"Ilhas Cook",
+"Ilhas Marshall",
+"Ilhas Salomão",
+"Indonésia",
+"Iraque",
+"Irlanda",
+"Irã",
+"Islândia",
+"Israel",
+"Itália",
+"Iémen",
+"Jamaica",
+"Japão",
+"Jordânia",
+"Kiribati",
+"Kosovo",
+"Kuwait",
+"Laos",
+"Lesoto",
+"Letónia",
+"Libéria",
+"Liechtenstein",
+"Lituânia",
+"Luxemburgo",
+"Líbano",
+"Líbia",
+"Macedónia do Norte",
+"Madagáscar",
+"Malawi",
+"Maldivas",
+"Mali",
+"Malta",
+"Malásia",
+"Marrocos",
+"Mauritânia",
+"Maurícia",
+"Moldávia",
+"Mongólia",
+"Montenegro",
+"Moçambique",
+"Myanmar",
+"México",
+"Mónaco",
+"Namíbia",
+"Nauru",
+"Nepal",
+"Nicarágua",
+"Nigéria",
+"Niue",
+"Noruega",
+"Nova Zelândia",
+"Níger",
+"Omã",
+"Palau",
+"Panamá",
+"Papua-Nova Guiné",
+"Paquistão",
+"Paraguai",
+"Países Baixos",
+"Peru",
+"Polónia",
+"Portugal",
+"Quirguistão",
+"Quénia",
+"Reino Unido",
+"Reino da Dinamarca",
+"Reino dos Países Baixos",
+"República Centro-Africana",
+"República Democrática do Congo",
+"República Dominicana",
+"República Turca de Chipre do Norte",
+"República do Congo",
+"Romênia",
+"Ruanda",
+"Rússia",
+"Samoa",
+"San Marino",
+"Santa Lúcia",
+"Seicheles",
+"Senegal",
+"Serra Leoa",
+"Singapura",
+"Somalilândia",
+"Somália",
+"Sri Lanka",
+"Sudão",
+"Sudão do Sul",
+"Suriname",
+"Suécia",
+"Suíça",
+"São Cristóvão e Neves",
+"São Martinho (Países Baixos)",
+"São Tomé e Príncipe",
+"São Vicente e Granadinas",
+"Sérvia",
+"Síria",
+"Tailândia",
+"Taiwan",
+"Tajiquistão",
+"Tanzânia",
+"Timor-Leste",
+"Togo",
+"Tonga",
+"Trindade e Tobago",
+"Tunísia",
+"Turquemenistão",
+"Turquia",
+"Tuvalu",
+"Ucrânia",
+"Uganda",
+"Uruguai",
+"Usbequistão",
+"Vanuatu",
+"Vaticano",
+"Venezuela",
+"Vietnã",
+"Zimbabwe",
+"Zâmbia",
+"África do Sul",
+"Áustria",
+"Índia"
+]
+}
+}

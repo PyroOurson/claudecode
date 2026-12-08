@@ -1,0 +1,14 @@
+[
+["Move the call window with the arrow keys", "Déplace la fenêtre d’appel avec les flèches du clavier", "Mueve la ventana de llamada con las flechas del teclado", "Verschiebe das Anruffenster mit den Pfeiltasten", "Sposta la finestra della chiamata con le frecce della tastiera", "Move a janela da chamada com as setas do teclado"],
+["Resize the call window with the arrow keys", "Redimensionne la fenêtre d’appel avec les flèches du clavier", "Cambia el tamaño de la ventana de llamada con las flechas del teclado", "Ändere die Größe des Anruffensters mit den Pfeiltasten", "Ridimensiona la finestra della chiamata con le frecce della tastiera", "Redimensiona a janela da chamada com as setas do teclado"],
+["Switch to speaker view", "Passer en vue intervenant", "Cambiar a vista de orador", "Zur Sprecheransicht wechseln", "Passa alla vista relatore", "Mudar para a vista de orador"],
+["Switch to grid view", "Passer en vue mosaïque", "Cambiar a vista de cuadrícula", "Zur Rasteransicht wechseln", "Passa alla vista a griglia", "Mudar para a vista em grelha"],
+["Maximise the call", "Agrandir l’appel", "Maximizar la llamada", "Anruf maximieren", "Ingrandisci la chiamata", "Maximizar a chamada"],
+["Restore the call size", "Rétablir la taille de l’appel", "Restaurar el tamaño de la llamada", "Normale Größe wiederherstellen", "Ripristina le dimensioni della chiamata", "Repor o tamanho da chamada"],
+["Exit full screen", "Quitter le plein écran", "Salir de pantalla completa", "Vollbild beenden", "Esci da schermo intero", "Sair do ecrã inteiro"],
+["Hide self view", "Masquer ma propre image", "Ocultar mi imagen", "Eigenes Bild ausblenden", "Nascondi la mia immagine", "Ocultar a minha imagem"],
+["Show self view", "Afficher ma propre image", "Mostrar mi imagen", "Eigenes Bild einblenden", "Mostra la mia immagine", "Mostrar a minha imagem"],
+["Picture in picture", "Image dans l’image", "Imagen en imagen", "Bild im Bild", "Immagine nell’immagine", "Imagem na imagem"],
+["Pin {u}", "Épingler {u}", "Fijar a {u}", "{u} anheften", "Fissa {u}", "Afixar {u}"],
+["Unpin {u}", "Désépingler {u}", "Dejar de fijar a {u}", "{u} nicht mehr anheften", "Non fissare più {u}", "Desafixar {u}"]
+]
