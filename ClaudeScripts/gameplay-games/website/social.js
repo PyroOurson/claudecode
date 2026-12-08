@@ -300,7 +300,7 @@ function soStatus(id) {
 }
 function soLive() {
   const n = Date.now() - PB.at < 110000 ? Math.max(PB.n, 1) : 0, pill = $('#onl');
-  if (pill) { pill.hidden = !SB.user || !n; pill.querySelector('b').textContent = n; pill.title = auT(n === 1 ? '1 player online' : '{n} players online').replace('{n}', n); }
+  if (pill) { pill.hidden = !SB.user || !n; pill.querySelector('b').textContent = numFmt(n); pill.title = auT(n === 1 ? '1 player online' : '{n} players online').replace('{n}', numFmt(n)); }
   cardPills();
   if (openK === 'friends' && FR.list) frDraw();
   if (DM.cv) dmHead();
@@ -653,7 +653,7 @@ function cvLeave() {
   const had = !!DM.cv;
   if (DM.ed) { DM.ed = null; DM.keep = ''; }
   DM.cv = null; DM.open = null; DM.rp = null; DM.fq = null;
-  soMenuX(true); soOvX(true);
+  soMenuX(true); soOvX(true); dmUrlsDrop();
   return had;
 }
 function dmBack() {
@@ -1234,21 +1234,33 @@ function dmRow(m, anim, grp) {
   const cls = 'ch-r' + (me ? ' me' : '') + (anim ? ' new' : '') + (grp ? ' so-g' : '') + (g && !me ? ' ch-gr' : '') + (m.deleted_at ? ' ch-dl' : '') + cmCls(m);
   return `<div class="${cls}" data-mid="${id}" title="${esc(d.toLocaleString())}">${who}<div class="ch-ln">${av}<div class="ch-bw">${cmFwd(m)}${q}${b}</div>${mb}</div>${rx}${t}</div>`;
 }
-async function dmImg(img) {
-  const p = img.dataset.path;
-  if (!p) return;
+function dmUrl(p) {
   const k = DM.urls.get(p);
-  if (!img.dataset.rt) { img.dataset.rt = '1'; img.addEventListener('error', () => { if (img.dataset.rt === '1' && img.getAttribute('src')) { img.dataset.rt = '2'; DM.urls.delete(p); dmImg(img); } }); }
-  if (k && k.u && Date.now() - k.at < 3000000) { img.src = k.u; return; }
-  try {
-    const c = await sbClient();
-    const { data, error } = await c.storage.from('dm').createSignedUrl(p, 3600);
-    if (error || !data) throw error;
-    let u = data.signedUrl;
-    try { const x = new URL(u); u = SBN.url(x.pathname + x.search); } catch (e) {}
-    DM.urls.set(p, { u, at: Date.now() });
-    img.src = u;
-  } catch (e) { img.alt = auT('Picture not available'); img.classList.add('bad'); }
+  if (k) return k.p;
+  const e = { p: null, u: '' };
+  e.p = fxBlob('dm', p, true).then(b => { const u = URL.createObjectURL(b); if (DM.urls.get(p) === e) e.u = u; else setTimeout(() => URL.revokeObjectURL(u), 60000); return u; }, x => { if (DM.urls.get(p) === e) DM.urls.delete(p); throw x; });
+  DM.urls.set(p, e);
+  return e.p;
+}
+function dmUrlDrop(p) { const e = DM.urls.get(p); if (e && e.u) URL.revokeObjectURL(e.u); DM.urls.delete(p); }
+function dmUrlsDrop(all) {
+  const keep = new Set();
+  if (!all) { DM.inbox.forEach(c => { if (c.pic) keep.add(c.pic); }); Object.keys(DM.grp).forEach(k => { const g = DM.grp[k]; if (g && g.pic) keep.add(g.pic); }); }
+  [...DM.urls.keys()].forEach(p => { if (!keep.has(p)) dmUrlDrop(p); });
+  const m = $('#chat .ch-m');
+  if (m && m._io) m._io.disconnect();
+}
+function dmImg(img) {
+  const p = img.dataset.path, k = p && DM.urls.get(p), box = p && !(k && k.u) && img.loading === 'lazy' && typeof IntersectionObserver === 'function' ? img.closest('.ch-m') : null;
+  if (!p) return;
+  if (!box) { dmImgGo(img); return; }
+  if (!box._io) box._io = new IntersectionObserver(L => L.forEach(x => { if (x.isIntersecting) { box._io.unobserve(x.target); dmImgGo(x.target); } }), { root: box, rootMargin: '600px 0px' });
+  box._io.observe(img);
+}
+async function dmImgGo(img) {
+  const p = img.dataset.path;
+  if (!img.dataset.rt) { img.dataset.rt = '1'; img.addEventListener('error', () => { if (img.dataset.rt === '1' && img.getAttribute('src')) { img.dataset.rt = '2'; const e = DM.urls.get(p); if (e && e.u === img.getAttribute('src')) dmUrlDrop(p); img.removeAttribute('src'); dmImgGo(img); } }); }
+  try { img.src = await dmUrl(p); } catch (e) { img.alt = auT('Picture not available'); img.classList.add('bad'); }
 }
 const dmCanEdit = m => !!m && m.mine && m.kind === 'text' && !m.deleted_at && (adIsAdmin() || Date.now() - Date.parse(m.at) < 864e5);
 function dmBar() {
@@ -1320,7 +1332,7 @@ async function dmImage(file) {
       c2.getContext('2d').drawImage(bm, 0, 0, cw, ch);
       blob = await new Promise(r => c2.toBlob(r, 'image/webp', .85));
       if (!blob || blob.type !== 'image/webp') blob = await new Promise(r => c2.toBlob(r, 'image/jpeg', .85));
-      ext = blob.type === 'image/webp' ? 'webp' : 'jpg'; w = cw; h = ch;
+      ext = { 'image/webp': 'webp', 'image/png': 'png' }[blob.type] || 'jpg'; w = cw; h = ch;
     }
     bm.close && bm.close();
     const path = SB.user.id + '/' + cv.id + '/' + fxId() + '.' + ext;
@@ -1797,7 +1809,7 @@ async function grpPicUp(gid, file) {
   c2.getContext('2d').drawImage(bm, (bm.width - s) / 2, (bm.height - s) / 2, s, s, 0, 0, 256, 256);
   bm.close && bm.close();
   let blob = await new Promise(r => c2.toBlob(r, 'image/webp', .85)), ext = 'webp';
-  if (!blob || blob.type !== 'image/webp') { blob = await new Promise(r => c2.toBlob(r, 'image/jpeg', .85)); ext = 'jpg'; }
+  if (!blob || blob.type !== 'image/webp') { blob = await new Promise(r => c2.toBlob(r, 'image/jpeg', .85)); ext = blob && blob.type === 'image/png' ? 'png' : 'jpg'; }
   const path = SB.user.id + '/' + gid + '/' + fxId() + '.' + ext, c = await sbClient();
   const { error } = await c.storage.from('dm').upload(path, blob, { contentType: blob.type, upsert: false });
   if (error) throw error;
@@ -2020,7 +2032,7 @@ function soStop() {
   pbStop(false);
   rtStop(); dmClose();
   if (DM.dk) try { localStorage.removeItem(DM.dk); } catch (e) {}
-  DM.inbox = []; DM.unread = 0; DM.msgs = []; DM.last = {}; DM.urls.clear(); DM.grp = {}; DM.dr = {}; DM.dk = ''; DM.miss = false; DM.shown = new Set(); DM.ren = null;
+  DM.inbox = []; DM.unread = 0; DM.msgs = []; DM.last = {}; dmUrlsDrop(true); DM.grp = {}; DM.dr = {}; DM.dk = ''; DM.miss = false; DM.shown = new Set(); DM.ren = null;
   SO.pend = SO.want = null; SO.last = null; SO.v = 'list'; SO.key = ''; SO.ty = {}; SO.gty = {}; SO.rep = SO.bc = null; SO.more = false; clearInterval(SO.pt);
   BL.ids = new Set(); BL.list = null; BL.key = '';
   NT.on = {}; ntClear();

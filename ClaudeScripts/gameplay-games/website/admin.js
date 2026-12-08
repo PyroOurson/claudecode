@@ -777,7 +777,7 @@ Object.assign(AL_T, { ip_ban: '{a} banned the address {ip}', ip_unban: '{a} lift
 Object.assign(AL_T, { party_pull: '{a} brought {t} into their party', party_enter: '{a} joined a private party hosted by {t}', party_close: '{a} closed a party hosted by {t}', party_remove: '{a} removed {t} from a party' });
 Object.assign(AL_T, { join_group_call: '{a} joined a call in a group created by {t}' });
 Object.assign(AL_T, { chat_delete_dm: '{a} deleted a private message sent by {t}', chat_delete_group: '{a} deleted a group chat message sent by {t}' });
-Object.assign(AL_T, { chat_extra: '{a} read message details (locations, poll votes, view once openings)', story_viewers: '{a} looked at who viewed a story by {t}', call_dm: '{a} called {t}, who is not their friend' });
+Object.assign(AL_T, { chat_extra: '{a} read message details (locations, poll votes, view once openings)', story_viewers: '{a} looked at who viewed a story by {t}', call_dm: '{a} called {t}, who is not their friend', group_add: '{a} added {t} to the group “{g}”' });
 function alSite(d) {
   const a = d.after || {}, b = d.before || {}, out = [], ga = new Set(a.disabled_games || []), gb = new Set(b.disabled_games || []);
   if (!!a.maintenance !== !!b.maintenance) out.push(auT(a.maintenance ? 'Maintenance mode on' : 'Maintenance mode off'));

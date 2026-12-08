@@ -19,7 +19,7 @@ const state = () => { const v = s => { const e = document.querySelector(s); if (
     const t0 = Date.now();
     while (Date.now() - t0 < 4500) { let s = 'nav'; try { s = await v.page.evaluate(state); } catch (e) {} if (seen[seen.length - 1] !== s) seen.push(s); await new Promise(r => setTimeout(r, 30)); }
     await nav;
-    const ok1 = seen.join('>').replace(/^nav>|blank>/g, '') === 'skeleton>password';
+    const ok1 = seen.join('>').replace(/^((nav|blank)>)+|blank>/g, '') === 'skeleton>password';
     console.log((ok1 ? 'PASS' : 'FAIL') + ' locked gate, slow backend: skeleton then the password form once: ' + seen.join(' > '));
     fails += ok1 ? 0 : 1;
     await v.page.fill('#p', 'wrong-password');

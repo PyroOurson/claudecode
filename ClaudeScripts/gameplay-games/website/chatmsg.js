@@ -1,4 +1,4 @@
-const CM = { sel: null, pins: [], pi: 0, timer: 0, tk: '', ck: '', got: {}, more: new Set(), maps: new Set(), au: null, auId: 0, spd: 1, rec: null, hold: null, emo: null, mp: null, out: [], ol: 0, tray: null, fwd: null, loc: null, vw: null, undo: null, ptr: 0, poll: null };
+const CM = { sel: null, pins: [], pi: 0, timer: 0, tk: '', ck: '', got: {}, more: new Set(), maps: new Set(), au: null, auId: 0, auU: '', spd: 1, rec: null, hold: null, emo: null, mp: null, out: [], ol: 0, tray: null, fwd: null, loc: null, vw: null, undo: null, ptr: 0, poll: null };
 const CM_ICO = {
   fwd: '<svg viewBox="0 0 24 24"><path d="M14 5l7 7-7 7M21 12H10a6 6 0 0 0-6 6v1"/></svg>',
   mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
@@ -55,26 +55,6 @@ function cmErr(e, fb) {
   const T = [['feature_off', 'This is turned off for now.'], ['cannot_forward', 'This message cannot be forwarded.'], ['once_opened', 'You already opened it.'], ['once_expired', 'This view once message has expired.'], ['once_sender', 'You cannot open your own view once message.'], ['poll_closed', 'This poll is closed.'], ['Bad vote', 'Pick one answer.'], ['not_admin', 'Only group admins can do that.'], ['cannot_pin', 'This message cannot be pinned.'], ['Bad location', 'Could not send the location. Try again.'], ['Write a question', 'Write a question.'], ['bad_words', 'Choose other words.'], ['Bad poll', 'Write 2 to 12 different answers.'], ['Bad voice message', 'Could not send the voice message. Try again.'], ['Attachment too large', 'That voice message is too long.'], ['Bad timer', 'Pick one of the times shown.'], ['Too many stars', 'You have starred too many messages. Unstar some first.']];
   const x = T.find(t => m.indexOf(t[0]) >= 0);
   return x ? auT(x[1]) : soErr2(e, fb);
-}
-async function cmUrl(p) {
-  const k = DM.urls.get(p);
-  if (k && k.u && Date.now() - k.at < 3000000) return k.u;
-  const c = await sbClient(), { data, error } = await c.storage.from('dm').createSignedUrl(p, 3600);
-  if (error || !data) throw error || new Error('no url');
-  let u = data.signedUrl;
-  try { const x = new URL(u); u = SBN.url(x.pathname + x.search); } catch (e) {}
-  DM.urls.set(p, { u, at: Date.now() });
-  return u;
-}
-async function cmTok() {
-  const c = await sbClient(), r = await c.auth.getSession(), t = r && r.data && r.data.session ? r.data.session.access_token : null;
-  if (!t) throw new Error('Not signed in');
-  return t;
-}
-async function cmBlobOnce(p) {
-  const r = await fetch(SBN.url('/storage/v1/object/authenticated/dm/' + p), { headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + await cmTok() }, cache: 'no-store', credentials: 'omit' });
-  if (!r.ok) throw new Error('HTTP ' + r.status);
-  return await r.blob();
 }
 function cmMk(t) {
   const q = DM.fq && DM.fq.q || '';
@@ -527,7 +507,7 @@ async function cmStarred(cv) {
   catch (e) { if (ov.isConnected) ov.querySelector('.so-ovb').innerHTML = `<div class="so-empty"><span>${esc(cmErr(e, 'Could not load. Check your connection and try again.'))}</span></div>`; return; }
   if (!ov.isConnected) return;
   const M = new Map(((r && r.msgs) || []).map(m => [+m.id, m])), L = ((r && r.stars) || []).map(s => ({ s, m: M.get(+s.id) })).filter(x => x.m && !(x.m.from !== cmMe() && blHas(x.m.from)));
-  ov.querySelector('.so-ovb').innerHTML = (cv ? `<p class="so-ovp">${esc(cmT('Starred messages in {c}. Only you see your stars.', { c: cvTitle(cv) }))}</p>` : `<p class="so-ovp">${esc(auT('Your starred messages from all your chats. Only you see your stars.'))}</p>`) + (L.length ? L.map(({ s, m }) => { const nm = m.from === cmMe() ? auT('You') : soUName(m.from, s.k === 'group' ? s.c : null, m.name); return `<div class="cm-sr"><button class="cm-srb" type="button" data-ch="cmsgo" data-k="${esc(s.k)}" data-c="${esc(s.c)}" data-id="${+m.id}"><span class="cm-srh"><b translate="no">${esc(nm)}</b>${cv ? '' : `<span translate="no">${esc(cvTitle({ k: s.k, id: s.c }))}</span>`}<time>${esc(cmWhen(m.at))}</time></span><span class="cm-srt" translate="no">${esc(dmSnip(m))}</span></button>${cmIb('cmsun', SO_ICO.star, 'Unstar', 'x cm-sun', ` data-id="${+m.id}"`)}</div>`; }).join('') : `<div class="so-empty">${SO_ICO.star}<b>${esc(auT('No starred messages'))}</b><span>${esc(auT('Star a message from its menu to find it here later.'))}</span></div>`);
+  ov.querySelector('.so-ovb').innerHTML = (cv ? `<p class="so-ovp">${esc(cmT('Starred messages in {c}. Only you see your stars.', { c: cvTitle(cv) }))}</p>` : `<p class="so-ovp">${esc(auT('Your starred messages from all your chats. Only you see your stars.'))}</p>`) + (L.length ? L.map(({ s, m }) => { const nm = m.from === cmMe() ? auT('You') : soUName(m.from, s.k === 'group' ? s.c : null, m.name); return `<div class="cm-sr"><button class="cm-srb" type="button" data-ch="cmsgo" data-k="${esc(s.k)}" data-c="${esc(s.c)}" data-id="${+m.id}"><span class="cm-srh"><b translate="no">${esc(nm)}</b>${cv || (s.k === 'dm' && m.from !== cmMe()) ? '' : `<span translate="no">${esc(cvTitle({ k: s.k, id: s.c }))}</span>`}<time>${esc(cmWhen(m.at))}</time></span><span class="cm-srt" translate="no">${esc(dmSnip(m))}</span></button>${cmIb('cmsun', SO_ICO.star, 'Unstar', 'x cm-sun', ` data-id="${+m.id}"`)}</div>`; }).join('') : `<div class="so-empty">${SO_ICO.star}<b>${esc(auT('No starred messages'))}</b><span>${esc(auT('Star a message from its menu to find it here later.'))}</span></div>`);
 }
 async function cmPin(m, on) {
   try { await adRpc('chat_msg_pin', { p_msg: m.id, p_on: !!on }); toast(auT(on ? 'Message pinned' : 'Message unpinned')); CM.pi = 0; dmThread(); }
@@ -595,9 +575,7 @@ const CM_MIME = { webm: 'audio/webm', ogg: 'audio/ogg', m4a: 'audio/mp4' };
 async function cmCopyFile(m, t) {
   const p = m.meta && m.meta.path;
   if (!p) throw new Error('Bad file');
-  const r = await fetch(await cmUrl(p), { credentials: 'omit' });
-  if (!r.ok) throw new Error('HTTP ' + r.status);
-  const blob = await r.blob(), ext = String(p.split('.').pop() || '').toLowerCase(), path = SB.user.id + '/' + t.id + '/' + fxId() + '.' + ext;
+  const blob = await fxBlob('dm', p, true), ext = String(p.split('.').pop() || '').toLowerCase(), path = SB.user.id + '/' + t.id + '/' + fxId() + '.' + ext;
   await fxPut('dm', path, blob, CM_MIME[ext] || FX_EXT[ext] || blob.type);
   return { path, name: m.meta.name || m.body || '' };
 }
@@ -630,13 +608,13 @@ function cmPlay(b) {
 async function cmVcStart(vc, f) {
   const id = +vc.dataset.vid;
   cmStop();
-  let src = vc.dataset.src || '';
+  let src = vc.dataset.src || '', own = '';
   CM.auId = id;
-  if (!src) { try { src = await cmUrl(vc.dataset.vp); } catch (e) { CM.auId = 0; toast(auT('Could not play the voice message.')); return; } }
-  if (CM.auId !== id) return;
+  if (!src) { try { src = own = URL.createObjectURL(await fxBlob('dm', vc.dataset.vp, true)); } catch (e) { CM.auId = 0; toast(auT('Could not play the voice message.')); return; } }
+  if (CM.auId !== id) { if (own) URL.revokeObjectURL(own); return; }
   const a = new Audio(), sync = () => cmVcDraw(id);
   a.preload = 'auto'; a.src = src; a.playbackRate = CM.spd;
-  CM.au = a;
+  CM.au = a; CM.auU = own;
   ['play', 'pause', 'timeupdate', 'loadedmetadata'].forEach(k => a.addEventListener(k, sync));
   a.addEventListener('ended', () => { try { a.currentTime = 0; } catch (e) {} a.pause(); sync(); });
   a.addEventListener('error', () => { if (CM.au === a) { toast(auT('Could not play the voice message.')); cmStop(); } });
@@ -644,9 +622,10 @@ async function cmVcStart(vc, f) {
   a.play().catch(() => {});
 }
 function cmStop() {
-  const a = CM.au, id = CM.auId;
-  CM.au = null; CM.auId = 0;
+  const a = CM.au, id = CM.auId, u = CM.auU;
+  CM.au = null; CM.auId = 0; CM.auU = '';
   if (a) { try { a.pause(); a.removeAttribute('src'); a.load(); } catch (e) {} }
+  if (u) URL.revokeObjectURL(u);
   if (id) cmVcDraw(id);
 }
 function cmSeek(vc, f) {
@@ -815,7 +794,7 @@ async function cmPic(f) {
     c2.getContext('2d').drawImage(bm, 0, 0, cw, ch);
     blob = await new Promise(r => c2.toBlob(r, 'image/webp', .85));
     if (!blob || blob.type !== 'image/webp') blob = await new Promise(r => c2.toBlob(r, 'image/jpeg', .85));
-    ext = blob.type === 'image/webp' ? 'webp' : 'jpg'; w = cw; h = ch;
+    ext = { 'image/webp': 'webp', 'image/png': 'png' }[blob.type] || 'jpg'; w = cw; h = ch;
   }
   if (bm.close) bm.close();
   return { blob, ext, w, h };
@@ -841,7 +820,7 @@ async function cmOnceOpen(m) {
     let r;
     try { r = await adRpc('chat_once_open', { p_msg: m.id }); } catch (e) { toast(cmErr(e, 'Could not open it. Try again.')); dmThread(); return; }
     let blob;
-    try { blob = await cmBlobOnce(r.path); } catch (e) { toast(auT('Could not open it. Try again within a minute.')); return; }
+    try { blob = await fxBlob('dm', r.path); } catch (e) { toast(auT('Could not open it. Try again within a minute.')); return; }
     cmOnceView(m, URL.createObjectURL(blob), r);
   } finally { CM.onceBusy = false; }
 }
@@ -947,7 +926,7 @@ async function cmViewDraw() {
   w.querySelector('[data-ch="cmvn"]').hidden = V.i >= V.L.length - 1;
   img.alt = auT('Picture from {u}').replace('{u}', nm);
   const want = m.id;
-  try { const u = await cmUrl(m.meta.path); if (CM.vw === V && V.L[V.i].id === want) img.src = u; } catch (e) { img.removeAttribute('src'); img.alt = auT('Picture not available'); }
+  try { const u = await dmUrl(m.meta.path); if (CM.vw === V && V.L[V.i].id === want) img.src = u; } catch (e) { img.removeAttribute('src'); img.alt = auT('Picture not available'); }
 }
 function cmViewApply() { const V = CM.vw; if (!V) return; const img = V.w.querySelector('.cm-lvs img'); img.style.transform = `translate(${V.x}px,${V.y}px) scale(${V.z})`; img.style.cursor = V.z > 1 ? 'grab' : 'zoom-in'; }
 function cmViewZ(f) { const V = CM.vw; if (!V) return; V.z = f === 0 ? 1 : Math.min(5, Math.max(1, V.z * f)); if (V.z === 1) V.x = V.y = 0; cmViewApply(); }
@@ -959,9 +938,7 @@ async function cmViewDl(b) {
   const m = V.L[V.i], ext = String(m.meta.path.split('.').pop() || 'jpg').toLowerCase();
   b.disabled = true;
   try {
-    const r = await fetch(await cmUrl(m.meta.path), { credentials: 'omit' });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const u = URL.createObjectURL(await r.blob()), a = document.createElement('a');
+    const u = URL.createObjectURL(await fxBlob('dm', m.meta.path, true)), a = document.createElement('a');
     a.href = u; a.download = 'gameplay-picture-' + m.id + '.' + ext; document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(u), 4000);
   } catch (e) { toast(auT('Could not download the picture. Try again.')); }

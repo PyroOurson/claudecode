@@ -481,7 +481,8 @@ function stoCompose() {
   const ta = el.querySelector('textarea'), card = el.querySelector('.sy-ed'), cnt = el.querySelector('.sy-cnt'), fi = el.querySelector('input[type=file]'), note = el.querySelector('.sy-note');
   const say = (m, k) => { note.textContent = m || ''; note.className = 'note sy-note' + (k ? ' ' + k : ''); };
   const vc = el.querySelector('.sy-vr');
-  const look = () => { card.className = `sy-card sy-bg${C.bg} sy-f${C.font} sy-ed`; card.style.setProperty('--fs', stoFs(ta.value) + 'px'); cnt.textContent = ta.value.length + ' / 700'; el.querySelectorAll('[data-st="bg"]').forEach(b => b.setAttribute('aria-checked', String(+b.dataset.i === C.bg))); if (vc) vc.className = `sy-card sy-bg${C.bg} sy-vc sy-vr${C.rec ? ' on' : ''}${C.voice ? ' done' : ''}`; };
+  const grow = !(window.CSS && CSS.supports && CSS.supports('field-sizing', 'content'));
+  const look = () => { card.className = `sy-card sy-bg${C.bg} sy-f${C.font} sy-ed`; card.style.setProperty('--fs', stoFs(ta.value) + 'px'); if (grow && ta.offsetParent) { ta.style.height = '0'; ta.style.height = ta.scrollHeight + 'px'; } cnt.textContent = ta.value.length + ' / 700'; el.querySelectorAll('[data-st="bg"]').forEach(b => b.setAttribute('aria-checked', String(+b.dataset.i === C.bg))); if (vc) vc.className = `sy-card sy-bg${C.bg} sy-vc sy-vr${C.rec ? ' on' : ''}${C.voice ? ' done' : ''}`; };
   C.look = look; C.say = say;
   const mode = m => { if (m !== 'voice' && C.rec) stoRecStop(el); if (m !== 'voice' && C.au) C.au.pause(); C.mode = m; el.querySelectorAll('[data-st="tm"]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.m === m))); el.querySelector('.sy-ct').hidden = m !== 'text'; el.querySelector('.sy-ci').hidden = m !== 'image'; const cv = el.querySelector('.sy-cv'); if (cv) cv.hidden = m !== 'voice'; say(''); if (m === 'text' && !auCoarse()) ta.focus({ preventScroll: true }); };
   const pic = f => {
@@ -651,7 +652,7 @@ async function stoShrink(file) {
     c2.getContext('2d').drawImage(bm, 0, 0, cw, chh);
     blob = await new Promise(r => c2.toBlob(r, 'image/webp', .85));
     if (!blob || blob.type !== 'image/webp') blob = await new Promise(r => c2.toBlob(r, 'image/jpeg', .85));
-    ext = blob.type === 'image/webp' ? 'webp' : 'jpg'; w = cw; h = chh;
+    ext = { 'image/webp': 'webp', 'image/png': 'png' }[blob.type] || 'jpg'; w = cw; h = chh;
   }
   bm.close && bm.close();
   return { blob, ext, w, h };

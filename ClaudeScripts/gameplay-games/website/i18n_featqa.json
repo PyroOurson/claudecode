@@ -54,5 +54,13 @@
   "{a} hat {t} angerufen, ohne befreundet zu sein",
   "{a} ha chiamato {t}, che non è suo amico",
   "{a} ligou a {t}, que não é seu amigo"
+ ],
+ [
+  "{a} added {t} to the group “{g}”",
+  "{a} a ajouté {t} à la discussion de groupe « {g} »",
+  "{a} añadió a {t} al chat de grupo «{g}»",
+  "{a} hat {t} zum Gruppenchat „{g}“ hinzugefügt",
+  "{a} ha aggiunto {t} alla chat di gruppo «{g}»",
+  "{a} adicionou {t} à conversa de grupo “{g}”"
  ]
 ]

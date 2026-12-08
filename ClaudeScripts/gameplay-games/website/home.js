@@ -63,7 +63,7 @@ function hmInfo(g) {
   let el = box.querySelector('.hm-like');
   const x = hmLike(g.id), staff = typeof adIsAdmin === 'function' && adIsAdmin();
   if (!x || (x.h && !staff)) { if (el) el.remove(); return; }
-  const txt = auT('{p} % liked').replace('{p}', x.pct) + ' · ' + auT(x.n === 1 ? '{n} vote' : '{n} votes').replace('{n}', x.n.toLocaleString(window.gpI18n ? gpI18n.lang : 'en'));
+  const txt = auT('{p} % liked').replace('{p}', x.pct) + ' · ' + auT(x.n === 1 ? '{n} vote' : '{n} votes').replace('{n}', numFmt(x.n));
   const h = `<dt>Players' opinion</dt><dd><span>${esc(txt)}</span>${staff ? `<button class="link hm-hide" type="button" data-hmhide="${x.h ? 0 : 1}">${x.h ? 'Hidden from players · Show' : 'Hide from players'}</button>` : ''}</dd>`;
   if (!el) { el = document.createElement('div'); el.className = 'hm-like'; box.append(el); }
   if (el.dataset.h !== h) { el.innerHTML = h; el.dataset.h = h; }
@@ -172,7 +172,7 @@ function hmToday(browse) {
   hmWelcome(browse);
   if (!list.length) { if (sec) sec.hidden = true; return; }
   const s = hmSec('today', false), done = list.filter(g => hmPlayedToday(g.id)).length, st = hmOn('streak') ? streakNow() : 0;
-  const stH = st > 0 ? `<button class="hm-st" type="button" data-hmst="${st}" aria-label="${esc(auT(st === 1 ? '{n} day in a row' : '{n} days in a row').replace('{n}', st))}" title="${esc(auT(st === 1 ? '{n} day in a row' : '{n} days in a row').replace('{n}', st))}">${HM_ICO.flame}<b>${st}</b></button>` : '';
+  const stH = st > 0 ? `<button class="hm-st" type="button" data-hmst="${st}" aria-label="${esc(auT(st === 1 ? '{n} day in a row' : '{n} days in a row').replace('{n}', numFmt(st)))}" title="${esc(auT(st === 1 ? '{n} day in a row' : '{n} days in a row').replace('{n}', numFmt(st)))}">${HM_ICO.flame}<b>${numFmt(st)}</b></button>` : '';
   const chips = list.map(g => { const d = hmPlayedToday(g.id); return `<a class="chip hm-c${d ? ' hm-done' : ''}" href="${href(g.id)}" data-id="${g.id}" data-src="today" style="--c:${tint(g)}"${d ? ` aria-label="${esc(auT('{g}, played today').replace('{g}', g.title))}"` : ''}><i class="hm-art">${hmImg(g)}</i><span translate="no">${esc(g.title)}</span>${d ? HM_ICO.check : ''}</a>`; }).join('');
   const h = `<div class="row-head"><h2 id="todayh">Today</h2>${stH}<span class="count hm-n">${esc(auT('{n} of {m} played today').replace('{n}', done).replace('{m}', list.length))}</span>${hmNavH()}</div><div class="hm-row" role="list">${chips}</div>`;
   if (h !== HM.html) {
@@ -223,7 +223,7 @@ function hmClick(e) {
   const nb = t.closest('[data-hmnav]');
   if (nb) { const row = nb.closest('section').querySelector('.hm-row'); row.scrollBy({ left: +nb.dataset.hmnav * row.clientWidth * .8, behavior: motionOK() ? 'smooth' : 'instant' }); return; }
   const sb = t.closest('[data-hmst]');
-  if (sb) { const n = +sb.dataset.hmst; toast(auT(n === 1 ? '{n} day in a row. One rest day a week keeps your streak going.' : '{n} days in a row. One rest day a week keeps your streak going.').replace('{n}', n)); track('ui', { streak: n }); return; }
+  if (sb) { const n = +sb.dataset.hmst; toast(auT(n === 1 ? '{n} day in a row. One rest day a week keeps your streak going.' : '{n} days in a row. One rest day a week keeps your streak going.').replace('{n}', numFmt(n))); track('ui', { streak: n }); return; }
   const lb = t.closest('[data-hmlike]');
   if (lb) {
     const W = hmWel(), k = lb.dataset.hmlike, on = !W.likes.includes(k);
@@ -251,7 +251,7 @@ function hmProfile() {
   const st = hmOn('streak') ? streakNow() : 0;
   if (!st) { if (el) el.remove(); return; }
   if (!el) { el = document.createElement('span'); el.className = 'hm-pst'; const t = box.querySelector('.tiles'); if (t) t.before(el); else box.append(el); }
-  const txt = auT(st === 1 ? '{n} day in a row' : '{n} days in a row').replace('{n}', st);
+  const txt = auT(st === 1 ? '{n} day in a row' : '{n} days in a row').replace('{n}', numFmt(st));
   const h = HM_ICO.flame + `<span>${esc(txt)}</span>`;
   if (el.dataset.h !== h) { el.innerHTML = h; el.dataset.h = h; el.setAttribute('translate', 'no'); el.title = auT('One rest day a week keeps your streak going.'); }
 }

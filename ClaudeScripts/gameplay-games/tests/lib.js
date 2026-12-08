@@ -1,8 +1,40 @@
-const { chromium } = (() => { for (const m of ['playwright', 'C:/tmp/pw/node_modules/playwright', '/opt/node22/lib/node_modules/playwright']) { try { return require(m); } catch (e) {} } throw new Error('playwright not found'); })();
+const PW = (() => { for (const m of ['playwright', 'C:/tmp/pw/node_modules/playwright', '/opt/node22/lib/node_modules/playwright']) { try { return require(m); } catch (e) {} } throw new Error('playwright not found'); })();
+const { chromium } = PW;
+const ENGINE = /^(firefox|webkit)$/i.test(process.env.GP_ENGINE || '') ? process.env.GP_ENGINE.toLowerCase() : 'chromium';
+const DEVICES = { iphone: 'iPhone 13', ipad: 'iPad (gen 7)' };
+const DEVICE = DEVICES[(process.env.GP_DEVICE || '').toLowerCase()] || null;
+const FF_PREFS = { 'media.navigator.streams.fake': true, 'media.navigator.permission.disabled': true, 'media.autoplay.default': 0, 'media.autoplay.blocking_policy': 0 };
+const engine = PW[ENGINE];
+const engineExe = n => { const p = PW[n].executablePath(), m = p.match(/[\\/]((?:firefox|webkit)-\d+[\\/].*)$/), alt = m && require('path').join(process.env.GP_BROWSERS || 'C:/tmp/pw/browsers', m[1]); return alt && require('fs').existsSync(alt) ? alt : p; };
+const hasEngine = n => n === 'chromium' || require('fs').existsSync(engineExe(n));
+const launchEngine = (n, o = {}, chrome) => n === 'chromium' ? chromium.launch(chrome || { headless: o.headless !== false }) : PW[n].launch(Object.assign({ headless: o.headless !== false, executablePath: engineExe(n) }, n === 'firefox' ? { firefoxUserPrefs: FF_PREFS } : {}));
+const engineLaunch = (o, chrome) => launchEngine(ENGINE, o, chrome);
+const kindOf = b => { try { return b.browserType().name(); } catch (e) { return ENGINE; } };
+const ctxOpts = (o, n = ENGINE) => {
+  const dv = o.device === null ? null : DEVICES[o.device] || (n === ENGINE ? DEVICE : null);
+  const r = Object.assign({}, o);
+  delete r.device;
+  if (n === 'chromium' && !dv) return r;
+  if (dv) { const d = Object.assign({}, PW.devices[dv]); delete d.defaultBrowserType; Object.assign(r, d); }
+  if (n === 'firefox') delete r.isMobile;
+  return r;
+};
+const PERM_OK = {};
+const permOk = async (ctx, n, x, opt) => {
+  const k = PERM_OK[n] || (PERM_OK[n] = {});
+  if (!(x in k)) { const br = ctx.browser(); if (!br) return true; const t = await br.newContext(); await t.newPage(); k[x] = await t.grantPermissions([x], Object.assign({ origin: 'https://example.com' }, opt)).then(() => true, () => false); await t.close(); }
+  return k[x];
+};
+const shim = (ctx, n = ENGINE) => {
+  if (n === 'chromium') return ctx;
+  const grant = ctx.grantPermissions.bind(ctx);
+  ctx.grantPermissions = async (perms, opt) => { const use = []; for (const x of perms) if (await permOk(ctx, n, x, opt)) use.push(x); if (use.length) return grant(use, opt); };
+  return ctx;
+};
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os'), zlib = require('zlib'), crypto = require('crypto');
 const BASE = process.env.SITE_URL || 'http://127.0.0.1:8080/';
 const ARGS = process.platform === 'win32' ? ['--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] : process.env.SITE_GL === 'swiftshader' ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] : ['--disable-gpu', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'];
-async function launch(o = {}) { return chromium.launch(Object.assign(process.platform === 'win32' && !process.env.PW_BUNDLED ? { channel: 'chrome' } : {}, { headless: o.headless !== false, args: ARGS.concat(o.args || []) })); }
+async function launch(o = {}) { return engineLaunch(o, Object.assign(process.platform === 'win32' && !process.env.PW_BUNDLED ? { channel: 'chrome' } : {}, { headless: o.headless !== false, args: ARGS.concat(o.args || []) })); }
 const NOPAD = () => { try { Object.defineProperty(navigator, 'getGamepads', { value: () => [], configurable: true }); } catch (e) {} };
 const CKREC = lv => JSON.stringify({ v: 2, analytics: lv !== 'essential', level: lv, terms: true, at: Date.now() });
 const prepState = o => {
@@ -23,9 +55,11 @@ const prepState = o => {
 };
 async function visitor(browser, o = {}) {
   const st = prepState(o);
-  const ctx = await browser.newContext(Object.assign({ viewport: o.viewport || { width: 1366, height: 768 }, deviceScaleFactor: o.dpr || 1, isMobile: !!o.mobile, hasTouch: !!o.mobile }, st ? { storageState: st } : {}, o.tz || process.env.PW_TZ ? { timezoneId: o.tz || process.env.PW_TZ } : {}));
+  const bk = kindOf(browser);
+  const ctx = shim(await browser.newContext(ctxOpts(Object.assign({ viewport: o.viewport || { width: 1366, height: 768 }, deviceScaleFactor: o.dpr || 1, isMobile: !!o.mobile, hasTouch: !!o.mobile }, st ? { storageState: st } : {}, o.tz || process.env.PW_TZ ? { timezoneId: o.tz || process.env.PW_TZ } : {}, o.device !== undefined ? { device: o.device } : {}), bk)), bk);
   if (o.consent === 'session') await ctx.addInitScript(r => { try { if (!sessionStorage.getItem('gameplay:consent')) sessionStorage.setItem('gameplay:consent', r); } catch (e) {} }, CKREC('session'));
   if (!o.gamepad) await ctx.addInitScript(NOPAD);
+  if (process.env.GP_NOFONTS) await ctx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
   if (!o.gpuProbe) await ctx.addInitScript(() => { try { if (!localStorage.getItem('gameplay:gpu')) localStorage.setItem('gameplay:gpu', JSON.stringify({ r: 'test renderer', mtex: 8192, glx: 30, gv: '' })); } catch (e) {} });
   if (o.init) await ctx.addInitScript(o.init);
   const tune = p => { const wf = p.waitForFunction.bind(p); p.waitForFunction = (fn, arg, opt) => wf(fn, arg, Object.assign({ polling: 250 }, opt || {})); return p; };
@@ -34,7 +68,7 @@ async function visitor(browser, o = {}) {
   const log = [], t0 = Date.now(), T = () => ((Date.now() - t0) / 1000).toFixed(2);
   page.on('console', m => { const k = m.type(); if (k === 'error' || k === 'warning') log.push(T() + ' console.' + k + ' ' + m.text().slice(0, 400)); });
   page.on('pageerror', e => log.push(T() + ' pageerror ' + String(e && e.stack || e).slice(0, 600)));
-  page.on('requestfailed', r => { const f = r.failure(); if (!f || !/ERR_ABORTED/.test(f.errorText)) log.push(T() + ' reqfailed ' + r.url().slice(0, 160) + ' ' + (f && f.errorText)); });
+  page.on('requestfailed', r => { const f = r.failure(); if (!f || !/ERR_ABORTED|NS_BINDING_ABORTED|Load request cancelled/.test(f.errorText)) log.push(T() + ' reqfailed ' + r.url().slice(0, 160) + ' ' + (f && f.errorText)); });
   page.on('response', r => { if (r.status() >= 400) log.push(T() + ' http ' + r.status() + ' ' + r.request().method() + ' ' + r.url().slice(0, 160)); });
   const shot = async (dir, name, full) => { fs.mkdirSync(dir, { recursive: true }); const f = path.join(dir, name + '.png'); await page.screenshot({ path: f, fullPage: !!full, timeout: 120000 }); return f; };
   const text = async n => (await page.evaluate(() => document.body ? document.body.innerText : '')).replace(/\s+/g, ' ').slice(0, n || 400);
@@ -160,9 +194,9 @@ async function open(html, id, o = {}) {
   }).listen(0, '127.0.0.1');
   await new Promise(r => srv.once('listening', r));
   const base = 'http://127.0.0.1:' + srv.address().port + '/' + main;
-  const b = await chromium.launch(Object.assign({ headless: o.headless !== false }, GAME_LAUNCH));
+  const b = await engineLaunch(o, Object.assign({ headless: o.headless !== false }, GAME_LAUNCH));
   const vp = o.viewport || { width: 1280, height: 800 };
-  const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: o.dpr || 1, isMobile: !!o.mobile, hasTouch: !!o.mobile });
+  const ctx = shim(await b.newContext(ctxOpts({ viewport: vp, deviceScaleFactor: o.dpr || 1, isMobile: !!o.mobile, hasTouch: !!o.mobile })));
   if (!o.gamepad) await ctx.addInitScript(NOPAD);
   await ctx.addInitScript(([s, muted, name]) => {
     try {
@@ -248,8 +282,8 @@ async function playCli([html, id, out, steps]) {
 const CTX_LAUNCH = WIN ? { channel: 'chrome', args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] } : { args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] };
 const THREE = () => fs.readFileSync(path.join(__dirname, '..', 'tools', 'vendor', 'three-r128.min.js'), 'utf8');
 async function launchCtx(opts = {}) {
-  const b = await chromium.launch(CTX_LAUNCH);
-  const ctx = await b.newContext({ viewport: opts.viewport || { width: 1280, height: 800 }, deviceScaleFactor: opts.dpr || 1, isMobile: !!opts.mobile, hasTouch: !!opts.mobile });
+  const b = await engineLaunch(opts, CTX_LAUNCH);
+  const ctx = shim(await b.newContext(ctxOpts({ viewport: opts.viewport || { width: 1280, height: 800 }, deviceScaleFactor: opts.dpr || 1, isMobile: !!opts.mobile, hasTouch: !!opts.mobile })));
   if (!opts.gamepad) await ctx.addInitScript(NOPAD);
   await ctx.route(/three(\.min)?\.js|peerjs/, r => {
     if (/three/.test(r.request().url())) r.fulfill({ status: 200, contentType: 'application/javascript', body: THREE() });
@@ -290,7 +324,7 @@ async function users() {
   for (const x of pl) for (const y of pl) if (x !== y) sql("insert into public.friends (user_id, friend_id) values ('" + x + "', '" + y + "') on conflict do nothing");
   console.log('friends:', pl.length, 'players');
 }
-module.exports = { chromium, BASE, launch, visitor, player, USERS, api, serve, open, launchCtx, users };
+module.exports = { chromium, PW, ENGINE, DEVICE, engine, hasEngine, launchEngine, BASE, launch, visitor, player, USERS, api, serve, open, launchCtx, users };
 if (require.main === module) {
   const [cmd, ...a] = process.argv.slice(2);
   (async () => {

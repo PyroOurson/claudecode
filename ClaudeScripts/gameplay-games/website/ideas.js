@@ -187,6 +187,13 @@ async function fxSign(bucket, paths, staff) {
   }
   return new Map(paths.map(p => [p, (FX.urls.get(bucket + ':' + p) || {}).u || null]));
 }
+async function fxBlob(bucket, path, keep) {
+  const c = await sbClient(), s = await c.auth.getSession(), t = s && s.data && s.data.session ? s.data.session.access_token : null;
+  if (!t) throw new Error('Not signed in');
+  const r = await fetch(SBN.url('/storage/v1/object/authenticated/' + bucket + '/' + path), { headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + t }, cache: keep ? 'no-cache' : 'no-store', credentials: 'omit' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return await r.blob();
+}
 function fxBad(im) { im.classList.add('bad'); im.removeAttribute('src'); im.alt = auT('Picture not available'); const b = im.closest('.fx-pic'); if (b) b.disabled = true; }
 async function fxFill(root) {
   const G = {};
@@ -205,13 +212,19 @@ async function fxDown(b) {
   if (!v || b.classList.contains('is-busy')) return;
   b.classList.add('is-busy');
   try {
-    if (v.dataset.fxs) await adRpc('admin_files_open', { p_bucket: v.dataset.fxb, p_paths: [b.dataset.fxd] });
-    const c = await sbClient();
-    const { data, error } = await c.storage.from(v.dataset.fxb).createSignedUrl(b.dataset.fxd, 120, { download: b.dataset.fxn || true });
-    if (error || !data || !data.signedUrl) throw error || new Error('no url');
-    const a = document.createElement('a');
-    a.href = data.signedUrl; a.download = b.dataset.fxn || ''; a.rel = 'noopener';
-    a.click();
+    if (v.dataset.fxb === 'dm') {
+      const u = URL.createObjectURL(await fxBlob('dm', b.dataset.fxd)), a = document.createElement('a');
+      a.href = u; a.download = b.dataset.fxn || 'file'; document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 4000);
+    } else {
+      if (v.dataset.fxs) await adRpc('admin_files_open', { p_bucket: v.dataset.fxb, p_paths: [b.dataset.fxd] });
+      const c = await sbClient();
+      const { data, error } = await c.storage.from(v.dataset.fxb).createSignedUrl(b.dataset.fxd, 120, { download: b.dataset.fxn || true });
+      if (error || !data || !data.signedUrl) throw error || new Error('no url');
+      const a = document.createElement('a');
+      a.href = data.signedUrl; a.download = b.dataset.fxn || ''; a.rel = 'noopener';
+      a.click();
+    }
     track('file', { act: 'download', from: v.dataset.fxb });
   } catch (e) { toast(auT('Could not download the file. Try again.')); }
   finally { setTimeout(() => b.classList.remove('is-busy'), 400); }
@@ -244,7 +257,7 @@ async function fxDel(b) {
     await adRpc('my_file_delete', { p_bucket: bucket, p_path: path });
     FX.urls.delete(bucket + ':' + path);
     const row = b.closest('.ch-r'), it = b.closest('.fx-pw, .fx-card');
-    if (row) { DM.msgs = DM.msgs.filter(m => !(m.meta && m.meta.path === path)); DM.urls.delete(path); row.remove(); }
+    if (row) { DM.msgs = DM.msgs.filter(m => !(m.meta && m.meta.path === path)); dmUrlDrop(path); row.remove(); }
     else if (it) { const box = it.parentNode; it.remove(); if (box.classList.contains('fx-pics') && !box.children.length) box.remove(); }
     toast(auT('File deleted'));
     track('file', { act: 'delete', from: bucket });

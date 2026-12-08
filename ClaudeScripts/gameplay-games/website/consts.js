@@ -62,6 +62,7 @@ const SBN = (() => {
   const okAt = {}, bodySize = b => b == null ? 0 : typeof b === 'string' ? b.length : typeof b.size === 'number' ? b.size : typeof b.byteLength === 'number' ? b.byteLength : 2e6;
   const good = b => { delete bad[b]; okAt[b] = Date.now(); window.__gpSbDown = false; if (best === b) return; best = b; try { sessionStorage.setItem(K, b); } catch (e) {} };
   const page = r => /text\/html/i.test(r.headers.get('content-type') || '');
+  const nameless = (o, input) => { try { const a = new Headers(o.headers || (input && input.headers) || {}).get('authorization') || ''; return !a || a === 'Bearer ' + SUPABASE_ANON_KEY; } catch (e) { return false; } };
   async function viaFetch(input, init) {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : null;
     const path = url == null ? null : strip(url);
@@ -80,7 +81,7 @@ const SBN = (() => {
         const r = await fetch(b + path, Object.assign({}, o, { signal: ctl.signal }));
         if (page(r)) { bad[b] = Date.now(); last = new TypeError('The network answered with a web page'); continue; }
         good(b);
-        if (r.status === 403 && /^\/rest\/v1\//.test(path) && typeof window.gpBlocked === 'function') r.clone().json().then(j => { if (j && j.hint === 'access_blocked') { let d = null; try { d = JSON.parse(j.details || 'null'); } catch (e) {} window.gpBlocked(d || {}); } }).catch(() => {});
+        if (r.status === 403 && /^\/rest\/v1\//.test(path) && typeof window.gpBlocked === 'function' && !(nameless(o, input) && typeof sbTok === 'function' && sbTok())) r.clone().json().then(j => { if (j && j.hint === 'access_blocked') { let d = null; try { d = JSON.parse(j.details || 'null'); } catch (e) {} window.gpBlocked(d || {}); } }).catch(() => {});
         return r;
       } catch (e) {
         if (outer && outer.aborted) throw e;

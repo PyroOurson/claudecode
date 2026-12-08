@@ -168,6 +168,27 @@ async function staff() {
   const c = await tryRpc('dan', 'call_start', { p_kind: 'dm', p_id: id.s3, p_video: false, p_sid: 'v11dan1' });
   must(c.ok && logs('dan', 'call_dm', ' and target_user = ' + q(id.s3)) > 0, 'a staff call to a player who is not a friend is written to the admin log (' + said(c) + ')');
   if (c.ok && c.v && c.v.id) await tryRpc('dan', 'call_leave', { p_id: c.v.id });
+  const G = await rpc('ann', 'chat_group_create', { p_name: 'v11 added', p_members: [id.bob] });
+  const a = await tryRpc('dan', 'chat_group_add', { p_group: G, p_users: [id.s3] });
+  const inG = +sql('select count(*) from public.chat_members where group_id = ' + q(G) + ' and user_id = ' + q(id.s3));
+  must(a.ok && inG === 1 && logs('dan', 'group_add', ' and target_user = ' + q(id.s3)) > 0, 'staff putting a player into a group they are not in, with someone who is not their friend, is written to the admin log (' + said(a) + ', member ' + inG + ')');
+  const b2 = +sql("select count(*) from public.admin_log where action = 'group_add'");
+  await rpc('ann', 'chat_group_add', { p_group: G, p_users: [id.cat] });
+  must(+sql("select count(*) from public.admin_log where action = 'group_add'") === b2, 'control: a player adding a friend to a group writes nothing to the admin log');
+}
+
+async function reports() {
+  sql('delete from private.rate_hits where uid in (' + allIds() + ')');
+  const G = await rpc('ann', 'chat_group_create', { p_name: 'v11 reports', p_members: [id.bob, id.cat] });
+  let r = null, n = 0;
+  for (; n < 20; n++) { r = await tryRpc('cat', 'chat_group_report', { p_group: G, p_reason: 'inappropriate' }); if (!r.ok) break; }
+  must(n >= 1 && n < 20, 'reporting the same group again and again runs into the rate limit (' + n + ' reports went through, then ' + said(r) + ')');
+  const m = await rpc('bob', 'chat_send', { p_kind: 'group', p_id: G, p_type: 'text', p_body: 'v11 report me' });
+  let x = null, k = 0;
+  for (; k < 80; k++) { x = await tryRpc('cat', 'chat_report', { p_msg: +m, p_reason: 'spam' }); if (!x.ok) break; }
+  must(k >= 1 && k < 80, 'reporting the same message again and again runs into the rate limit (' + k + ' reports went through, then ' + said(x) + ')');
+  sql("update public.user_reports set status = 'closed' where reporter = " + q(id.cat) + ' and status = ' + q('open') + ' and created_at >= ' + q(T0));
+  sql('delete from private.rate_hits where uid in (' + allIds() + ')');
 }
 
 async function calls() {
@@ -186,6 +207,127 @@ async function calls() {
   must(sql('select private.call_topic_ok(' + q(id.cat) + ', ' + top(k1) + ')') === 't' && sql('select private.call_topic_ok(' + q(id.bob) + ', ' + top(k1) + ')') === 'f', 'cat may join the new channel, the removed player may not');
   must(!(g.ok && g.v && g.v.key === k1), 'the removed player is not given the new channel key (' + said(g).slice(0, 60) + ')');
   for (const w of ['ann', 'cat']) await tryRpc(w, 'call_leave', { p_id: c.id });
+  const H = await rpc('ann', 'chat_group_create', { p_name: 'v11 call leave', p_members: [id.bob, id.cat] });
+  const d = await rpc('ann', 'call_start', { p_kind: 'group', p_id: H, p_video: false, p_sid: 'v11anncall2' });
+  await rpc('bob', 'call_answer', { p_id: d.id, p_sid: 'v11bobcall2' });
+  await rpc('cat', 'call_answer', { p_id: d.id, p_sid: 'v11catcall2' });
+  const h0 = sql('select secret from private.calls where id = ' + q(d.id));
+  await rpc('bob', 'chat_group_leave', { p_group: H });
+  const h1 = sql('select secret from private.calls where id = ' + q(d.id)), live = sql('select ended_at is null from private.calls where id = ' + q(d.id));
+  must(live === 't' && h1 !== h0, 'a player who leaves the group during a group call does not keep the call channel key (the call gets a new one)');
+  await rpc('ann', 'chat_group_remove', { p_group: H, p_user: id.cat }).catch(() => {});
+  const h2 = sql('select secret from private.calls where id = ' + q(d.id));
+  must(h2 !== h1 || sql('select ended_at is not null from private.calls where id = ' + q(d.id)) === 't', 'a player removed from the group during a group call does not keep the call channel key');
+  await tryRpc('ann', 'call_leave', { p_id: d.id });
+}
+
+async function rights() {
+  const f0 = sql("select coalesce(features, '{}'::jsonb)::text from public.site_flags where id = 1");
+  sql("update public.site_flags set features = coalesce(features, '{}'::jsonb) || '{\"findme\": {\"mode\": \"off\"}}'::jsonb where id = 1");
+  const off = await tryRpc('s7', 'friend_find_set', { p_on: false });
+  sql('update public.site_flags set features = ' + q(f0) + '::jsonb where id = 1');
+  must(off.ok, 'a player can always turn Find me by username off, even while staff have the feature switched off (' + said(off) + ')');
+
+  friends('ann', 's8');
+  const G = await rpc('ann', 'chat_group_create', { p_name: 'v11 old invite', p_members: [id.bob] });
+  const k = await rpc('ann', 'chat_link_create', { p_group: G, p_days: 7, p_max: 5 });
+  sql("insert into public.chat_pending (group_id, user_id, by_id, kind, created_at) values (" + q(G) + ", " + q(id.s8) + ", " + q(id.ann) + ", 'invite', now() - interval '20 days')");
+  const j = await tryRpc('s8', 'chat_link_join', { p_token: k.token });
+  must(!(j.ok && j.v && j.v.state === 'joined'), 'an invitation older than 14 days does not let a player skip the approval of the admins on an invite link (' + said(j) + ')');
+
+  const p = id.ann + '/v11exp' + Date.now() + '.png';
+  const u = await store('ann', 'object/stories/' + p, 'POST', PNG, 'image/png');
+  const st = await tryRpc('ann', 'story_post', { p_kind: 'text', p_body: 'v11 export story' });
+  const sid = st.ok ? +(st.v && st.v.id || st.v) : 0;
+  await tryRpc('cat', 'story_seen', { p_ids: [sid] });
+  const seen = +sql('select count(*) from public.story_views where story_id = ' + sid + ' and user_id = ' + q(id.cat));
+  await rpc('cat', 'block_user', { p_uid: id.ann });
+  const exo = await rpc('ann', 'export_my_data', {}), ex = JSON.stringify(exo);
+  const viewers = [].concat(...(((exo || {}).stories || {}).posted || []).map(x => (x.viewers || []).map(v => v.player)));
+  must(u === 200 && seen === 1, 'setup: ann uploads a story file and cat views her text story (' + u + ', ' + seen + ')');
+  must(ex.indexOf(p) >= 0, 'Download my data lists the own files of the player in the stories storage');
+  must(viewers.indexOf(NAME.cat) < 0, 'Download my data does not name a story viewer on either side of a block (the app hides them too)');
+  if (sid) await tryRpc('ann', 'story_delete', { p_id: sid });
+  sql('delete from public.user_blocks where blocker = ' + q(id.cat));
+  friends('ann', 'cat');
+}
+
+async function dmfiles() {
+  const c = lib.api.conf(), n = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  sql('delete from private.rate_hits where uid in (' + allIds() + ')');
+  const get = (who, p) => store(who, 'object/authenticated/dm/' + p);
+  const put = (who, p) => store(who, 'object/dm/' + p, 'POST', PNG, 'image/png');
+  const sign = async (who, p) => {
+    const r = await fetch(c.url + '/storage/v1/object/sign/dm/' + p, { method: 'POST', headers: { apikey: c.key, Authorization: 'Bearer ' + await login(who), 'Content-Type': 'application/json' }, body: JSON.stringify({ expiresIn: 315360000 }) });
+    let l = null;
+    try { const j = await r.json(); l = j && (j.signedURL || j.signedUrl); } catch (e) {}
+    return r.status === 200 && l ? (/^https?:/.test(l) ? l : c.url + '/storage/v1' + l) : null;
+  };
+  const opens = async l => !!l && (await fetch(l)).status === 200;
+  const send = async (who, kind, to, p) => { const u = await put(who, p), m = await tryRpc(who, 'chat_send', { p_kind: kind, p_id: to, p_type: 'image', p_meta: { path: p, w: 1, h: 1 } }); return u === 200 && m.ok ? +m.v : null; };
+
+  const p1 = id.ann + '/' + id.bob + '/v11dm' + n() + '.png', m1 = await send('ann', 'dm', id.bob, p1);
+  must(m1, 'setup: ann sends bob a picture');
+  must(await get('bob', p1) === 200, 'control: bob downloads the picture in his chat with his own session');
+  const l1 = await sign('bob', p1);
+  must(!l1, 'bob cannot make a 10-year link to a chat picture');
+  if (m1) await tryRpc('ann', 'chat_delete', { p_msg: m1 });
+  must(await get('bob', p1) !== 200, 'control: once ann deletes the message, bob can no longer download the picture');
+  must(!(await opens(l1)), 'a link bob made before ann deleted the message does not open the picture afterwards');
+
+  const p2 = id.ann + '/' + id.bob + '/v11dm' + n() + '.png', m2 = await send('ann', 'dm', id.bob, p2);
+  if (m2) sql("update public.dms set exp_at = now() + interval '1 hour' where id = " + m2);
+  const l2 = await sign('bob', p2);
+  if (m2) sql("update public.dms set exp_at = now() - interval '1 second' where id = " + m2);
+  must(m2 && await get('bob', p2) !== 200, 'control: once a disappearing message is gone, bob can no longer download its picture');
+  must(!(await opens(l2)), 'a link made while a disappearing message was there does not open its picture after it disappeared');
+
+  const p3 = id.ann + '/' + id.bob + '/v11dm' + n() + '.png', m3 = await send('ann', 'dm', id.bob, p3);
+  const l3 = await sign('bob', p3);
+  await rpc('ann', 'block_user', { p_uid: id.bob });
+  const g3 = await get('bob', p3);
+  must(m3 && g3 !== 200, 'once ann blocks bob, bob can no longer download the pictures ann sent him (' + g3 + ')');
+  must(!(await opens(l3)), 'a link bob made before ann blocked him does not open her picture afterwards');
+  const p4 = id.bob + '/' + id.ann + '/v11dm' + n() + '.png';
+  sql('delete from public.user_blocks where blocker = ' + q(id.ann));
+  friends('ann', 'bob');
+  const m4 = await send('bob', 'dm', id.ann, p4);
+  await rpc('ann', 'block_user', { p_uid: id.bob });
+  must(m4 && await get('ann', p4) === 200, 'control: ann, who blocked bob, can still open what bob sent her (to report it)');
+  sql('delete from public.user_blocks where blocker = ' + q(id.ann));
+  friends('ann', 'bob');
+
+  const G = await rpc('ann', 'chat_group_create', { p_name: 'v11 files', p_members: [id.bob, id.cat] });
+  const gp = id.cat + '/' + G + '/v11gr' + n() + '.png', gm = await send('cat', 'group', G, gp);
+  must(gm && await get('bob', gp) === 200, 'control: bob, a member, downloads a picture cat sent to the group');
+  const lg = await sign('bob', gp);
+  must(!lg, 'a group member cannot make a 10-year link to a group picture');
+  await rpc('ann', 'chat_group_remove', { p_group: G, p_user: id.bob });
+  must(await get('bob', gp) !== 200, 'control: once bob is removed from the group, he can no longer download its pictures');
+  must(!(await opens(lg)), 'a link bob made while in the group does not open its picture after he was removed');
+  const pp = id.ann + '/' + G + '/v11pc' + n() + '.png';
+  const pu = await put('ann', pp), ps = await tryRpc('ann', 'chat_group_pic', { p_group: G, p_path: pp });
+  const k = await rpc('ann', 'chat_link_create', { p_group: G, p_days: 7, p_max: 5 });
+  const j = await tryRpc('s1', 'chat_link_join', { p_token: k.token });
+  must(pu === 200 && ps.ok && j.ok && j.v && j.v.state === 'asked' && await get('s1', pp) === 200, 'control: a player waiting to join through a link sees the group picture (' + pu + ', ' + said(ps) + ', ' + said(j) + ')');
+  must(!(await sign('s1', pp)), 'a player waiting to join through a link cannot make a link to the group picture');
+  const af = await tryRpc('dan', 'admin_chat_file', { p_msg: gm });
+  must(af.ok && !!(await sign('dan', gp)), 'control: staff who open a chat file get a link for it (' + said(af) + ')');
+  sql("delete from public.dms where group_id is null and meta ->> 'path' like '%/v11dm%'");
+}
+
+async function votes() {
+  const c = lib.api.conf(), keys = "select 'v:' || md5('203.0.113.77') union all select 'v:' || md5('198.51.100.' || g) from generate_series(1, 70) g";
+  const clean = () => { sql("delete from public.game_votes where game_id = 'v11vote'"); sql('delete from private.analytics_rate where k in (' + keys + ')'); };
+  clean();
+  let ok = 0;
+  for (let i = 1; i <= 70; i++) {
+    const r = await fetch(c.url + '/rest/v1/rpc/vote_game', { method: 'POST', headers: { apikey: c.key, 'Content-Type': 'application/json', 'cf-connecting-ip': '203.0.113.77', 'x-forwarded-for': '198.51.100.' + i }, body: JSON.stringify({ p_game: 'v11vote', p_vote: 1 }) });
+    if (r.status < 300) ok++;
+  }
+  const n = +sql("select count(*) from public.game_votes where game_id = 'v11vote'");
+  must(n <= 60 && ok <= 60, 'a signed-out visitor cannot get round the hourly vote limit by sending a made-up X-Forwarded-For address with each vote (' + n + ' of 70 votes stored)');
+  clean();
 }
 
 async function alerts() {
@@ -211,6 +353,11 @@ function client() {
   must(e && e("'") !== "'" && e('"') !== '"', 'the page escape helper esc() escapes single quotes as well as double quotes');
   const soc = fs.readFileSync(path.join(W, 'social.js'), 'utf8');
   must(!/\bsys: \{\}/.test(soc), 'system-message renderers live in an object without a prototype, so a message type such as "constructor" cannot pick a built-in function');
+  const js = ['social.js', 'chatmsg.js', 'chatgrp.js', 'ideas.js'].map(f => fs.readFileSync(path.join(W, f), 'utf8')).join('\n');
+  const signs = js.split('\n').filter(l => /from\('dm'\)\.createSignedUrl/.test(l) && !/admin_chat_file|admin_report_pic/.test(l)).length;
+  const fxd = (js.match(/async function fxDown\(b\) \{[\s\S]*?\n\}/) || [''])[0];
+  must(!signs && /fxb === 'dm'\) \{\s*const u = URL\.createObjectURL\(await fxBlob\('dm'/.test(fxd), 'the chat opens pictures, voice messages and files with the player\'s own session and never asks for a shareable link (' + signs + ' dm signing calls outside staff tools)');
+  must(/dmUrlsDrop\(\)/.test((soc.match(/function cvLeave\(\) \{[\s\S]*?\n\}/) || [''])[0]), 'leaving a chat frees the pictures it loaded');
 }
 
 (async () => {
@@ -223,6 +370,10 @@ function client() {
     if (on('pins')) await pins();
     if (on('staff')) await staff();
     if (on('calls')) await calls();
+    if (on('rights')) await rights();
+    if (on('dmfiles')) await dmfiles();
+    if (on('reports')) await reports();
+    if (on('votes')) await votes();
     if (on('alerts')) await alerts();
     if (on('client')) client();
   } catch (e) { fail.push('error: ' + String(e && e.stack || e).split('\n').slice(0, 3).join(' | ')); }

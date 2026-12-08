@@ -1,4 +1,4 @@
-const TG = { me: null, hi: null, calls: [], ch: new Map(), want: new Set(), wantT: 0, run: null, play: null, bd: null, bdG: '', bdAt: 0, bdBusy: false, done: new Set(), recSent: null, nudge: false, pick: null, pt: 0 };
+const TG = { me: null, hi: null, calls: [], ch: new Map(), want: new Set(), wantT: 0, run: null, play: null, bd: null, bdG: '', bdAll: '', bdAt: 0, bdBusy: false, done: new Set(), recSent: null, nudge: false, pick: null, pt: 0 };
 const TG_ICO = {
   cup: '<svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg>',
   send: '<svg viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/></svg>',
@@ -70,7 +70,10 @@ function tgBoardHtml(g) {
   const { L } = R, me = L.find(r => r.me), fr = L.filter(r => !r.me).length;
   if (!fr) return R.scored ? `<div class="tg-h"><h4>${esc(auT('Friends'))}</h4></div><div class="nofr">${esc(auT('None of your friends has a record in this game yet.'))}</div>` : '';
   const rank = me ? `<span class="tg-rk">${esc(tgT('Your rank: {r} of {n}', { r: me.rk, n: L.length }))}</span>` : '';
-  return `<div class="tg-h"><h4>${esc(auT('Friends'))}</h4>${rank}</div><div class="tw"><table class="rec tg-rec"><thead><tr><th>#</th><th>${esc(auT('Player'))}</th><th>${esc(auT('Best'))}</th><th>${esc(auT('When'))}</th></tr></thead><tbody>${L.slice(0, 50).map(r => `<tr${r.me ? ' class="tg-me"' : ''}><td>${r.rk}</td><td><span class="tg-who"><span class="pic" style="--h:${soHue(r.id)}" aria-hidden="true">${r.me ? soInit(soMyName()) : soInitU(r.id, tgName(r))}</span><span translate="no">${esc(tgName(r))}</span></span></td><td translate="no">${esc(tgFmt(g.id, r.b))}</td><td>${r.at ? esc(ago(r.at)) : '—'}</td></tr>`).join('')}</tbody></table></div>`;
+  const all = TG.bdAll === g.id, cap = matchMedia('(max-width:760px)').matches ? 3 : 5, cut = L.length > cap + 1;
+  const S = cut && !all ? (me && L.indexOf(me) >= cap ? L.slice(0, cap - 1).concat(me) : L.slice(0, cap)) : L;
+  const more = cut ? `<tr class="tg-mo"><td colspan="4"><button type="button" data-tg="all" aria-expanded="${all}">${esc(all ? auT('Show less') : auT('Show all {n}').replace('{n}', L.length))}</button></td></tr>` : '';
+  return `<div class="tg-h"><h4>${esc(auT('Friends'))}</h4>${rank}</div><div class="tw"><table class="rec tg-rec"><thead><tr><th>#</th><th>${esc(auT('Player'))}</th><th>${esc(auT('Best'))}</th><th>${esc(auT('When'))}</th></tr></thead><tbody>${S.map(r => `<tr${r.me ? ' class="tg-me"' : ''}><td>${r.rk}</td><td><span class="tg-who"><span class="pic" style="--h:${soHue(r.id)}" aria-hidden="true">${r.me ? soInit(soMyName()) : soInitU(r.id, tgName(r))}</span><span translate="no">${esc(tgName(r))}</span></span></td><td translate="no">${esc(tgFmt(g.id, r.b))}</td><td>${r.at ? esc(ago(r.at)) : '—'}</td></tr>`).join('')}${more}</tbody></table></div>`;
 }
 async function tgBoard(force) {
   const g = tgCurGame();
@@ -317,6 +320,7 @@ function tgClick(e) {
   e.preventDefault(); e.stopPropagation();
   if (k === 'send' || k === 'chal') tgPick(k);
   else if (k === 'ask') tgAsk();
+  else if (k === 'all') { const g = tgCurGame(); if (!g) return; TG.bdAll = TG.bdAll === g.id ? '' : g.id; tgPaint(); const n = $('#ginfo [data-tg="all"]'); if (n) n.focus(); }
   else if (k === 'open') { const g = b.dataset.g; if (tgGame(g)) { try { dmClose(); } catch (x) {} closeAll(); go(href(g), false); } }
   else if (k === 'chplay') { const g = b.dataset.g; if (!tgGame(g)) return; TG.play = { c: b.dataset.c, g, t: Date.now() }; tgPlaySave(); try { dmClose(); } catch (x) {} closeAll(); go(href(g), false); toast(auT('Challenge on: your next 3 results count. Your best one is kept.')); }
   else if (k === 'pcin') { b.disabled = true; tgJoin(b.dataset.id); }
@@ -325,7 +329,7 @@ function tgClick(e) {
 function tgWatch() {
   const u = SB.user ? SB.user.id : null;
   if (u !== TG.me) {
-    TG.me = u; TG.hi = null; TG.calls = []; TG.ch.clear(); TG.done.clear(); TG.bd = null; TG.bdG = ''; TG.recSent = null;
+    TG.me = u; TG.hi = null; TG.calls = []; TG.ch.clear(); TG.done.clear(); TG.bd = null; TG.bdG = ''; TG.bdAll = ''; TG.recSent = null;
     if (u) { tgHello(); tgCalls(); }
     tgFrDraw();
   }

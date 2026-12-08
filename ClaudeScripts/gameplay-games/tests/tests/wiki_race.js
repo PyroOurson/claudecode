@@ -668,7 +668,7 @@ async function custom(u, a, b) {
       await tgt('race');
       await u.click('Fruit'); await u.until(x => x.cur === 'Fruit' && !x.loading);
       await tgt('race');
-      await u.btn('give'); await tgt('give up');
+      await u.btn('give'); await sleep(450); await tgt('give up');
       await u.btn('giveyes'); await u.wait(() => !!document.querySelector('#frame .wr-end [data-a="menu"]'), null, 8000);
       await tgt('end');
       must(!small.length, 'phone 390x844 with touch: buttons, fields, choices and path steps give a 44 px target' + (small.length ? ': ' + [...new Set(small)].slice(0, 8).join(', ') : ''));

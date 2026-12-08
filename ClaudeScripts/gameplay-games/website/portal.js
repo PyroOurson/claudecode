@@ -99,7 +99,10 @@ function sfx(name) {
 const $ = s => document.querySelector(s);
 const frame = $('#frame'), toastEl = $('#toast'), gamebox = $('#gamebox');
 const BASE_TITLE = document.title;
-const fmt = (g, v) => v == null ? '—' : g.format ? g.format(v) : typeof v === 'number' && Math.abs(v) >= 1e5 ? new Intl.NumberFormat((window.gpI18n && gpI18n.lang) || 'en', { notation: 'compact', maximumFractionDigits: 1 }).format(v) : String(v);
+const NUMF = {};
+const numFmt = v => { if (typeof v !== 'number' || !isFinite(v)) return String(v); const l = (window.gpI18n && gpI18n.lang) || 'en'; try { return (NUMF[l] || (NUMF[l] = new Intl.NumberFormat(l, { maximumFractionDigits: 20 }))).format(v); } catch (e) { return String(v); } };
+const fmtG = (s, v) => { const k = String(v); return typeof s === 'string' && Number.isInteger(v) && Math.abs(v) >= 1000 && s.startsWith(k) && !/^[\d.,]/.test(s.slice(k.length)) ? numFmt(v) + s.slice(k.length) : s; };
+const fmt = (g, v) => v == null ? '—' : g.format ? fmtG(g.format(v), v) : typeof v === 'number' && Math.abs(v) >= 1e5 ? new Intl.NumberFormat((window.gpI18n && gpI18n.lang) || 'en', { notation: 'compact', maximumFractionDigits: 1 }).format(v) : numFmt(v);
 const isField = el => el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
 const filter = { cat: 'All', q: '' };
 let cur = null, ov = null, toastTimer = 0;
@@ -585,7 +588,7 @@ function openGame(g) {
   $('#pHelp').innerHTML = g.help || '';
   $('#pBlurb').textContent = g.blurb || '';
   const p = S.plays[g.id];
-  $('#pFacts').innerHTML = `<span>Category <b>${g.category}</b></span><span>Played <b>${p}×</b></span><span>${g.better === 'low' ? 'Lower is better' : 'Higher is better'}</span>`;
+  $('#pFacts').innerHTML = `<span>Category <b>${g.category}</b></span><span>Played <b>${numFmt(p || 0)}×</b></span><span>${g.better === 'low' ? 'Lower is better' : 'Higher is better'}</span>`;
   gamebox.style.setProperty('--fw', (g.width || 880) + 'px');
   const rel = related(g);
   $('#more').innerHTML = rel.slice(0, 12).map(tile).join('');

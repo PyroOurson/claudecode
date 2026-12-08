@@ -28,9 +28,9 @@ function rcData() {
 const rcOn = () => { const w = rcYear(); return !!w && w.menu && pfOn('recap'); };
 const rcHas = () => Object.keys(S.plays).some(id => byId.has(id) && S.plays[id] > 0);
 const rcT = (s, o) => { let t = auT(s); Object.keys(o || {}).forEach(k => { t = t.split('{' + k + '}').join(String(o[k])); }); return t; };
-const rcP = (n, one, other, o) => { let t = pfPl(n, one, other); Object.keys(o || {}).forEach(k => { t = t.split('{' + k + '}').join(String(o[k])); }); return t; };
+const rcP = (n, one, other, o) => { let t = pfPl(n, one, other); Object.keys(o || {}).forEach(k => { t = t.split('{' + k + '}').join(numFmt(o[k])); }); return t; };
 function rcCards(d, y) {
-  const big = (v, l) => `<div class="rc-big"><b>${esc(String(v))}</b><span>${esc(l)}</span></div>`;
+  const big = (v, l) => `<div class="rc-big"><b>${esc(numFmt(v))}</b><span>${esc(l)}</span></div>`;
   const tops = d.top.map((id, i) => { const g = byId.get(id); return `<li style="--c:${tint(g)}"><span class="rc-n">${i + 1}</span><span class="rc-art">${img(g)}</span><span class="rc-tt"><b translate="no">${esc(g.title)}</b><small>${esc(fmtDur(S.time[id]))}</small></span></li>`; }).join('');
   const sum = [[pfPl(d.plays, 'Game played', 'Games played'), d.plays], [auT('Time played'), fmtDur(d.time)], [pfPl(d.tried, 'Game tried', 'Games tried'), d.tried], [auT('Longest streak'), rcP(d.streak, '{n} day', '{n} days', { n: d.streak })], [pfPl(d.recs, 'Record', 'Records'), d.recs]].concat(d.friends != null ? [[pfPl(d.friends, 'Friend', 'Friends'), d.friends]] : []);
   return [
@@ -38,7 +38,7 @@ function rcCards(d, y) {
     `<div class="rc-k">${esc(auT('Your top games'))}</div><h3>${esc(auT('The games you came back to.'))}</h3>${tops ? `<ol class="rc-top">${tops}</ol>` : `<p>${esc(auT('Play a game for a few minutes and it shows up here.'))}</p>`}`,
     `<div class="rc-k">${esc(auT('Favourite genre'))}</div><h3>${esc(d.genre ? auT(gname(d.genre)) : auT('A bit of everything'))}</h3>${big(d.tried, pfPl(d.tried, 'game tried', 'different games tried'))}<p>${esc(rcT('Out of {n} games on gameplay.', { n: byId.size }))}</p>`,
     `<div class="rc-k">${esc(auT('Your best run'))}</div><h3>${esc(auT('Keep the streak going.'))}</h3>${d.streak ? big(d.streak, pfPl(d.streak, 'day in a row', 'days in a row')) : `<p>${esc(auT('Play on a few days in a row to start a streak.'))}</p>`}${big(d.recs, pfPl(d.recs, 'personal record', 'personal records'))}`,
-    `<div class="rc-k">${esc(rcT('Your {y} on gameplay', { y }))}</div><h3>${esc(auT('Thanks for playing!'))}</h3><dl class="rc-sum">${sum.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(String(v))}</dd></div>`).join('')}</dl>${d.friends != null ? `<p>${esc(rcP(d.friends, 'You made {n} friend.', 'You made {n} friends.', { n: d.friends }))}</p>` : ''}<div class="rc-save">${d.un ? `<label class="rc-un"><input type="checkbox" id="rcun"${RC.un ? ' checked' : ''}><span>${esc(auT('Show my username on the picture'))}</span></label>` : ''}<button class="btn2 pri" type="button" data-rc="save">${RC_ICO.save}<span>${esc(auT('Save as picture'))}</span></button></div>`
+    `<div class="rc-k">${esc(rcT('Your {y} on gameplay', { y }))}</div><h3>${esc(auT('Thanks for playing!'))}</h3><dl class="rc-sum">${sum.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(numFmt(v))}</dd></div>`).join('')}</dl>${d.friends != null ? `<p>${esc(rcP(d.friends, 'You made {n} friend.', 'You made {n} friends.', { n: d.friends }))}</p>` : ''}<div class="rc-save">${d.un ? `<label class="rc-un"><input type="checkbox" id="rcun"${RC.un ? ' checked' : ''}><span>${esc(auT('Show my username on the picture'))}</span></label>` : ''}<button class="btn2 pri" type="button" data-rc="save">${RC_ICO.save}<span>${esc(auT('Save as picture'))}</span></button></div>`
   ];
 }
 function rcOpen() {
@@ -129,7 +129,7 @@ function rcPicture(d, y, un) {
   const P = 84;
   fit(rcT('My {y} on gameplay', { y }), W - P * 2, 72, '800'); x.fillText(rcT('My {y} on gameplay', { y }), P, 170);
   if (un) { font('600', 40); x.globalAlpha = .85; x.fillText('@' + un, P, 232); x.globalAlpha = 1; }
-  const cells = [[pfPl(d.plays, 'Game played', 'Games played'), String(d.plays)], [auT('Time played'), fmtDur(d.time)], [pfPl(d.tried, 'Game tried', 'Games tried'), String(d.tried)], [auT('Longest streak'), rcP(d.streak, '{n} day', '{n} days', { n: d.streak })], [pfPl(d.recs, 'Record', 'Records'), String(d.recs)], d.friends != null ? [pfPl(d.friends, 'Friend', 'Friends'), String(d.friends)] : [auT('Favourite genre'), d.genre ? auT(gname(d.genre)) : '—']];
+  const cells = [[pfPl(d.plays, 'Game played', 'Games played'), numFmt(d.plays)], [auT('Time played'), fmtDur(d.time)], [pfPl(d.tried, 'Game tried', 'Games tried'), numFmt(d.tried)], [auT('Longest streak'), rcP(d.streak, '{n} day', '{n} days', { n: d.streak })], [pfPl(d.recs, 'Record', 'Records'), numFmt(d.recs)], d.friends != null ? [pfPl(d.friends, 'Friend', 'Friends'), numFmt(d.friends)] : [auT('Favourite genre'), d.genre ? auT(gname(d.genre)) : '—']];
   const cw = (W - P * 2 - 30) / 2, ch = 170, y0 = 300;
   cells.forEach(([k, v], i) => {
     const cx = P + (i % 2) * (cw + 30), cy = y0 + Math.floor(i / 2) * (ch + 24);

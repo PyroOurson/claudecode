@@ -76,7 +76,8 @@ const askOk = async (v, chk) => { await v.page.waitForSelector('.so-ask [data-ak
     const pic = await until(() => ann.page.evaluate(() => { const i = [...document.querySelectorAll('#chat .ch-pic img')].pop(); return i && i.complete && i.naturalWidth > 0 ? i.naturalWidth : null; }), 25000);
     check(pic, 'ann sees bob’s picture in the group', pic);
     const sign = who => err(lib.api.call('/storage/v1/object/sign/dm/' + pth, { body: { expiresIn: 60 }, token: tok[who] }));
-    check(await sign('cat') === 'ok' && await sign('t1') !== 'ok', 'members can open the picture, a non-member cannot get a link to it');
+    const open = who => err(lib.api.call('/storage/v1/object/authenticated/dm/' + pth, { method: 'GET', token: tok[who] }));
+    check(await open('cat') === 'ok' && await open('t1') !== 'ok' && await sign('cat') !== 'ok' && await sign('t1') !== 'ok', 'members can open the picture with their own session, a non-member cannot, and nobody gets a shareable link to it');
     await cat.page.focus('#chat textarea'); await cat.page.keyboard.type('typing here');
     const ty = await until(async () => { const t = await ann.page.evaluate(() => { const e = document.querySelector('#chat .so-ty'); return e && !e.hidden ? e.innerText : ''; }); return /cat/i.test(t) && /typing/i.test(t) ? t : null; }, 12000, 250);
     check(ty, 'ann sees that cat is typing in the group', ty);

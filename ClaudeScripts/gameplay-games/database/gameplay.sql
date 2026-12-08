@@ -358,7 +358,17 @@ declare
   v_ip text := private.client_ip();
   v_cc text := '';
   v_n integer;
+  v_uid uuid := auth.uid();
 begin
+  if v_ip <> '' then
+    perform pg_advisory_xact_lock(hashtextextended('an:i:' || v_ip, 0));
+  end if;
+  if v_uid is not null then
+    perform pg_advisory_xact_lock(hashtextextended('an:u:' || v_uid::text, 0));
+  end if;
+  if new.visitor_id is not null then
+    perform pg_advisory_xact_lock(hashtextextended('an:v:' || new.visitor_id, 0));
+  end if;
   new.created_at := now();
   if new.client_at is null or new.client_at > now() + interval '10 minutes' or new.client_at < now() - interval '30 days' then
     new.client_at := now();
@@ -745,7 +755,7 @@ begin
     'ideas', coalesce((select jsonb_agg(jsonb_build_object('id', i.id, 'kind', i.kind, 'title', i.title, 'body', i.body, 'game', i.game, 'context', i.ctx, 'attachments', i.attachments, 'status', i.status, 'reply', i.reply, 'reply_at', i.reply_at, 'created_at', i.created_at) order by i.id) from public.ideas i where i.user_id = auth.uid()), '[]'::jsonb),
     'tickets', coalesce((select jsonb_agg(jsonb_build_object('id', t.id, 'subject', t.subject, 'status', t.status, 'created_at', t.created_at,
       'messages', coalesce((select jsonb_agg(jsonb_build_object('from_staff', m.is_admin, 'body', m.body, 'attachments', m.attachments, 'created_at', m.created_at) order by m.id) from public.ticket_messages m where m.ticket_id = t.id), '[]'::jsonb)) order by t.id) from public.tickets t where t.user_id = auth.uid()), '[]'::jsonb),
-    'files', coalesce((select jsonb_agg(jsonb_build_object('bucket', o.bucket_id, 'path', o.name, 'size', o.metadata -> 'size', 'type', o.metadata -> 'mimetype', 'created_at', o.created_at) order by o.created_at) from storage.objects o where o.bucket_id in ('ideas', 'tickets', 'dm') and o.name like auth.uid()::text || '/%'), '[]'::jsonb),
+    'files', coalesce((select jsonb_agg(jsonb_build_object('bucket', o.bucket_id, 'path', o.name, 'size', o.metadata -> 'size', 'type', o.metadata -> 'mimetype', 'created_at', o.created_at) order by o.created_at) from storage.objects o where o.bucket_id in ('ideas', 'tickets', 'dm', 'stories') and o.name like auth.uid()::text || '/%'), '[]'::jsonb),
     'shared_levels', coalesce((select jsonb_agg(jsonb_build_object('code', c.code, 'game', c.game, 'level', c.body, 'created_at', c.created_at, 'last_used_at', c.used_at) order by c.created_at) from private.level_codes c where c.owner = auth.uid()), '[]'::jsonb),
     'messages_sent', coalesce((select jsonb_agg(jsonb_build_object('id', d.id, 'kind', d.kind,
         'to', case when d.group_id is null then (select p.username from public.profiles p where p.id = d.to_id) end, 'to_id', d.to_id,
@@ -2882,16 +2892,11 @@ set search_path = ''
 as $$
 declare
   v_uid uuid := auth.uid();
-  v_ip text := '';
+  v_ip text := private.client_ip();
 begin
   if p_game is null or p_game !~ '^[a-z0-9][a-z0-9-]{0,39}$' or p_vote is null or p_vote not in (-1, 1) then
     raise exception 'Bad vote' using errcode = '22023';
   end if;
-  begin
-    v_ip := btrim(split_part(coalesce(nullif(current_setting('request.headers', true), '')::json ->> 'x-forwarded-for', ''), ',', 1));
-  exception when others then
-    v_ip := '';
-  end;
   if private.over('v:' || coalesce(v_uid::text, md5(v_ip)), date_trunc('hour', now()), 60) then
     raise exception 'Too many votes' using errcode = '54000';
   end if;
@@ -5988,7 +5993,9 @@ begin
   elsif p_bucket = 'tickets' then
     return exists (select 1 from public.ticket_messages m join public.tickets t on t.id = m.ticket_id where t.user_id = v_me and m.attachments @> v_one);
   elsif p_bucket = 'dm' then
-    return exists (select 1 from public.dms d where d.kind in ('image', 'file', 'voice') and d.meta ->> 'path' = p_name and v_me in (d.from_id, d.to_id) and d.deleted_at is null
+    return coalesce(current_setting('storage.operation', true), '') in ('storage.object.get_authenticated', 'storage.object.get')
+      and exists (select 1 from public.dms d where d.kind in ('image', 'file', 'voice') and d.meta ->> 'path' = p_name and v_me in (d.from_id, d.to_id) and d.deleted_at is null
+      and not exists (select 1 from public.user_blocks b where b.blocker = d.from_id and b.blocked = v_me)
       and (d.exp_at is null or d.exp_at > now()) and (coalesce(d.meta ->> 'once', '') <> 'true' or private.chatmsg_once_ok(d.id, v_me)));
   end if;
   return false;
@@ -8533,6 +8540,19 @@ exception when others then
 end;
 $$;
 
+create or replace function private.call_rekey(p_call uuid)
+returns void
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+begin
+  perform private.call_ping(p_call);
+  update private.calls x set secret = encode(extensions.gen_random_bytes(16), 'hex') where x.id = p_call and x.ended_at is null;
+end;
+$$;
+
 create or replace function private.call_topic_ok(p_me uuid, p_topic text)
 returns boolean
 language plpgsql
@@ -9097,6 +9117,7 @@ revoke all on function private.call_online(uuid) from public, anon, authenticate
 revoke all on function private.call_busy(uuid, uuid) from public, anon, authenticated;
 revoke all on function private.call_tell(uuid, jsonb) from public, anon, authenticated;
 revoke all on function private.call_ping(uuid) from public, anon, authenticated;
+revoke all on function private.call_rekey(uuid) from public, anon, authenticated;
 revoke all on function private.call_topic_ok(uuid, text) from public, anon, authenticated;
 revoke all on function private.call_line(uuid) from public, anon, authenticated;
 revoke all on function private.call_end(uuid, timestamptz) from public, anon, authenticated;
@@ -11202,6 +11223,7 @@ begin
   if not v_c.ok or v_d.from_id = v_me or v_d.kind = 'system' then
     raise exception 'Bad target' using errcode = '22023';
   end if;
+  perform private.rate_check('msg_report', 20, interval '1 hour');
   v_id := public.report_user(v_d.from_id, p_reason, coalesce(nullif(btrim(coalesce(p_details, '')), ''), 'Reported message #' || p_msg), false);
   if v_d.group_id is not null then
     select m.since_id into v_since from public.chat_members m where m.group_id = v_d.group_id and m.user_id = v_me;
@@ -11326,6 +11348,12 @@ begin
     into v_names, v_more from unnest(v_add) with ordinality x(u, o);
   if not p_quiet then
     perform private.chat_system_line('group', p_group, p_me, 'added', jsonb_build_object('who', v_names) || case when v_more is null then '{}'::jsonb else jsonb_build_object('more', v_more) end);
+  end if;
+  if v_staff then
+    perform private.admin_log('group_add', x.u, jsonb_build_object('group', p_group, 'name', (select g.name from public.chat_groups g where g.id = p_group)))
+      from unnest(v_add) x(u)
+      where not exists (select 1 from public.friends f where f.user_id = p_me and f.friend_id = x.u)
+        or not exists (select 1 from public.chat_members m where m.group_id = p_group and m.user_id = p_me);
   end if;
   return cardinality(v_add);
 end;
@@ -11463,6 +11491,8 @@ begin
   perform private.chat_nudge(array[p_user], jsonb_build_object('t', 'cv', 'k', 'group', 'i', p_group, 'f', v_me));
   perform private.chat_keep_admin(p_group);
   perform private.call_tidy(x.id) from private.calls x where x.kind = 'group' and x.group_id = p_group and x.ended_at is null;
+  perform private.call_rekey(x.id) from private.calls x where x.kind = 'group' and x.group_id = p_group and x.ended_at is null
+    and exists (select 1 from private.call_people p where p.call_id = x.id and p.user_id = p_user and p.joined_at is not null);
 end;
 $$;
 
@@ -11490,6 +11520,8 @@ begin
     end if;
     perform private.chat_keep_admin(p_group);
     perform private.call_tidy(x.id) from private.calls x where x.kind = 'group' and x.group_id = p_group and x.ended_at is null;
+    perform private.call_rekey(x.id) from private.calls x where x.kind = 'group' and x.group_id = p_group and x.ended_at is null
+      and exists (select 1 from private.call_people p where p.call_id = x.id and p.user_id = v_me and p.joined_at is not null);
   end if;
   if p_block then
     insert into public.chat_group_blocks (user_id, group_id) values (v_me, p_group) on conflict do nothing;
@@ -11692,9 +11724,9 @@ begin
   if not found then
     return false;
   end if;
-  return exists (select 1 from public.chat_groups g where g.id = v_g::uuid and g.pic = p_name)
+  return coalesce(current_setting('storage.operation', true), '') in ('storage.object.get_authenticated', 'storage.object.get') and (exists (select 1 from public.chat_groups g where g.id = v_g::uuid and g.pic = p_name)
     or exists (select 1 from public.dms d where d.group_id = v_g::uuid and d.kind in ('image', 'file', 'voice') and d.meta ->> 'path' = p_name and d.deleted_at is null and d.id > v_since
-      and (d.exp_at is null or d.exp_at > now()) and (coalesce(d.meta ->> 'once', '') <> 'true' or private.chatmsg_once_ok(d.id, v_me)));
+      and (d.exp_at is null or d.exp_at > now()) and (coalesce(d.meta ->> 'once', '') <> 'true' or private.chatmsg_once_ok(d.id, v_me))));
 end;
 $$;
 
@@ -14301,7 +14333,7 @@ as $$
         'recording', case when s.kind = 'voice' then s.path end, 'seconds', s.secs,
         'posted_at', s.created_at, 'expires_at', s.expires_at, 'deleted_at', s.deleted_at, 'who_could_see', s.aud,
         'people_in_the_list', (select jsonb_agg(x.username order by x.username) from public.profiles x where x.id = any (s.aud_ids)),
-        'viewers', coalesce((select jsonb_agg(jsonb_build_object('player', x.username, 'at', v.at, 'reaction', v.rx) order by v.at) from public.story_views v join public.profiles x on x.id = v.user_id where v.story_id = s.id), '[]'::jsonb)) order by s.id)
+        'viewers', coalesce((select jsonb_agg(jsonb_build_object('player', x.username, 'at', v.at, 'reaction', v.rx) order by v.at) from public.story_views v join public.profiles x on x.id = v.user_id where v.story_id = s.id and not private.blocked_between(p_uid, v.user_id)), '[]'::jsonb)) order by s.id)
       from public.stories s where s.user_id = p_uid), '[]'::jsonb),
     'viewed', coalesce((select jsonb_agg(jsonb_build_object('story', v.story_id, 'of', (select x.username from public.stories s join public.profiles x on x.id = s.user_id where s.id = v.story_id), 'at', v.at, 'reaction', v.rx) order by v.at)
       from public.story_views v where v.user_id = p_uid), '[]'::jsonb),
@@ -15420,7 +15452,7 @@ begin
     return jsonb_build_object('ok', true, 'state', 'asked', 'group', v_g.id);
   end if;
   update public.chat_links set uses = uses + 1 where id = v_l.id;
-  if v_g.link_approve and not (v_inv.kind is not distinct from 'invite' and v_inv.by_id is not null) then
+  if v_g.link_approve and not (v_inv.kind is not distinct from 'invite' and v_inv.by_id is not null and v_inv.created_at > now() - interval '14 days') then
     insert into public.chat_pending (group_id, user_id, by_id, kind, link_id) values (v_g.id, v_me, null, 'request', v_l.id)
       on conflict (group_id, user_id) do update set kind = 'request', by_id = null, link_id = excluded.link_id, created_at = now();
     insert into public.chat_link_joins (link_id, user_id, state) values (v_l.id, v_me, 'asked') on conflict (link_id, user_id) do update set state = 'asked', at = now();
@@ -15441,7 +15473,7 @@ stable
 security definer
 set search_path = ''
 as $$
-  select auth.uid() is not null and exists (
+  select auth.uid() is not null and coalesce(current_setting('storage.operation', true), '') in ('storage.object.get_authenticated', 'storage.object.get') and exists (
     select 1 from public.chat_groups g where g.pic = p_name and g.deleted_at is null and (
       exists (select 1 from public.chat_links l join public.chat_link_joins j on j.link_id = l.id and j.user_id = auth.uid() where l.group_id = g.id and l.revoked_at is null and l.expires_at > now())
       or exists (select 1 from public.chat_pending p where p.group_id = g.id and p.user_id = auth.uid())));
@@ -15472,6 +15504,7 @@ begin
     or exists (select 1 from public.chat_links l join public.chat_link_joins j on j.link_id = l.id and j.user_id = v_me where l.group_id = p_group)) then
     raise exception 'not_member' using errcode = '42501';
   end if;
+  perform private.rate_check('group_report', 4, interval '1 hour');
   select d.from_id into v_t from public.dms d where d.group_id = p_group and d.kind = 'system' and d.meta ->> 'type' in ('renamed', 'pic', 'descr', 'created') and d.from_id <> v_me order by d.id desc limit 1;
   v_t := coalesce(v_t, case when v_g.descr_by <> v_me then v_g.descr_by end, case when v_g.created_by <> v_me then v_g.created_by end);
   if v_t is null then
@@ -16574,8 +16607,7 @@ begin
   elsif p_act = 'remove' then
     update private.call_people p set state = 'removed', out_at = now(), out_by = v_me, left_at = now(), hand_at = null where p.call_id = p_id and p.user_id = p_who;
     perform private.call_tell(p_who, jsonb_build_object('t', 'call', 'e', 'end', 'c', p_id));
-    perform private.call_ping(p_id);
-    update private.calls x set secret = encode(extensions.gen_random_bytes(16), 'hex') where x.id = p_id;
+    perform private.call_rekey(p_id);
   elsif p_act = 'lower' then
     update private.call_people p set hand_at = null where p.call_id = p_id and p.user_id = p_who;
   elsif p_act = 'lowerall' then
@@ -17014,6 +17046,9 @@ begin
     union all select 'm84.v', '', '*', '*', private.sd_acct(pv.user_id), 1, 0 from public.chat_poll_votes pv where pv.at >= v_t0 and pv.at < v_t1
     union all select 'm85.open:' || d.kind, '', '*', '*', private.sd_acct(o.user_id), 1, least(2592000, greatest(0, extract(epoch from o.at - d.created_at)))::float8
       from public.chat_once o join public.dms d on d.id = o.msg_id where o.at >= v_t0 and o.at < v_t1
+    union all select 'm85.first:' || d.kind, '', '*', '*', private.sd_acct(d.from_id), 1, least(2592000, greatest(0, extract(epoch from o.at - d.created_at)))::float8
+      from public.chat_once o join public.dms d on d.id = o.msg_id where o.at >= v_t0 and o.at < v_t1
+        and not exists (select 1 from public.chat_once p where p.msg_id = o.msg_id and (p.at < o.at or (p.at = o.at and p.user_id < o.user_id)))
     union all select case when d.meta ->> 'type' = 'timer' then 'm85.tm:' || coalesce(private.jnum(d.meta, 'secs')::bigint::text, '?')
         when d.meta ->> 'type' = 'joined' and d.meta ->> 'via' = 'link' then 'm87.ok' end, '', '*', '*', private.sd_acct(d.from_id), 1, 0
       from public.dms d
@@ -18428,7 +18463,9 @@ begin
   if p_on is null then
     raise exception 'Choose on or off' using errcode = '22023';
   end if;
-  perform private.pf_need('findme');
+  if p_on then
+    perform private.pf_need('findme');
+  end if;
   perform private.rate_check('friend_find_set', 30, interval '1 hour');
   insert into private.friend_find as f (user_id, find_me) values (v_uid, p_on)
     on conflict (user_id) do update set find_me = excluded.find_me, updated_at = now();

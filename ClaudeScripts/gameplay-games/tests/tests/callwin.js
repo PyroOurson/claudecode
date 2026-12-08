@@ -42,7 +42,8 @@ async function drag(v, from, dx, dy, steps) {
   if (!from) return false;
   const p = v.page, n = steps || 16;
   await p.mouse.move(from.x, from.y); await p.mouse.down();
-  for (let i = 1; i <= n; i++) await p.mouse.move(from.x + dx * i / n, from.y + dy * i / n);
+  const vs = p.viewportSize() || { width: 1366, height: 768 }, cx = x => Math.max(1, Math.min(vs.width - 2, x)), cy = y => Math.max(1, Math.min(vs.height - 2, y));
+  for (let i = 1; i <= n; i++) await p.mouse.move(cx(from.x + dx * i / n), cy(from.y + dy * i / n));
   await p.mouse.up(); await sleep(250);
   return true;
 }

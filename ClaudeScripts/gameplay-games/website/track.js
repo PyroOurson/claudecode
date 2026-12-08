@@ -464,7 +464,7 @@ function trVitalsSend() {
   if (TR.vsent) return;
   TR.vsent = true;
   const n = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null, f = performance.getEntriesByName ? performance.getEntriesByName('first-contentful-paint')[0] : null, fp = performance.getEntriesByName ? performance.getEntriesByName('first-paint')[0] : null;
-  track('vitals', { lcp: TR.vit.lcp, cls: Math.round(TR.vit.cls * 1000) / 1000, inp: TR.vit.inp || null, fp: fp ? fp.startTime : null, fcp: f ? f.startTime : null, ttfb: n ? n.responseStart : null, load: n && n.loadEventEnd ? n.loadEventEnd : null, rdy: TR.rdy, v: view });
+  track('vitals', { lcp: TR.vit.lcp, cls: TR.vit.cls == null ? null : Math.round(TR.vit.cls * 1000) / 1000, inp: TR.vit.inp || null, fp: fp ? fp.startTime : null, fcp: f ? f.startTime : null, ttfb: n ? n.responseStart : null, load: n && n.loadEventEnd ? n.loadEventEnd : null, rdy: TR.rdy, v: view });
 }
 function trHz() {
   return new Promise(r => {
@@ -753,8 +753,8 @@ function trBoot() {
   TR_X.set = trSetSnap();
   try { trSuWatch(); } catch (e) {}
   setTimeout(trMem, Math.max(1000, 600000 - performance.now()));
-  const ob = (type, fn, o) => { try { new PerformanceObserver(l => l.getEntries().forEach(fn)).observe(Object.assign({ type, buffered: true }, o)); } catch (e) {} };
-  ob('layout-shift', e => { if (!e.hadRecentInput) TR.vit.cls += e.value; });
+  const ob = (type, fn, o) => { try { const k = PerformanceObserver.supportedEntryTypes; if (k && !k.includes(type)) return false; new PerformanceObserver(l => l.getEntries().forEach(fn)).observe(Object.assign({ type, buffered: true }, o)); return true; } catch (e) { return false; } };
+  if (!ob('layout-shift', e => { if (!e.hadRecentInput) TR.vit.cls += e.value; })) TR.vit.cls = null;
   ob('largest-contentful-paint', e => { TR.vit.lcp = e.startTime; });
   ob('event', e => { if (e.interactionId) TR.vit.inp = Math.max(TR.vit.inp, e.duration); }, { durationThreshold: 40 });
   addEventListener('scroll', () => { if (view !== 'home') return; const h = document.documentElement.scrollHeight; if (h > 0) TR.sy = Math.max(TR.sy, 100 * (scrollY + innerHeight) / h); }, { passive: true });

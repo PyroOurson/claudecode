@@ -12,7 +12,7 @@ const PNG1 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQV
 const PNG2 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==', 'base64');
 const WEBP = Buffer.from('UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoBAAEAAwA0JaQAA3AA/vuUAAA=', 'base64');
 const MICQ = () => { try { const q = navigator.permissions.query.bind(navigator.permissions); navigator.permissions.query = d => d && d.name === 'microphone' ? Promise.resolve({ state: 'prompt' }) : q(d); } catch (e) {} };
-const GEO = () => { window.__geo = 0; try { const g = navigator.geolocation, f = g.getCurrentPosition.bind(g); g.getCurrentPosition = (...a) => { window.__geo++; return f(...a); }; } catch (e) {} };
+const GEO = () => { window.__geo = 0; try { const P = Geolocation.prototype, f = P.getCurrentPosition; P.getCurrentPosition = function (...a) { window.__geo++; return f.apply(this, a); }; } catch (e) {} };
 const openList = async v => {
   await v.page.evaluate(() => { const c = document.querySelector('#chat'); if (!c || c.hidden) document.querySelector('#sodl').click(); });
   await v.page.waitForSelector('#chat', { timeout: 30000 });
@@ -351,7 +351,10 @@ const fileTip = async (v, ch) => { await v.page.click('#chat [data-ch="file"]');
     check(!om2.includes('Reply') && !om2.includes('Forward') && !om2.includes('Star') && om2.includes('Report'), 'a view once message cannot be replied to, forwarded or starred, but can be reported', om2);
     await bob.page.keyboard.press('Escape');
 
+    let vid = 0;
+    if (await ann.page.evaluate(() => !!window.MediaRecorder)) {
     await ann.page.click('#chat .cm-mic');
+    if (await ann.page.waitForSelector('.so-ask [data-ak="1"]', { timeout: 1500 }).then(() => true, () => false)) await askOk(ann);
     await ann.page.waitForSelector('#chat .cm-rec.lk', { timeout: 10000 });
     await sleep(1200);
     await ann.page.click('#chat .cm-rec [data-ch="cmrecp"]');
@@ -363,7 +366,7 @@ const fileTip = async (v, ch) => { await v.page.click('#chat [data-ch="file"]');
     await ann.page.click('#chat .cm-rec [data-ch="cmrecs"]');
     const vm = await until(() => sql("select id || '|' || (meta ->> 'secs') || '|' || length(meta ->> 'wave') from public.dms where from_id = '" + ida + "' and kind = 'voice' and id > " + v1 + ' order by id desc limit 1'), 20000);
     check(vm && +vm.split('|')[1] >= 1.5 && vm.split('|')[2] === '64', 'tap to record, pause, resume and send makes a voice message with a waveform', vm);
-    const vid = vm ? +vm.split('|')[0] : 0;
+    vid = vm ? +vm.split('|')[0] : 0;
     await until(() => row(bob, vid), 20000);
     await bob.page.click('#chat .ch-r[data-mid="' + vid + '"] [data-ch="cmspd"]');
     check(await bob.page.evaluate(i => document.querySelector('#chat [data-mid="' + i + '"] .cm-vs').textContent, vid) === '1.5×', 'playback speed changes');
@@ -377,6 +380,7 @@ const fileTip = async (v, ch) => { await v.page.click('#chat [data-ch="file"]');
     await bob.page.waitForSelector('#chat .cm-rec.lk', { timeout: 10000 });
     await bob.page.keyboard.press('Escape');
     check(await until(() => bob.page.evaluate(() => !document.querySelector('#chat .cm-rec')), 5000), 'Escape throws the recording away');
+    } else { console.log('SKIP recording voice messages: this browser build has no MediaRecorder'); vid = v1; }
 
     await ann.page.setInputFiles('#chat .ch-f input[type=file]:not(.ch-fi):not(.cm-oi)', [{ name: 'a.png', mimeType: 'image/png', buffer: PNG1 }, { name: 'b.png', mimeType: 'image/png', buffer: PNG2 }]);
     await ann.page.waitForSelector('#chat .cm-tray', { timeout: 5000 });
@@ -387,7 +391,7 @@ const fileTip = async (v, ch) => { await v.page.click('#chat [data-ch="file"]');
     check(al && al.split(',')[0].split(':')[1] === 'album ' + tag && al.split(',')[0].split(':')[2] === al.split(',')[1].split(':')[2], 'they go as an album with the caption on the first', al);
     const aid = al ? +al.split(':')[0] : 0;
     await until(() => bob.page.evaluate(i => { const im = document.querySelector('#chat [data-mid="' + i + '"] .ch-pic img'); return im && im.src; }, aid), 20000);
-    await bob.page.click('#chat .ch-r[data-mid="' + aid + '"] .ch-pic img');
+    await bob.page.$eval('#chat .ch-r[data-mid="' + aid + '"] .ch-pic img', e => { e.scrollIntoView({ block: 'center' }); e.click(); });
     const vw = await until(() => bob.page.evaluate(() => { const w = document.querySelector('.cm-lvp2'); return w ? w.innerText.replace(/\s+/g, ' ') : null; }), 8000);
     check(vw && /ann_player|Ann/i.test(vw) && /album/.test(vw), 'the picture viewer shows who sent it, when and the caption', vw);
     await bob.page.keyboard.press('ArrowRight');

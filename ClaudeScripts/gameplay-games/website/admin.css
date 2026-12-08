@@ -684,7 +684,7 @@ html.ck-block::after{content:"";position:fixed;inset:0;z-index:79;background:rgb
 .apc-more{align-self:flex-start;height:36px;margin-top:4px}
 body:has(.menu:not([hidden])) .so-dl{display:none}
 .adm-t td:first-child{max-width:none}
-.adm-uid{font:500 12px/1.2 var(--mono);letter-spacing:0;user-select:all;white-space:nowrap}
+.adm-uid{font:500 12px/1.2 var(--mono);letter-spacing:0;-webkit-user-select:all;user-select:all;white-space:nowrap}
 .adm-cp{display:inline-grid;place-items:center;width:24px;height:24px;margin-left:6px;vertical-align:middle;border-radius:4px;color:var(--muted);opacity:.6;transition:opacity .15s,background .15s,color .15s}
 .adm-cp:hover,.adm-cp:focus-visible{opacity:1;background:var(--line)}
 .adm-cp.ok{opacity:1;color:var(--good)}

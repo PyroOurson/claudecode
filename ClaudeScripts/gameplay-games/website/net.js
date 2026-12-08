@@ -92,7 +92,7 @@ const NET_CSS = `.g-lobby{position:absolute;inset:0;z-index:200;display:flex;ove
 .g-lobby .gl-pl.gl-seat button.gl-av.gl-addf{cursor:pointer;background:var(--gl-accent-soft);color:var(--gl-accent);border:2px solid color-mix(in srgb,var(--gl-accent) 35%,transparent);transition:transform .12s,background .15s,color .15s}
 .g-lobby .gl-pl.gl-seat button.gl-av.gl-addf:hover{background:var(--gl-accent);color:var(--gl-accent-ink);transform:scale(1.08)}
 .g-lobby .gl-pl.gl-seat button.gl-av.gl-addf svg{stroke-width:2.4}
-.g-lobby .gl-inv{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:color-mix(in srgb,var(--gl-page) 70%,transparent);backdrop-filter:blur(4px);animation:glin .2s ease both}
+.g-lobby .gl-inv{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:color-mix(in srgb,var(--gl-page) 70%,transparent);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:glin .2s ease both}
 .g-lobby .gl-invc{width:min(520px,92%);max-height:88%;display:flex;flex-direction:column;background:var(--gl-card);border:1px solid var(--gl-line);border-radius:24px;box-shadow:var(--gl-shadow);padding:24px}
 .g-lobby .gl-invh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .g-lobby .gl-invh h2{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--gl-fg)}

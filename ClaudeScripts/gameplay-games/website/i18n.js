@@ -1624,7 +1624,7 @@ const idf = (o, d) => { try { return new Intl.DateTimeFormat(LANGS[li], o).forma
 const monYear = m => idf({ month: 'long', year: 'numeric' }, new Date(+m[2], MON.indexOf(m[1]), 1));
 const monDay = m => idf({ month: 'short', day: 'numeric' }, new Date(2026, MON.findIndex(x => x.startsWith(m[1])), +m[2]));
 const dayMonYear = m => idf({ day: 'numeric', month: 'long', year: 'numeric' }, new Date(+m[3], MON.indexOf(m[2]), +m[1]));
-const pl = (n, one, many) => +n === 1 ? one : many;
+const pl = (n, one, many) => +String(n).replace(/[^\d.,]/g, '').replace(/[.,](?=\d{3}(\D|$))/g, '') === 1 ? one : many;
 const P = [
   [/^Play (.+) free online \| gameplay$/, 'Jouer à $1 gratuitement en ligne | gameplay', 'Juega a $1 gratis en línea | gameplay', '$1 kostenlos online spielen | gameplay', 'Gioca a $1 gratis online | gameplay', 'Joga $1 grátis online | gameplay'],
   [/^Play (.+)$/, 'Jouer à $1', 'Jugar a $1', '$1 spielen', 'Gioca a $1', 'Jogar $1'],
@@ -1632,7 +1632,7 @@ const P = [
   [/^(\d+) games?(, partial matches)?$/, m => m[1] + pl(m[1], ' jeu', ' jeux') + (m[2] ? ', résultats partiels' : ''), m => m[1] + pl(m[1], ' juego', ' juegos') + (m[2] ? ', coincidencias parciales' : ''), m => m[1] + pl(m[1], ' Spiel', ' Spiele') + (m[2] ? ', teilweise Treffer' : ''), m => m[1] + pl(m[1], ' gioco', ' giochi') + (m[2] ? ', risultati parziali' : ''), m => m[1] + pl(m[1], ' jogo', ' jogos') + (m[2] ? ', resultados parciais' : '')],
   [/^Show (\d+) games?$/, m => 'Voir ' + m[1] + pl(m[1], ' jeu', ' jeux'), m => 'Ver ' + m[1] + pl(m[1], ' juego', ' juegos'), m => m[1] + pl(m[1], ' Spiel', ' Spiele') + ' zeigen', m => 'Mostra ' + m[1] + pl(m[1], ' gioco', ' giochi'), m => 'Ver ' + m[1] + pl(m[1], ' jogo', ' jogos')],
   [/^Remove (.+)$/, 'Retirer $t1', 'Quitar $t1', '$t1 entfernen', 'Rimuovi $t1', 'Remover $t1'],
-  [/^Played (\d+)×$/, 'Joué $1 fois', 'Jugado $1 veces', '$1× gespielt', 'Giocato $1 volte', 'Jogado $1 vezes'],
+  [/^Played (\d[\d.,\s]*)×$/, 'Joué $1 fois', 'Jugado $1 veces', '$1× gespielt', 'Giocato $1 volte', 'Jogado $1 vezes'],
   [/^gameplay, (\d+) games$/, 'gameplay, $1 jeux', 'gameplay, $1 juegos', 'gameplay, $1 Spiele', 'gameplay, $1 giochi', 'gameplay, $1 jogos'],
   [/^Player since ([A-Z][a-z]+) (\d{4})$/, m => 'Joueur depuis ' + monYear(m), m => 'Jugador desde ' + monYear(m), m => 'Spieler seit ' + monYear(m), m => 'Giocatore da ' + monYear(m), m => 'Jogador desde ' + monYear(m)],
   [/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2})$/, monDay, monDay, monDay, monDay, monDay],
@@ -1661,6 +1661,15 @@ const P = [
   [/^(\d[\d.,\s]*) moves?$/, m => m[1] + pl(m[1], ' coup', ' coups'), m => m[1] + pl(m[1], ' movimiento', ' movimientos'), m => m[1] + pl(m[1], ' Zug', ' Züge'), m => m[1] + pl(m[1], ' mossa', ' mosse'), m => m[1] + pl(m[1], ' jogada', ' jogadas')],
   [/^(\d[\d.,\s]*) troph(?:y|ies)$/, m => m[1] + pl(m[1], ' trophée', ' trophées'), m => m[1] + pl(m[1], ' trofeo', ' trofeos'), m => m[1] + pl(m[1], ' Trophäe', ' Trophäen'), m => m[1] + pl(m[1], ' trofeo', ' trofei'), m => m[1] + pl(m[1], ' troféu', ' troféus')],
   [/^(\d[\d.,\s]*) solved$/, m => m[1] + pl(m[1], ' résolu', ' résolus'), m => m[1] + pl(m[1], ' resuelto', ' resueltos'), m => m[1] + pl(m[1], ' gelöst', ' gelöst'), m => m[1] + pl(m[1], ' risolto', ' risolti'), m => m[1] + pl(m[1], ' resolvido', ' resolvidos')],
+  [/^(\d[\d.,\s]*) shots?$/, m => m[1] + pl(m[1], ' tir', ' tirs'), m => m[1] + pl(m[1], ' disparo', ' disparos'), m => m[1] + pl(m[1], ' Schuss', ' Schüsse'), m => m[1] + pl(m[1], ' colpo', ' colpi'), m => m[1] + pl(m[1], ' tiro', ' tiros')],
+  [/^(\d[\d.,\s]*) won$/, m => m[1] + pl(m[1], ' gagnée', ' gagnées'), m => m[1] + pl(m[1], ' ganada', ' ganadas'), m => m[1] + pl(m[1], ' gewonnen', ' gewonnen'), m => m[1] + pl(m[1], ' vinta', ' vinte'), m => m[1] + pl(m[1], ' vencida', ' vencidas')],
+  [/^(\d[\d.,\s]*) numbers?$/, m => m[1] + pl(m[1], ' nombre', ' nombres'), m => m[1] + pl(m[1], ' número', ' números'), m => m[1] + pl(m[1], ' Zahl', ' Zahlen'), m => m[1] + pl(m[1], ' numero', ' numeri'), m => m[1] + pl(m[1], ' número', ' números')],
+  [/^(\d[\d.,\s]*) drawings?$/, m => m[1] + pl(m[1], ' dessin', ' dessins'), m => m[1] + pl(m[1], ' dibujo', ' dibujos'), m => m[1] + pl(m[1], ' Zeichnung', ' Zeichnungen'), m => m[1] + pl(m[1], ' disegno', ' disegni'), m => m[1] + pl(m[1], ' desenho', ' desenhos')],
+  [/^(\d[\d.,\s]*) books?$/, m => m[1] + pl(m[1], ' famille', ' familles'), m => m[1] + pl(m[1], ' grupo', ' grupos'), m => m[1] + pl(m[1], ' Vierersatz', ' Vierersätze'), m => m[1] + pl(m[1], ' gruppo', ' gruppi'), m => m[1] + pl(m[1], ' grupo', ' grupos')],
+  [/^(\d[\d.,\s]*) tiles?$/, m => m[1] + pl(m[1], ' tuile', ' tuiles'), m => m[1] + pl(m[1], ' baldosa', ' baldosas'), m => m[1] + pl(m[1], ' Kachel', ' Kacheln'), m => m[1] + pl(m[1], ' tessera', ' tessere'), m => m[1] + pl(m[1], ' peça', ' peças')],
+  [/^(\d[\d.,\s]*) stars?$/, m => m[1] + pl(m[1], ' étoile', ' étoiles'), m => m[1] + pl(m[1], ' estrella', ' estrellas'), m => m[1] + pl(m[1], ' Stern', ' Sterne'), m => m[1] + pl(m[1], ' stella', ' stelle'), m => m[1] + pl(m[1], ' estrela', ' estrelas')],
+  [/^(\d[\d.,\s]*) streak$/, 'Série de $1', 'Racha de $1', 'Serie von $1', 'Serie di $1', 'Sequência de $1'],
+  [/^Level (\d[\d.,\s]*)$/, 'Niveau $1', 'Nivel $1', 'Level $1', 'Livello $1', 'Nível $1'],
 ];
 let lang = 'en';
 try { const v = localStorage.getItem(LKEY); if (NAMES[v]) lang = v; } catch (e) {}
@@ -1670,7 +1679,7 @@ try { const x = window.__gpL; if (x && NAMES[x.l] && typeof x.r === 'string') LX
 try { delete window.__gpL; delete window.__gpLP; } catch (e) {}
 const has = l => l === 'en' || R.length > 0 || !!LX[l];
 const need = l => has(l) ? Promise.resolve() : (window.Ameplay && Ameplay.i18nRows ? Ameplay.i18nRows(l) : Promise.reject(new Error('no rows'))).then(t => { LX[l] = JSON.parse(t); });
-const sp = s => s.replace(/\s+/g, ' ').trim();
+const sp = s => s.replace(/\s+/g, (m, i) => (m === '\u202f' || m === '\u00a0') && /\d/.test(s[i - 1] || '') && /\d/.test(s[i + 1] || '') ? m : ' ').trim();
 const ABC = /[A-Za-z]/;
 const SKIP = 'script,style,code,kbd,textarea,svg,#langsel,.card .name,.srow .n,#pTitle,[data-pname],#uno,#unn,#auwho,[translate="no"]';
 const PARTY = '.g-lobby,.g-net,.g-party,.g-loading,[data-i18n]';

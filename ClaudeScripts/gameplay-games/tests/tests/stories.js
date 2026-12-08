@@ -96,7 +96,7 @@ const section = async (name, fn) => {
       await ann.page.click('#chat .sy-c [data-st="post"]').catch(() => {});
       const p1 = await until(() => { const r = sql("select s.kind, s.body, s.path, s.w, s.h, o.metadata->>'mimetype', (o.metadata->>'size')::int from public.stories s join storage.objects o on o.bucket_id = 'stories' and o.name = s.path where s.user_id = '" + I.ann + "' and s.kind = 'image'"); return r || null; }, 20000);
       const pp = (p1 || '').split('|');
-      check(p1 && pp[1] === 'Caption ' + tag && pp[2].indexOf(I.ann + '/') === 0 && +pp[3] === 900 && +pp[4] === 600 && /image\/(webp|jpeg)/.test(pp[5]) && +pp[6] < 5242880, 'ann posts a picture with a caption: made smaller in the browser, stored in her own folder of the private stories bucket', p1);
+      check(p1 && pp[1] === 'Caption ' + tag && pp[2].indexOf(I.ann + '/') === 0 && +pp[3] === 900 && +pp[4] === 600 && /image\/(webp|jpeg|png)/.test(pp[5]) && +pp[6] < 5242880, 'ann posts a picture with a caption: made smaller in the browser, stored in her own folder of the private stories bucket', p1);
       const own = await until(() => ann.page.evaluate(() => { const r = document.querySelector('#chat .sy-ring.own'); return r ? r.getAttribute('aria-label') : null; }), 10000);
       check(own && own.indexOf('2') >= 0, 'her own ring now shows her 2 posts', own);
       const ids = await feedIds('bob', I.ann);
@@ -173,7 +173,7 @@ const section = async (name, fn) => {
       const c0 = await until(() => ringCls(bob, I.ann), 15000);
       check(c0 && / un/.test(c0), 'bob sees ann\'s ring as unseen', c0);
       await bob.page.click('#chat .sy-ring[data-u="' + I.ann + '"]').catch(() => {});
-      const v1 = await until(() => bob.page.evaluate(() => { const v = document.querySelector('#chat .sy-v'); return v ? { bars: v.querySelectorAll('.sy-bars i').length, text: (v.querySelector('.sy-card') || {}).innerText } : null; }), 8000);
+      const v1 = await until(() => bob.page.evaluate(() => { const v = document.querySelector('#chat .sy-v'); return v ? { bars: v.querySelectorAll('.sy-bars i').length, text: ((v.querySelector('.sy-card') || {}).innerText || '').trim() } : null; }), 8000);
       check(v1 && v1.bars === 2 && v1.text === 'Seen one ' + tag, 'the viewer opens on the first unseen story with one progress bar per story', v1);
       await bob.page.mouse.move(0, 0).catch(() => {});
       const st = await bob.page.$('#chat .sy-stage');
@@ -194,10 +194,10 @@ const section = async (name, fn) => {
       check(held && held.a === held.c && held.d !== held.c, 'holding the story pauses the progress bar; letting go resumes it', held);
       await bob.page.keyboard.press('ArrowRight');
       await sleep(500);
-      const t2 = await bob.page.evaluate(() => (document.querySelector('#chat .sy-v .sy-card') || {}).innerText).catch(() => null);
+      const t2 = await bob.page.evaluate(() => ((document.querySelector('#chat .sy-v .sy-card') || {}).innerText || '').trim()).catch(() => null);
       await bob.page.keyboard.press('ArrowLeft');
       await sleep(400);
-      const t1 = await bob.page.evaluate(() => (document.querySelector('#chat .sy-v .sy-card') || {}).innerText).catch(() => null);
+      const t1 = await bob.page.evaluate(() => ((document.querySelector('#chat .sy-v .sy-card') || {}).innerText || '').trim()).catch(() => null);
       await bob.page.keyboard.press('ArrowRight');
       await sleep(400);
       await bob.page.keyboard.press('Escape');
@@ -239,7 +239,7 @@ const section = async (name, fn) => {
       const q = await until(() => ann.page.evaluate(() => { const L = [...document.querySelectorAll('#chat .ch-m .sy-q')].map(x => x.innerText.replace(/\s+/g, ' ').trim()); return L.length >= 2 ? L : null; }), 15000);
       check(q && q.some(x => x.indexOf('Replied to your story') >= 0 && x.indexOf('Reply here ' + tag) >= 0) && q.some(x => x.indexOf('Reacted 😂 to your story') >= 0), 'in ann\'s chat with bob both messages show a quote of her story', q);
       await ann.page.click('#chat .ch-m .sy-q[data-sid="' + s1 + '"]').catch(() => {});
-      const op = await until(() => ann.page.evaluate(() => { const v = document.querySelector('#chat .sy-v'); return v ? (v.querySelector('.sy-card') || {}).innerText : null; }), 6000);
+      const op = await until(() => ann.page.evaluate(() => { const v = document.querySelector('#chat .sy-v'); return v ? ((v.querySelector('.sy-card') || {}).innerText || '').trim() : null; }), 6000);
       check(op === 'Reply here ' + tag, 'tapping the quote opens the story while it is still up', op);
       await ann.close();
       await bob.page.keyboard.press('Escape').catch(() => {});
@@ -248,7 +248,7 @@ const section = async (name, fn) => {
       await bob.page.click('#chat .so-hd').catch(() => {});
       const pc = await until(() => bob.page.evaluate(() => { const a = document.querySelector('#chat .so-pf .cg-pav.sy-has'), p = document.querySelector('#chat .so-pf .cg-pslot .sy-pb'); return a && p ? p.innerText.replace(/\s+/g, ' ').trim() : null; }), 8000);
       await bob.page.click('#chat .so-pf .cg-pav').catch(() => {});
-      const pv = await until(() => bob.page.evaluate(() => { const v = document.querySelector('#chat .sy-v'); return v ? (v.querySelector('.sy-card') || {}).innerText : null; }), 6000);
+      const pv = await until(() => bob.page.evaluate(() => { const v = document.querySelector('#chat .sy-v'); return v ? ((v.querySelector('.sy-card') || {}).innerText || '').trim() : null; }), 6000);
       check(pc && pc.indexOf('View story') >= 0 && pv === 'Reply here ' + tag, 'ann\'s profile card shows her story ring and story buttons; tapping her picture opens her story', { pc, pv });
       await bob.page.keyboard.press('Escape').catch(() => {});
     });

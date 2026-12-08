@@ -133,8 +133,6 @@ ClaudeScripts/gameplay-games/built/gameplay/17a82f07e0f0fe9a8713.bin
 ClaudeScripts/gameplay-games/built/gameplay/17a82f07e0f0fe9a8713.json
 ClaudeScripts/gameplay-games/built/gameplay/17c7fa5454d8faa94b2f.bin
 ClaudeScripts/gameplay-games/built/gameplay/17c7fa5454d8faa94b2f.json
-ClaudeScripts/gameplay-games/built/gameplay/17ec5007f875cc4de839.bin
-ClaudeScripts/gameplay-games/built/gameplay/17ec5007f875cc4de839.json
 ClaudeScripts/gameplay-games/built/gameplay/184f0e6318ca0db6882c.bin
 ClaudeScripts/gameplay-games/built/gameplay/184f0e6318ca0db6882c.json
 ClaudeScripts/gameplay-games/built/gameplay/186e3f6a3e64e27bc268.bin
@@ -271,6 +269,8 @@ ClaudeScripts/gameplay-games/built/gameplay/324215686a66fb331f70.bin
 ClaudeScripts/gameplay-games/built/gameplay/324215686a66fb331f70.json
 ClaudeScripts/gameplay-games/built/gameplay/3270f2951af57abde42c.bin
 ClaudeScripts/gameplay-games/built/gameplay/3270f2951af57abde42c.json
+ClaudeScripts/gameplay-games/built/gameplay/3285673866b19fc95dd5.bin
+ClaudeScripts/gameplay-games/built/gameplay/3285673866b19fc95dd5.json
 ClaudeScripts/gameplay-games/built/gameplay/3292f740fb3845993f03.bin
 ClaudeScripts/gameplay-games/built/gameplay/3292f740fb3845993f03.json
 ClaudeScripts/gameplay-games/built/gameplay/329bd02bb6dab675c680.bin
@@ -279,6 +279,8 @@ ClaudeScripts/gameplay-games/built/gameplay/32fceb09afeeb867aa07.bin
 ClaudeScripts/gameplay-games/built/gameplay/32fceb09afeeb867aa07.json
 ClaudeScripts/gameplay-games/built/gameplay/332a9f34e4833ef95aee.bin
 ClaudeScripts/gameplay-games/built/gameplay/332a9f34e4833ef95aee.json
+ClaudeScripts/gameplay-games/built/gameplay/33353583903c186eff86.bin
+ClaudeScripts/gameplay-games/built/gameplay/33353583903c186eff86.json
 ClaudeScripts/gameplay-games/built/gameplay/33dd71d56de4dfd6b339.bin
 ClaudeScripts/gameplay-games/built/gameplay/33dd71d56de4dfd6b339.json
 ClaudeScripts/gameplay-games/built/gameplay/34947f34112e929893b9.bin
@@ -317,8 +319,6 @@ ClaudeScripts/gameplay-games/built/gameplay/3ccfc659f93210b22491.bin
 ClaudeScripts/gameplay-games/built/gameplay/3ccfc659f93210b22491.json
 ClaudeScripts/gameplay-games/built/gameplay/3de355e42c54410456e5.bin
 ClaudeScripts/gameplay-games/built/gameplay/3de355e42c54410456e5.json
-ClaudeScripts/gameplay-games/built/gameplay/3e16fe080d13808b21b4.bin
-ClaudeScripts/gameplay-games/built/gameplay/3e16fe080d13808b21b4.json
 ClaudeScripts/gameplay-games/built/gameplay/3e5a6a48d334f436d253.bin
 ClaudeScripts/gameplay-games/built/gameplay/3e5a6a48d334f436d253.json
 ClaudeScripts/gameplay-games/built/gameplay/3e6165c766e69b08a542.bin
@@ -379,6 +379,8 @@ ClaudeScripts/gameplay-games/built/gameplay/47e7e77e23be4957ac98.bin
 ClaudeScripts/gameplay-games/built/gameplay/47e7e77e23be4957ac98.json
 ClaudeScripts/gameplay-games/built/gameplay/48e79687511c572ac447.bin
 ClaudeScripts/gameplay-games/built/gameplay/48e79687511c572ac447.json
+ClaudeScripts/gameplay-games/built/gameplay/4907a058079b77fa8f85.bin
+ClaudeScripts/gameplay-games/built/gameplay/4907a058079b77fa8f85.json
 ClaudeScripts/gameplay-games/built/gameplay/4934d55f8f529466faaf.bin
 ClaudeScripts/gameplay-games/built/gameplay/4934d55f8f529466faaf.json
 ClaudeScripts/gameplay-games/built/gameplay/499b7c88887b8831bb57.bin
@@ -461,6 +463,8 @@ ClaudeScripts/gameplay-games/built/gameplay/6002cd97d84e43476b1c.bin
 ClaudeScripts/gameplay-games/built/gameplay/6002cd97d84e43476b1c.json
 ClaudeScripts/gameplay-games/built/gameplay/602017e82c59049526d7.bin
 ClaudeScripts/gameplay-games/built/gameplay/602017e82c59049526d7.json
+ClaudeScripts/gameplay-games/built/gameplay/60de7e195b586f4d08e4.bin
+ClaudeScripts/gameplay-games/built/gameplay/60de7e195b586f4d08e4.json
 ClaudeScripts/gameplay-games/built/gameplay/613d888ad8d45da81f34.bin
 ClaudeScripts/gameplay-games/built/gameplay/613d888ad8d45da81f34.json
 ClaudeScripts/gameplay-games/built/gameplay/620457a24b75274caad7.bin
@@ -501,8 +505,6 @@ ClaudeScripts/gameplay-games/built/gameplay/6d5231f74980bae8ef2a.bin
 ClaudeScripts/gameplay-games/built/gameplay/6d5231f74980bae8ef2a.json
 ClaudeScripts/gameplay-games/built/gameplay/6dd3532b4c2241311932.bin
 ClaudeScripts/gameplay-games/built/gameplay/6dd3532b4c2241311932.json
-ClaudeScripts/gameplay-games/built/gameplay/6e44a43f46aca95df929.bin
-ClaudeScripts/gameplay-games/built/gameplay/6e44a43f46aca95df929.json
 ClaudeScripts/gameplay-games/built/gameplay/6e96b9b491957ad04ced.bin
 ClaudeScripts/gameplay-games/built/gameplay/6e96b9b491957ad04ced.json
 ClaudeScripts/gameplay-games/built/gameplay/6ea1bb91de7dfe6c9efb.bin
@@ -567,8 +569,6 @@ ClaudeScripts/gameplay-games/built/gameplay/7a43071c36c77983f43d.bin
 ClaudeScripts/gameplay-games/built/gameplay/7a43071c36c77983f43d.json
 ClaudeScripts/gameplay-games/built/gameplay/7b5eff779752ade033b6.bin
 ClaudeScripts/gameplay-games/built/gameplay/7b5eff779752ade033b6.json
-ClaudeScripts/gameplay-games/built/gameplay/7bf35dd8b35589f727c5.bin
-ClaudeScripts/gameplay-games/built/gameplay/7bf35dd8b35589f727c5.json
 ClaudeScripts/gameplay-games/built/gameplay/7c38ef54a960d1fa0b4b.bin
 ClaudeScripts/gameplay-games/built/gameplay/7c38ef54a960d1fa0b4b.json
 ClaudeScripts/gameplay-games/built/gameplay/7d55e94cab5dba7301ff.bin
@@ -653,8 +653,6 @@ ClaudeScripts/gameplay-games/built/gameplay/87b0748b6f8d22347406.bin
 ClaudeScripts/gameplay-games/built/gameplay/87b0748b6f8d22347406.json
 ClaudeScripts/gameplay-games/built/gameplay/87b2ae7580ff2166cf3e.bin
 ClaudeScripts/gameplay-games/built/gameplay/87b2ae7580ff2166cf3e.json
-ClaudeScripts/gameplay-games/built/gameplay/87bc00598631a6906ff9.bin
-ClaudeScripts/gameplay-games/built/gameplay/87bc00598631a6906ff9.json
 ClaudeScripts/gameplay-games/built/gameplay/884ed1a6c9a55ef71e3e.bin
 ClaudeScripts/gameplay-games/built/gameplay/884ed1a6c9a55ef71e3e.json
 ClaudeScripts/gameplay-games/built/gameplay/88b6583f6b4c8ed039f6.bin
@@ -687,6 +685,8 @@ ClaudeScripts/gameplay-games/built/gameplay/8d086c026875594e87a8.bin
 ClaudeScripts/gameplay-games/built/gameplay/8d086c026875594e87a8.json
 ClaudeScripts/gameplay-games/built/gameplay/8dd4f47a557789fb7455.bin
 ClaudeScripts/gameplay-games/built/gameplay/8dd4f47a557789fb7455.json
+ClaudeScripts/gameplay-games/built/gameplay/8e43c01cd158f86093d6.bin
+ClaudeScripts/gameplay-games/built/gameplay/8e43c01cd158f86093d6.json
 ClaudeScripts/gameplay-games/built/gameplay/8ebc9118dcb0cce21561.bin
 ClaudeScripts/gameplay-games/built/gameplay/8ebc9118dcb0cce21561.json
 ClaudeScripts/gameplay-games/built/gameplay/8ebebd173174f8748848.bin
@@ -773,8 +773,6 @@ ClaudeScripts/gameplay-games/built/gameplay/a2a94b3adebc6b568773.bin
 ClaudeScripts/gameplay-games/built/gameplay/a2a94b3adebc6b568773.json
 ClaudeScripts/gameplay-games/built/gameplay/a3001a0485042bd6e8e3.bin
 ClaudeScripts/gameplay-games/built/gameplay/a3001a0485042bd6e8e3.json
-ClaudeScripts/gameplay-games/built/gameplay/a314db9c811728618e82.bin
-ClaudeScripts/gameplay-games/built/gameplay/a314db9c811728618e82.json
 ClaudeScripts/gameplay-games/built/gameplay/a35670a2336f6fbafbaf.bin
 ClaudeScripts/gameplay-games/built/gameplay/a35670a2336f6fbafbaf.json
 ClaudeScripts/gameplay-games/built/gameplay/a3b15a71eda175444ab2.bin
@@ -853,8 +851,6 @@ ClaudeScripts/gameplay-games/built/gameplay/b62cd481701f6de821ec.bin
 ClaudeScripts/gameplay-games/built/gameplay/b62cd481701f6de821ec.json
 ClaudeScripts/gameplay-games/built/gameplay/b68217917bfa6c6d32a9.bin
 ClaudeScripts/gameplay-games/built/gameplay/b68217917bfa6c6d32a9.json
-ClaudeScripts/gameplay-games/built/gameplay/b68d477c5904218e70c8.bin
-ClaudeScripts/gameplay-games/built/gameplay/b68d477c5904218e70c8.json
 ClaudeScripts/gameplay-games/built/gameplay/b727ec8f0e2e4c974825.bin
 ClaudeScripts/gameplay-games/built/gameplay/b727ec8f0e2e4c974825.json
 ClaudeScripts/gameplay-games/built/gameplay/b7417aa12034ec0dbcd9.bin
@@ -1034,6 +1030,8 @@ ClaudeScripts/gameplay-games/built/gameplay/dd8ef3266c775446dbb8.bin
 ClaudeScripts/gameplay-games/built/gameplay/dd8ef3266c775446dbb8.json
 ClaudeScripts/gameplay-games/built/gameplay/ddb6be2314fff4c7e6a3.bin
 ClaudeScripts/gameplay-games/built/gameplay/ddb6be2314fff4c7e6a3.json
+ClaudeScripts/gameplay-games/built/gameplay/de6729a86fa76899556d.bin
+ClaudeScripts/gameplay-games/built/gameplay/de6729a86fa76899556d.json
 ClaudeScripts/gameplay-games/built/gameplay/dea09b845371c08ec7fc.bin
 ClaudeScripts/gameplay-games/built/gameplay/dea09b845371c08ec7fc.json
 ClaudeScripts/gameplay-games/built/gameplay/dea5b10516428b540f4c.bin
@@ -1042,12 +1040,12 @@ ClaudeScripts/gameplay-games/built/gameplay/dee5e99463ac92743a74.bin
 ClaudeScripts/gameplay-games/built/gameplay/dee5e99463ac92743a74.json
 ClaudeScripts/gameplay-games/built/gameplay/df15ca23527d8868382a.bin
 ClaudeScripts/gameplay-games/built/gameplay/df15ca23527d8868382a.json
-ClaudeScripts/gameplay-games/built/gameplay/df23461b2765fb235cee.bin
-ClaudeScripts/gameplay-games/built/gameplay/df23461b2765fb235cee.json
 ClaudeScripts/gameplay-games/built/gameplay/dfdfda1f0271360cfd46.bin
 ClaudeScripts/gameplay-games/built/gameplay/dfdfda1f0271360cfd46.json
 ClaudeScripts/gameplay-games/built/gameplay/e02102e32214b29bfbb7.bin
 ClaudeScripts/gameplay-games/built/gameplay/e02102e32214b29bfbb7.json
+ClaudeScripts/gameplay-games/built/gameplay/e0322daab8cc7556a6f2.bin
+ClaudeScripts/gameplay-games/built/gameplay/e0322daab8cc7556a6f2.json
 ClaudeScripts/gameplay-games/built/gameplay/e099ea270844672a8b29.bin
 ClaudeScripts/gameplay-games/built/gameplay/e099ea270844672a8b29.json
 ClaudeScripts/gameplay-games/built/gameplay/e124d9c0fed71bf066fe.bin
@@ -1128,6 +1126,8 @@ ClaudeScripts/gameplay-games/built/gameplay/f06c7d0395a13211fac6.bin
 ClaudeScripts/gameplay-games/built/gameplay/f06c7d0395a13211fac6.json
 ClaudeScripts/gameplay-games/built/gameplay/f0cacaa738ffeca56f1f.bin
 ClaudeScripts/gameplay-games/built/gameplay/f0cacaa738ffeca56f1f.json
+ClaudeScripts/gameplay-games/built/gameplay/f0d7e7d2c4fd7b36468f.bin
+ClaudeScripts/gameplay-games/built/gameplay/f0d7e7d2c4fd7b36468f.json
 ClaudeScripts/gameplay-games/built/gameplay/f0ecff23eafe0683b5f1.bin
 ClaudeScripts/gameplay-games/built/gameplay/f0ecff23eafe0683b5f1.json
 ClaudeScripts/gameplay-games/built/gameplay/f10e4db7231131daa97f.bin
@@ -1152,8 +1152,6 @@ ClaudeScripts/gameplay-games/built/gameplay/f3b672dd3eb9c98b7311.bin
 ClaudeScripts/gameplay-games/built/gameplay/f3b672dd3eb9c98b7311.json
 ClaudeScripts/gameplay-games/built/gameplay/f43bca7ad28b7cd7f813.bin
 ClaudeScripts/gameplay-games/built/gameplay/f43bca7ad28b7cd7f813.json
-ClaudeScripts/gameplay-games/built/gameplay/f4b89ef36cbd2c473945.bin
-ClaudeScripts/gameplay-games/built/gameplay/f4b89ef36cbd2c473945.json
 ClaudeScripts/gameplay-games/built/gameplay/f4dce0c5aa6a0d7ec9cb.bin
 ClaudeScripts/gameplay-games/built/gameplay/f4dce0c5aa6a0d7ec9cb.json
 ClaudeScripts/gameplay-games/built/gameplay/f523847ea27cefb70795.bin
@@ -1206,6 +1204,8 @@ ClaudeScripts/gameplay-games/built/gameplay/fb58493aa9ac5b94a33a.bin
 ClaudeScripts/gameplay-games/built/gameplay/fb58493aa9ac5b94a33a.json
 ClaudeScripts/gameplay-games/built/gameplay/fc0c0c186a86784bcc99.bin
 ClaudeScripts/gameplay-games/built/gameplay/fc0c0c186a86784bcc99.json
+ClaudeScripts/gameplay-games/built/gameplay/fe48bf5af8ac60f3243a.bin
+ClaudeScripts/gameplay-games/built/gameplay/fe48bf5af8ac60f3243a.json
 ClaudeScripts/gameplay-games/built/gameplay/feb59a2d4a22470a818c.bin
 ClaudeScripts/gameplay-games/built/gameplay/feb59a2d4a22470a818c.json
 ClaudeScripts/gameplay-games/built/gameplay/fed478a5d866669b1fd5.bin
@@ -1764,6 +1764,7 @@ ClaudeScripts/gameplay-games/tests/tests/visadmin.js
 ClaudeScripts/gameplay-games/tests/tests/vispub.js
 ClaudeScripts/gameplay-games/tests/tests/walk.js
 ClaudeScripts/gameplay-games/tests/tests/wiki_race.js
+ClaudeScripts/gameplay-games/tests/tests/xbrowser.js
 ClaudeScripts/gameplay-games/tools/assemble.py
 ClaudeScripts/gameplay-games/tools/build.py
 ClaudeScripts/gameplay-games/tools/build2.py

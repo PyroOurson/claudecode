@@ -12,6 +12,12 @@ const results = [];
 const near = (a, b) => Math.abs((+a || 0) - (+b || 0)) < 0.011 * Math.max(1, Math.abs(+b || 0));
 const check = (n, what, got, want) => { const ok = Number.isInteger(+want) && Number.isInteger(+got) && !/\./.test(String(want)) ? +got === +want : near(got, want); results.push([n, what, got, want, ok]); return ok; };
 const must = (n, c, m) => { results.push([n, m, c ? 'yes' : 'no', 'yes', !!c]); return !!c; };
+const report = () => {
+  const bad = results.filter(r => !r[4]);
+  for (const r of results) console.log((r[4] ? 'PASS ' : 'FAIL ') + String(r[0]).padEnd(5) + ' ' + r[1] + ': got ' + r[2] + ', expected ' + r[3]);
+  console.log((bad.length ? 'FAIL' : 'PASS') + ' stats_audit: ' + (results.length - bad.length) + ' of ' + results.length + ' checks');
+  process.exit(bad.length ? 1 : 0);
+};
 const acct = async who => { const s = await api.login(USERS[who][0], USERS[who][1]); return { uid: s.user.id, token: s.access_token }; };
 
 const WHO = { ann: 'ann_player', bob: 'bob_player', dan: 'adm_dan', own: 'tester1', test: 'gp_tester' };
@@ -700,10 +706,10 @@ ${[m(A, B, 0, 'text', {}, '10:00:00'), m(A, B, 0, 'voice', { secs: 12, once: tru
   m(A, null, 1, 'poll', { opts: ['a', 'b', 'c'], multi: true }, '10:04:00'), m(B, null, 1, 'poll', { opts: ['a', 'b'] }, '10:05:00'), m(A, B, 0, 'image', { once: true }, '10:06:00'), m(B, A, 0, 'image', {}, '10:07:00'),
   m(A, B, 0, 'loc', { approx: false }, '10:08:00'), m(B, A, 0, 'loc', { approx: true }, '10:09:00'), m(A, B, 0, 'text', {}, '10:10:00', 1), m(B, A, 0, 'text', { story: { id: 1, rx: 'fire' } }, '10:11:00'), m(A, B, 0, 'text', { story: { id: 1 } }, '10:12:00'),
   m(A, null, 1, 'system', { type: 'timer', secs: 86400 }, '10:13:00'), m(A, B, 0, 'system', { type: 'timer', secs: 0 }, '10:14:00'), m(B, null, 1, 'system', { type: 'joined', via: 'link' }, '10:15:00'), m(B, null, 1, 'system', { type: 'joined' }, '10:16:00'),
-  m(A, B, 0, 'text', {}, '10:20:00')].join(',\n')};
+  m(B, null, 1, 'image', { once: true }, '10:18:00'), m(A, B, 0, 'text', {}, '10:20:00')].join(',\n')};
 insert into public.chat_poll_votes (msg_id, user_id, opt, at) values (${MID(A, '10:04:00')}, '${A}', 0, ${T('10:30:00')}), (${MID(A, '10:04:00')}, '${B}', 1, ${T('10:31:00')}), (${MID(A, '10:04:00')}, '${B}', 2, ${T('10:31:00')}),
   (${MID(B, '10:05:00')}, '${A}', 0, ${T('10:32:00')}), (${MID(B, '10:05:00')}, '${B}', 1, ${T('10:32:00')} + interval '1 day');
-insert into public.chat_once (msg_id, user_id, at) values (${MID(A, '10:01:00')}, '${B}', ${T('10:31:00')}), (${MID(A, '10:06:00')}, '${B}', ${T('10:16:00')});
+insert into public.chat_once (msg_id, user_id, at) values (${MID(A, '10:01:00')}, '${B}', ${T('10:31:00')}), (${MID(A, '10:06:00')}, '${B}', ${T('10:16:00')}), (${MID(B, '10:18:00')}, '${A}', ${T('10:28:00')}), (${MID(B, '10:18:00')}, '${U(1)}', ${T('10:48:00')});
 insert into public.stories (user_id, kind, body, path, secs, aud, created_at, expires_at, deleted_at) values ('${A}', 'text', 'zz', null, null, 'all', ${T('09:00:00')}, ${T('09:00:00')} + interval '1 day', null),
   ('${B}', 'voice', null, '${U(97)}/zzstoryvoice.ogg', 8, 'only', ${T('09:10:00')}, ${T('09:10:00')} + interval '1 day', null), ('${A}', 'image', null, '${U(97)}/zzstoryimage.png', null, 'except', ${T('09:20:00')}, ${T('09:20:00')} + interval '1 day', ${T('11:00:00')});
 insert into public.story_views (story_id, user_id, at, rx) values (${SID(A, '09:00:00')}, '${B}', ${T('09:30:00')}, null), (${SID(B, '09:10:00')}, '${A}', ${T('09:40:00')}, 'fire'), (${SID(A, '09:20:00')}, '${B}', ${T('09:50:00')}, null);
@@ -748,10 +754,15 @@ set local session_replication_role = origin;`;
   check('new6', '93 votes on the day', dk('m84.v'), 4);
   check('new6', '93 group members reached by the polls', dk('m84.r'), 8);
   check('new6', '93 members who voted (also later)', dk('m84.r', 's'), 4);
-  check('new6', '94 pictures to open once', dk('m85.once:image'), 1);
+  check('new6', '94 pictures to open once (one in a group)', dk('m85.once:image'), 2);
   check('new6', '94 voice messages opened', dk('m85.open:voice'), 1);
   check('new6', '94 seconds before the voice message was opened', dk('m85.open:voice', 's'), 1800);
-  check('new6', '94 seconds before the picture was opened', dk('m85.open:image', 's'), 600);
+  check('new6', '94 picture openings, one per person who opened', dk('m85.open:image'), 3);
+  check('new6', '94 seconds before each picture opening', dk('m85.open:image', 's'), 3000);
+  check('new6', '94 pictures opened, the group picture opened by two members counted once', dk('m85.first:image'), 2);
+  check('new6', '94 seconds before each picture was first opened', dk('m85.first:image', 's'), 1200);
+  check('new6', '94 voice messages opened at least once', dk('m85.first:voice'), 1);
+  check('new6', '94 seconds before the voice message was first opened', dk('m85.first:voice', 's'), 1800);
   check('new6', '94 messages sent with a timer on', dk('m85.exp'), 1);
   check('new6', '94 exact locations', dk('m85.loc:exact'), 1);
   check('new6', '94 approximate locations', dk('m85.loc:approx'), 1);
@@ -953,9 +964,70 @@ insert into zz7 select 'd' || to_char(d, 'MMDD'), private.sd_daytype(d) from unn
   for (const [k, v] of Object.entries(want)) check('new7', `103 seeded 2026-2027 calendar: ${k.slice(1, 3)}/${k.slice(3)} is "${v}"`, t[k] === v ? 1 : 0, 1);
 }
 
+async function intake() {
+  const cf = api.conf(), sp = P + 'lk' + Date.now().toString(36), ua = await acct('ann');
+  const post = (rows, tok) => { const h = { apikey: cf.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, a = tok || (/^eyJ/.test(cf.key) ? cf.key : ''); if (a) h.Authorization = 'Bearer ' + a; return fetch(cf.url + '/rest/v1/analytics_events', { method: 'POST', headers: h, body: JSON.stringify(rows) }).then(async r => r.ok ? '' : r.status + ' ' + (await r.text()).slice(0, 160), e => 'network ' + e.message); };
+  let n = 0;
+  const rows = (s, k, uid) => Array.from({ length: k }, () => ({ client_at: new Date(Date.now() - 600000 + n).toISOString(), session_id: s, visitor_id: sp + 'v', user_id: uid || null, event: 'banner', props: { act: 'view', i: n++ }, device: 'desktop' }));
+  const got = s => num(`select count(*) from public.analytics_events where session_id = '${s}'`);
+  const rk = k => num(`select coalesce(max(n), 0) from private.analytics_rate where k = '${k}' and w = date_trunc('hour', now())`);
+  const setk = (k, v) => sql(`insert into private.analytics_rate (k, w, n) values ('${k}', date_trunc('hour', now()), ${v}) on conflict (k, w) do update set n = excluded.n;`);
+  if (new Date().getUTCMinutes() >= 58) await sleep((61 - new Date().getUTCMinutes()) * 60000 - new Date().getUTCSeconds() * 1000);
+  const isnap = () => Object.fromEntries(sql(`select k || '=' || n from private.analytics_rate where k like 'i:%' and w = date_trunc('hour', now())`).split('\n').filter(Boolean).map(x => x.split('=')));
+  const ib = isnap(), errs = [];
+  let sent = 0;
+  for (let k = 0; k < 24; k++) {
+    const tok = k % 2 ? ua.token : null, uid = k % 2 ? ua.uid : null, a = sp + 'a' + k, b = sp + 'b' + k;
+    const A = rows(a, 12, uid).concat(rows(b, 12, uid)), B = rows(b, 12, uid).concat(rows(a, 12, uid));
+    (await Promise.all([post(A, tok), post(B, tok)])).forEach(x => x && errs.push(x));
+    sent += A.length + B.length;
+  }
+  const kept = num(`select count(*) from public.analytics_events where session_id like '${sp}a%' or session_id like '${sp}b%'`);
+  must('lock', !errs.length, `24 pairs of batches (48) sent at the same time, each with rows of two sessions in opposite orders (signed in and not), none fails with a deadlock or a 500 (${errs.length} failed${errs.length ? ': ' + errs[0] : ''})`);
+  check('lock', 'every row of those batches is kept', kept, sent);
+  const ia = isnap(), ik = Object.keys(ia).sort((x, y) => (ia[y] - (ib[y] || 0)) - (ia[x] - (ib[x] || 0)))[0] || '', uk = 'u:' + ua.uid;
+  const i0 = rk(ik), u0 = rk(uk), all0 = rk('all');
+  try {
+    if (!must('lock', /^i:[0-9a-f]{32}$/.test(ik) && i0 - (+ib[ik] || 0) === kept, `the address counter of the test requests counts every kept row (${ik ? i0 - (+ib[ik] || 0) : 'none'} of ${kept})`)) return;
+    const s1 = sp + 'ls';
+    setk('s:' + s1, 2998);
+    await post(rows(s1, 4));
+    check('lock', 'session limit: with 2998 rows this hour, 2 of 4 more rows are kept', got(s1), 2);
+    check('lock', 'session limit: the session counter counts all 4', rk('s:' + s1), 3002);
+    check('lock', 'session limit: the address counter counts the 2 kept rows only', rk(ik) - i0, 2);
+    const s2 = sp + 'lu', i1 = rk(ik);
+    setk(uk, 3998);
+    await post(rows(s2, 4, ua.uid), ua.token);
+    check('lock', 'account limit: with 3998 rows this hour, 2 of 4 more signed-in rows are kept', got(s2), 2);
+    check('lock', 'account limit: the session counter counts all 4', rk('s:' + s2), 4);
+    check('lock', 'account limit: the account counter counts all 4', rk(uk), 4002);
+    check('lock', 'account limit: the address counter counts the 2 kept rows only', rk(ik) - i1, 2);
+    const s3 = sp + 'li';
+    setk(ik, 19998);
+    await post(rows(s3, 4));
+    check('lock', 'address limit: with 19998 rows this hour, 2 of 4 more rows are kept', got(s3), 2);
+    check('lock', 'address limit: the session counter counts all 4', rk('s:' + s3), 4);
+    check('lock', 'address limit: the address counter counts all 4', rk(ik), 20002);
+    setk(ik, i0);
+    const s4 = sp + 'lt', s5 = sp + 'lw';
+    setk('all', 499998);
+    await post(rows(s4, 3));
+    check('lock', 'total limit: a batch of 3 that goes over 500000 rows this hour is not kept', got(s4), 0);
+    check('lock', 'total limit: the total counter counts the batch', rk('all'), 500001);
+    setk('all', 499998);
+    await post(rows(s5, 2));
+    check('lock', 'total limit: a batch of 2 that reaches 500000 is kept', got(s5), 2);
+  } finally {
+    if (ik) setk(ik, i0);
+    setk(uk, u0); setk('all', all0 + 13);
+    sql(`delete from private.analytics_rate where k like 's:${sp}%'; delete from private.an_link where k like 's:${sp}%' or k like 'v:${sp}%'; delete from public.analytics_events where session_id like '${sp}%';`);
+  }
+}
+
 if (require.main === module) (async () => {
   const I = await ids();
   DAN = I.dan;
+  if (process.env.LOCK_ONLY) { await intake(); return report(); }
   const today = sql(seedSql(I)).split('\n').filter(x => /^\d{4}-/.test(x)).pop();
   if (process.env.SEED_ONLY) { console.log('seeded', num(`select count(*) from public.analytics_events where session_id like '${P}%'`), 'events; today', today); return; }
   const M = model(today), day = M.day;
@@ -1045,13 +1117,11 @@ if (require.main === module) (async () => {
     await newm5(I);
     await newm6(I);
     await newm7(I);
+    await intake();
     const b = await lib.launch();
     try { await ui(b); await uiFr(b); await live(b); } finally { await b.close(); }
   } finally {
     if (!process.env.KEEP) sql(`${DROP} delete from private.an_link where k like 's:${P}%' or k like 'v:${P}%'; delete from private.sd_mark where day between ${PD} - 16 and ${PD} - 1;`);
   }
-  const bad = results.filter(r => !r[4]);
-  for (const r of results) console.log((r[4] ? 'PASS ' : 'FAIL ') + String(r[0]).padEnd(5) + ' ' + r[1] + ': got ' + r[2] + ', expected ' + r[3]);
-  console.log((bad.length ? 'FAIL' : 'PASS') + ' stats_audit: ' + (results.length - bad.length) + ' of ' + results.length + ' checks');
-  process.exit(bad.length ? 1 : 0);
+  report();
 })().catch(e => { console.error(e); process.exit(1); });

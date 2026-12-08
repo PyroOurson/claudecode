@@ -6,6 +6,10 @@
 .tg-rk{font-size:13px;font-weight:700;color:var(--accent)}
 .tg-rec td:first-child,.tg-rec th:first-child{width:36px;color:var(--muted)}
 .tg-rec tr.tg-me td{font-weight:700}
+.tg-rec tr.tg-mo td{padding:0;width:auto;text-align:left}
+.tg-mo button{display:block;width:100%;padding:9px 8px;border:0;border-radius:8px;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--accent);text-align:left;cursor:pointer}
+.tg-mo button:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.tg-mo button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .tg-who{display:inline-flex;align-items:center;gap:8px;min-width:0;max-width:100%}
 .tg-who>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tg-who .pic{width:24px;height:24px;flex:none;font-size:11px;background:hsl(var(--h,260) 62% 58%)}
@@ -20,5 +24,5 @@
 .tg-pl{display:flex;flex-direction:column;gap:8px;max-height:min(52vh,420px);overflow:auto;margin-top:10px}
 .tg-pl .pic svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #tgmodal .fld input{width:100%}
-@media (max-width:760px){.tg-act .btn2{flex:1 1 auto;justify-content:center}.tg-rec td:last-child,.tg-rec th:last-child{white-space:nowrap}}
+@media (max-width:760px){.tg-act .btn2{flex:1 1 auto;justify-content:center}.tg-rec td:last-child,.tg-rec th:last-child,.tg-rec td:nth-child(3),.tg-rec th:nth-child(3){white-space:nowrap}.tg-rec td:nth-child(2){width:100%;max-width:0}}
 @media (pointer:coarse){.tg-act .btn2{min-height:40px}}

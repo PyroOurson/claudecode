@@ -507,7 +507,7 @@ function renderGotd() {
 }
 const genreBadge = k => `<a class="badge" href="${filterHref('g=' + k)}" data-genre="${k}">${esc(gname(k))}</a>`;
 function infoMe(g) {
-  const L = [['Best', S.best[g.id] != null ? fmt(g, S.best[g.id]) : '—'], ['Played', String(S.plays[g.id] || 0)], ['Time played', S.time[g.id] >= 1 ? fmtDur(S.time[g.id]) : '—'], ['Last played', ago(S.last[g.id])]];
+  const L = [['Best', S.best[g.id] != null ? fmt(g, S.best[g.id]) : '—'], ['Played', numFmt(S.plays[g.id] || 0)], ['Time played', S.time[g.id] >= 1 ? fmtDur(S.time[g.id]) : '—'], ['Last played', ago(S.last[g.id])]];
   return L.map(([k, v]) => `<div class="tile"><small>${k}</small><b>${esc(v)}</b></div>`).join('');
 }
 function renderInfo(g) {
@@ -1037,7 +1037,7 @@ function vis(el, on) {
 function countUp(box) {
   const els = box ? [...box.querySelectorAll('[data-n]')] : [];
   if (!els.length || !motionOK()) return;
-  const f = el => el.dataset.f === 'd' ? fmtDur : el.dataset.f === 'l' ? x => Math.round(x).toLocaleString(adLang()) : el.dataset.f === 'p' ? x => Math.round(x) + '%' : x => String(Math.round(x));
+  const f = el => el.dataset.f === 'd' ? fmtDur : el.dataset.f === 'p' ? x => Math.round(x) + '%' : x => numFmt(Math.round(x));
   const t0 = performance.now() + 80, D = 700;
   els.forEach(el => { el.textContent = f(el)(0); });
   const step = t => {
@@ -1263,10 +1263,10 @@ function renderStats() {
   const tmax = top.length ? S.time[top[0]] : 1;
   const recs = Object.keys(S.best).filter(id => byId.has(id)).sort((a, b) => (S.last[b] || 0) - (S.last[a] || 0));
   const DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  $('#stbody').innerHTML = `<div class="tiles"><div class="tile" style="--i:0"><small>Games played</small><b data-n="${plays}">${plays}</b><em>+${wkP} this week</em></div><div class="tile" style="--i:1"><small>Time played</small><b data-n="${Math.round(time)}" data-f="d">${fmtDur(time)}</b><em>+${fmtDur(wkS)} this week</em></div><div class="tile" style="--i:2"><small>Records</small><b data-n="${recs.length}">${recs.length}</b><em>in ${ids.length} ${ids.length === 1 ? 'game' : 'games'} played</em></div><div class="tile" style="--i:3"><small>Days played</small><b data-n="${played.length}">${played.length}</b><em>Current streak: ${streak}</em></div></div>
+  $('#stbody').innerHTML = `<div class="tiles"><div class="tile" style="--i:0"><small>Games played</small><b data-n="${plays}">${numFmt(plays)}</b><em>+${numFmt(wkP)} this week</em></div><div class="tile" style="--i:1"><small>Time played</small><b data-n="${Math.round(time)}" data-f="d">${fmtDur(time)}</b><em>+${fmtDur(wkS)} this week</em></div><div class="tile" style="--i:2"><small>Records</small><b data-n="${recs.length}">${numFmt(recs.length)}</b><em>in ${numFmt(ids.length)} ${ids.length === 1 ? 'game' : 'games'} played</em></div><div class="tile" style="--i:3"><small>Days played</small><b data-n="${played.length}">${numFmt(played.length)}</b><em>Current streak: ${numFmt(streak)}</em></div></div>
 <div class="two"><div class="grp"><h4>Playtime this week</h4><div class="wk">${wk.map((x, i) => `<div${i === 6 ? ' class="hi"' : ''} style="--i:${i}"><i style="height:${Math.round(x.s / max * 100)}%"></i>${DN[days[i].getDay()]}</div>`).join('')}</div></div>
 <div class="grp"><h4>Most played</h4>${top.length ? `<div class="tg">${top.map((id, i) => `<div style="--i:${i}"><b>${esc(byId.get(id).title)}</b><i style="--w:${Math.max(4, Math.round(S.time[id] / tmax * 100))}%"></i><span>${fmtDur(S.time[id])}</span></div>`).join('')}</div>` : '<div class="nofr">No games played yet</div>'}</div></div>
-<div class="grp"><h4>Personal records</h4>${recs.length ? `<div class="tw"><table class="rec"><thead><tr><th>Game</th><th>Best</th><th>Played</th><th>Last</th></tr></thead><tbody>${recs.map((id, i) => { const g = byId.get(id); return `<tr style="--i:${Math.min(i, 14)}"><td>${esc(g.title)}</td><td>${esc(fmt(g, S.best[id]))}</td><td>${S.plays[id] || 0}</td><td>${ago(S.last[id])}</td></tr>`; }).join('')}</tbody></table></div>` : '<div class="nofr">No records yet</div>'}</div>`;
+<div class="grp"><h4>Personal records</h4>${recs.length ? `<div class="tw"><table class="rec"><thead><tr><th>Game</th><th>Best</th><th>Played</th><th>Last</th></tr></thead><tbody>${recs.map((id, i) => { const g = byId.get(id); return `<tr style="--i:${Math.min(i, 14)}"><td>${esc(g.title)}</td><td>${esc(fmt(g, S.best[id]))}</td><td>${numFmt(S.plays[id] || 0)}</td><td>${ago(S.last[id])}</td></tr>`; }).join('')}</tbody></table></div>` : '<div class="nofr">No records yet</div>'}</div>`;
   countUp($('#stbody'));
 }
 
